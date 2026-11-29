@@ -61,7 +61,9 @@ def test_sim_state():
     arm, node = _sim_arm()
     arm.arm_motors()
     arm.enable()
-    arm.stream_joints([0, 0.4, 0.6, 0, 0, 0.2])
+    # q3 negative since [FIX5]: +0.6 rad dipped the TCP under the 0.020 m
+    # desk-plane guard and the move is now refused (issue #5)
+    arm.stream_joints([0, 0.4, -0.6, 0, 0, 0.2])
     for _ in range(80):
         node.step(0.02)
     s = arm.sense()

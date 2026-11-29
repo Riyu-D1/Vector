@@ -34,8 +34,10 @@ PY = sys.executable
 CL = 1.5
 # part -> (step stem, layer axis for the print orientation)
 #   l5 up=h -> z (R8 orientation)   l4/cr up=b -> y   gf up=h -> z
+#   [FIX1] l5p (plate) up=h -> z    l5c (cage) up=b -> y
 PARTS = {"l5": ("fix_w_link5", "z"), "l4": ("fix_w_link4", "y"),
-         "gf": ("fix_w_grip_frame", "z"), "cr": ("fix_w_j4_cradle", "y")}
+         "gf": ("fix_w_grip_frame", "z"), "cr": ("fix_w_j4_cradle", "y"),
+         "l5p": ("fix_w_link5_plate", "z"), "l5c": ("fix_w_link5_cage", "y")}
 RTAG = {p: "_rb" for p in PARTS}
 CONVERGE_CL = (3.0, 0.8)
 DIRS = ("lat", "axp", "axn", "up", "roll", "comb", "comb2", "flop")
@@ -112,6 +114,8 @@ def analyze(part, case, cl=CL):
 
 
 def cases(part):
+    if part in ("l5p", "l5c"):       # [FIX1] focus-case parts only (run_focus.py)
+        return
     if part == "cr":
         for bc in ("bolt", "face", "boltface"):
             yield "cr_" + bc
@@ -142,6 +146,10 @@ EXTRA = {
            + ["l5_scrann_p25_roll"]),
     "gf": (["gf_scrann_%s" % d for d in ("lat", "roll", "comb", "up")]
            + ["gf_scrann_p38_lat", "gf_scrann_p25_roll"]),
+    "l5p": ["l5p_scrann%s" % d for d in ("", "_flop", "_up", "_lat",
+                                         "_roll", "_comb")],
+    "l5c": ["l5c_scrann%s" % d for d in ("", "_flop", "_up", "_lat",
+                                         "_roll", "_comb")],
 }
 
 

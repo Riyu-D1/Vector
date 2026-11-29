@@ -28,8 +28,8 @@ from soma_arm import config as C
 
 A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "cyclo4/out" if BEFORE else "rebuild/cyclo5/out"))
 WR, WRB = os.path.join(ROOT, "refine", "out"), os.path.join(ROOT, "rebuild", "wrist", "out")
-WR_RB = set() if BEFORE else {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin"}
-WR_PARTS = {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin"} | {"vendor_sts3215_j5", "vendor_sts3215_j6", "vendor_sts3215_g", "vendor_rack_u",
+WR_RB = set() if BEFORE else {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin"}
+WR_PARTS = {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin"} | {"vendor_sts3215_j5", "vendor_sts3215_j6", "vendor_sts3215_g", "vendor_rack_u",
                     "vendor_rack_d", "vendor_gear_grip", "finger_u", "finger_d"}
 DROP = {"vendor_act_j2", "vendor_act_j3", "vendor_actout_j2", "vendor_actout_j3", "vendor_sts3215_j4",
         "vendor_6803_j2", "vendor_6803_j3", "back_spacer_j2", "back_spacer_j3", "flange_j2", "flange_j3",
@@ -56,7 +56,7 @@ for d, drop in ((A2B, DROP), (C3, set())):
             if f[:-4] in REPOSE:
                 m.apply_transform(REPOSE[f[:-4]])
             MESH[f[:-4]] = m
-for f in sorted(os.listdir(WR)):
+for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):
     if f.endswith(".stl") and f[:-4] in WR_PARTS:
         MESH[f[:-4]] = trimesh.load_mesh(os.path.join(WRB if f[:-4] in WR_RB else WR, f), force="mesh")
 for f in sorted(os.listdir(CYC)):
@@ -93,7 +93,7 @@ BODIES = [
     ("fore", "J3", ["front_spacer_j3", "flange_j3", "dogleg_l", "dogleg_r", "fore_l2", "fore_r2", "w_j4_cradle",
                     "wrist_pin", "vendor_sts3250_j4"] + ["cy3_" + n for n in sorted(CYC_OUT)]),
     ("wrist4", "J4", ["w_link4", "vendor_sts3215_j5"]),
-    ("wrist5", "J5", ["w_link5", "vendor_sts3215_j6"]),
+    ("wrist5", "J5", ["w_link5_plate", "w_link5_cage", "vendor_sts3215_j6"]),
     ("grip", "J6", ["w_grip_frame", "vendor_sts3215_g", "vendor_gear_grip", "vendor_rack_u", "vendor_rack_d", "finger_u", "finger_d"]),
 ]
 VMASS = {"vendor_sts3250_j1": 0.0745, "vendor_sts3250_j4": 0.0745, "vendor_sts3215_j5": 0.055,

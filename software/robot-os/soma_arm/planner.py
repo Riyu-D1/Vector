@@ -10,6 +10,7 @@ import math
 
 from . import config
 from . import gravity
+from .kinematics import ArmKinematics
 
 
 def _minjerk(s):
@@ -38,6 +39,24 @@ class TrajectoryPlanner:
                 raise PlanError(
                     f"joint {i+1} target {q[i]:.4f} outside limits "
                     f"[{self.jmin[i]:.3f}, {self.jmax[i]:.3f}]")
+        # [FIX5] desk-obstacle guard (REPORT_REBUILD issue #5): the wrist
+        # points J4/J5/J6/TCP must stay off the table plane (z >= 0.020 m -
+        # J2 > +60 deg otherwise dips the wrist into the base plate / desk)
+        # and out of the carrier-tray volume (x +-0.080, y 0.095..0.300,
+        # z 0..0.045 m - the tray bolted to the base plate +y strip).
+        pts = ArmKinematics().joint_positions(q)
+        names = {3: "J4", 4: "J5", 5: "J6", 6: "TCP"}
+        for i in (3, 4, 5, 6):
+            x, y, z = (float(v) for v in pts[i])
+            if z < 0.020:
+                raise PlanError(
+                    f"{names[i]} at z {z:.3f} m is below the desk plane "
+                    f"guard 0.020 m — refuse move")
+            if -0.080 <= x <= 0.080 and 0.095 <= y <= 0.300 \
+                    and 0.0 <= z <= 0.045:
+                raise PlanError(
+                    f"{names[i]} at ({x:.3f}, {y:.3f}, {z:.3f}) m is "
+                    f"inside the carrier-tray volume — refuse move")
 
     def move_time(self, q0, q1, speed_scale=1.0):
         """Min duration for a synchronized min-jerk move.

@@ -320,7 +320,10 @@ sweep("J2", [n for n in grp if grp[n] != "fix"], [n for n in grp if grp[n] == "f
 # journal bore axis must sit on the J4 axis (design-frame step: x=a, y=b)
 ja = [p for p in cyl_axes("fix_w_link4", N.L4_BOSS_BORE / 2, OUT)
       if p[4] > 0.99]
-res("YOKE", len(ja) >= 1 and abs(ja[0][0]) < 0.05 and abs(ja[0][2]) < 0.05,
+# [FIX3] the fillet rebuild reorders the STEP faces, so the on-axis journal
+# bore is no longer guaranteed to be ja[0] - test any hit, same geometric gate.
+onax = [p for p in ja if abs(p[0]) < 0.05 and abs(p[2]) < 0.05]
+res("YOKE", len(onax) >= 1,
     "journal bore d%.1f on the J4 axis: %s" % (N.L4_BOSS_BORE, ja[:2]))
 # pin is a check solid: must not intersect l4 or the cradle (clearance
 # fits), and must lie inside the pad + journal bores

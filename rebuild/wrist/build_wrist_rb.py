@@ -27,6 +27,8 @@ def main():
 
     jobs = [("fix_w_grip_frame", R.w_grip_frame),
             ("fix_w_link5", R.w_link5),
+            ("fix_w_link5_plate", R.w_link5_plate),     # [FIX1] split pair
+            ("fix_w_link5_cage", R.w_link5_cage),       # [FIX1]
             ("fix_w_link4", R.w_link4),
             ("fix_w_j4_cradle", R.w_j4_cradle),
             ("fix_wrist_pin", R.wrist_pin)]
@@ -46,9 +48,15 @@ def main():
         s = R.pose(fn(), grp)
         kids.append(s)
         label[id(s)] = name
-        if name in ("w_j4_cradle", "w_link4", "w_link5", "w_grip_frame"):
+        if name in ("w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame"):
             export_stl(s, os.path.join(OUT, name + ".stl"), tolerance=0.05)
             export_step(s, os.path.join(OUT, name + ".step"))
+    # [FIX1] posed monolithic w_link5 for the wrist_checks sweeps: plate+cage
+    # union == w_link5 minus the internal screw hardware, so the monolith is
+    # the exact external envelope (and a hair conservative on mass).
+    s5 = R.pose(R.rest(R.w_link5()), "w5")
+    export_stl(s5, os.path.join(OUT, "w_link5.stl"), tolerance=0.05)
+    export_step(s5, os.path.join(OUT, "w_link5.step"))
     pin = R.pose(R.rest(R.wrist_pin()), "fo")
     kids.append(pin)
     label[id(pin)] = "wrist_pin"

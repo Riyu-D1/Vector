@@ -1,0 +1,5 @@
+l4_scrann_lat.frd axis=y step1: filtered nodes 66844
+   tensile sig_n +9.68 / 4.48 / 3.92 MPa @n13817 (41.9, -15.2, 33.3)
+   compress sig_n -2.18 / 0.45 / 0.67 MPa @n53540 (39.9, -15.4, 34.3)
+   in-layer VM  +0.53 / 11.34 / 1.49 MPa @n204 (14.0, 13.5, -1.6)
+   interlayer tau +9.68 / 4.48 / 3.92 MPa @n13817 (41.9, -15.2, 33.3)

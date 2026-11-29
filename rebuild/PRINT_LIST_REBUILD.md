@@ -17,14 +17,18 @@ watertight (trimesh) and ≤ 82 mm.
 | out_flange, pin_ring, front_ring, mag_puck ×2 | rebuild/cyclo5/out | 3.77 / 0.73 / 0.92 / 0.49 | — | — | flat | No | 100 % |
 | w_link4 | rebuild/wrist/out | 18.41 | 24.1 | 81.7×51.3×53.2 | horn plate down (up = b) | as R9 | 6 / 40 % |
 | w_grip_frame | rebuild/wrist/out | 21.48 | 28.1 | 62.4×64.0×59.8 | keel bottom on bed (up = h) | as R9 | 6 / 40 % |
-| w_link5 | rebuild/wrist/out (= R9 geometry) | 14.26 | 18.7 | 50.2×36.2×52.2 | **keel-bottom plate on bed (up = h)** — see note | Yes — window tops | 6 / 40 % |
+| w_link5_plate [FIX1] | rebuild/wrist/out | 1.73 | 2.3 | 25.9×32.8×4.0 + rib slivers | plate top on bed (up = h) | No | 6 / 40 % |
+| w_link5_cage [FIX1] | rebuild/wrist/out | 12.03 | 15.8 | 50.2×36.2×48.3 | on its side, mating faces up (up = b) | Yes — window tops | 6 / 40 % |
 | w_j4_cradle | rebuild/wrist/out (= R9) | 15.54 | 20.4 | 49.6×52.5×29.0 | bolt plate on bed (up = b) | as R9 | 6 / 40 % |
 
 **Orientation correction (audit finding):** `final/PRINT_LIST.md` says
 w_link5 prints "−a end on bed" (layers ⊥ a). Every R5–R9 FEA verdict for
 that part was evaluated with the layer axis = h (refine/REFINE-LOG.md §14:
 up=a puts the horn-ring plate bending σ_aa across layers, SF ≈ 1.5).
-Print it **keel-bottom down (up = h)** or none of the wrist FEA applies.
+[FIX1] the monolith is replaced by the split pair: **w_link5_plate prints
+plate-face down (up = h)** — matching this correction — and
+**w_link5_cage prints on its side (up = b)**; the FEA layer axes are
+l5p = z (h), l5c = y (b) exactly as printed.
 
 ## Actuator build actions (cyclo5)
 
@@ -38,7 +42,8 @@ Print it **keel-bottom down (up = h)** or none of the wrist FEA applies.
 3. Selective pin fit + 200-rev greased run-in, then measure output
    backlash with the motor locked: flank share must be ≤ 0.21° (= 0.03 mm
    effective clearance from the load model); the out-pin holes add up to
-   2·CLR_OUT/16.5 mm ≈ 0.83° on top, so **accept total ≤ 1.05°**, reject
-   > 1.2° (≈ 0.05 mm flank clearance).
+   2·CLR_OUT/16.5 mm ≈ 0.49° on top ([FIX7] CLR_OUT 0.12 → 0.07), so
+   **accept total ≤ 0.70°** (0.21 + 0.49), reject
+   > 0.9° (≈ 0.05 mm flank clearance).
 4. Hub rotor flange is 3.0 mm (was 4.0): M3×5 ISO 7380 + Loctite 243,
    1.3 mm under-head; do not over-tighten (≤ 0.5 N·m).

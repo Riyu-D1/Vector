@@ -152,6 +152,15 @@ def w_link4():
     else:
         for ra0, ra1, rh0, rh1 in N.L4_RIBS:                                   # ribs strut -> fin -b cheek
             s = s + box(ra0, ra1, b0, -12.7, rh0, rh1)
+        # [FIX3] r2.0 fillet on the rib's bottom (h = 32) end (a = 42) edge:
+        # the R9 cheek/rib-end corner peels in layer-normal tension
+        # (+8.57 MPa @ 0.5 kg at (42,-15.4,32.5) vs the 6.25 gate) -
+        # REPORT_REBUILD issue #3.
+        sel = [e for e in s.edges()
+               if abs(e.center().X - 42.0) < 0.3 and abs(e.center().Z - 32.0) < 0.3
+               and -30.7 < e.center().Y < -12.7]
+        if sel:
+            s = s.fillet(2.0, sel)
     # R9: L4_RIBMID deleted - the +b yoke plate is the second-side support
     # now; the -b strut keeps its own section.  (-2.1 cm3 mass offset.)
     # R8: clear the J4 hardware out of the strut/rib band - the kp model:
@@ -329,6 +338,48 @@ def w_link5():
         s = s + cleat_b(p[0], p[1], -N.L5_CHEEK_B[1])
     return s
 
+# ---------- [FIX1] w_link5 split into plate + cage (REPORT_REBUILD issue #1) ----------
+# The monolithic part's failure is a layer-interface stress at the
+# plate/cheek junction in an up = h print.  Split at the plate underside
+# plane h = -6.15: the plate is a flat up = h print, the cage an up = b
+# print, joined by 4x M3x8 ISO 7380 screws into heat-set inserts.
+L5_SPLIT_BOX = (14.0, 66.0, -17.5, 17.5, -6.15, -2.15)      # a0,a1,b0,b1,h0,h1
+L5_SPLIT_INS = ((28.5, 14.0), (28.5, -14.0), (40.0, 14.0), (40.0, -14.0))   # (a,b) insert/screw centres
+
+def _drop_bool_dust(s):
+    """[FIX1] keep only the largest solid: the plate-band booleans leave
+    tangent-plane micro fragments (< 1 mm3, e.g. where the Ø3.4 hole edge
+    is exactly tangent to the gusset inner face at |b| = 12.3) that are
+    disconnected from the part - print debris and FEA-singular otherwise."""
+    ss = list(s.solids())
+    if len(ss) <= 1:
+        return s
+    big = max(ss, key=lambda x: x.volume)
+    if big.volume > 0.999 * s.volume:
+        return big
+    return s
+
+def w_link5_plate():
+    """[FIX1] plate part: w_link5() intersected with the plate band box,
+    plus 4x Ø4.6 x 5.7 insert pockets from the underside (h = -6.15)."""
+    s = w_link5() & box(*L5_SPLIT_BOX)
+    for a_, b_ in L5_SPLIT_INS:
+        s = s - cyl((a_, b_), 4.6, "h", -6.15, -6.15 + 5.7)
+    return _drop_bool_dust(s)
+
+def w_link5_cage():
+    """[FIX1] cage part: w_link5() minus the plate band box, with 4x Ø3.4
+    through holes on the insert centres, coaxial in h.  The box cut leaves
+    the cheek/gusset tops under the plate flush at h = -6.15 over a 28..46
+    (the R9 cheek flat runs at -3.0 and the gusset top at -3.0 over exactly
+    that span, so material reaches across the whole band; the R9 cage
+    outline is kept elsewhere).  Holes drilled h -14.6..-5.9: through the
+    cheek+gusset clamp block, clear of the window band (tops at h -14)."""
+    s = w_link5() - box(*L5_SPLIT_BOX)
+    for a_, b_ in L5_SPLIT_INS:
+        s = s - cyl((a_, b_), 3.4, "h", -14.6, -5.9)
+    return _drop_bool_dust(s)
+
 # ---------- w_grip_frame: J6 horn plate + grip keel + rack cage ----------
 def w_grip_frame():
     a0, a1 = N.GF_PLATE_A
@@ -386,7 +437,10 @@ def parts():
         ("vendor_sts3215_j4", "fo", vendor_servo("j4")),
         ("w_link4", "w4", lambda: rest(w_link4())),
         ("vendor_sts3215_j5", "w4", vendor_servo("j5")),
-        ("w_link5", "w5", lambda: rest(w_link5())),
+        # [FIX1] plate+cage split pair replaces the monolithic w_link5 in the
+        # build/assembly (union identical minus the screw hardware).
+        ("w_link5_plate", "w5", lambda: rest(w_link5_plate())),
+        ("w_link5_cage", "w5", lambda: rest(w_link5_cage())),
         ("vendor_sts3215_j6", "w5", vendor_servo("j6")),
         ("w_grip_frame", "w6", lambda: rest(w_grip_frame())),
         ("vendor_sts3215_g", "w6", vendor_servo("g")),

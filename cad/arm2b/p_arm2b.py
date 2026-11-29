@@ -54,6 +54,10 @@ def pocket(key):
     return servo_w(key, B.SV_CLR, 0.3)
 
 # ---------------- forearm J4 end ----------------
+# [FIX2] cross-tie bolt positions (x, z), mirror of fullcheck/fea/fc_deck.py
+# FORE_TIE - the four M3 bolts that tie fore_l2 <-> fore_r2 together.
+FORE_TIE_XZ = [(53.6, 202.7), (83.9, 194.5), (108.9, 194.5), (121.4, 216.2)]
+
 def fore2(side):
     s = PA.fore_plate(side)
     y0, y1 = P2.FORE_L_Y if side == "L" else P2.FORE_R_Y
@@ -61,6 +65,17 @@ def fore2(side):
     if side == "R":
         for a, h in B.J4_BOLTS:
             s = s - PA.cyl_y(J4X - a, J4Z - h, B.M3_CLR, y0 - 1, y1 + 1)
+    # [FIX2] outer-face boss Ø10 x 1.0 mm at each cross-tie (REPORT_REBUILD
+    # issue #2): spreads the bolt-head clamp over the plate (with a DIN 9021
+    # Ø9 washer) instead of punching the head into the 4 mm skin next to the
+    # bore; re-drill Ø3.4 through boss + plate.
+    for x, z in FORE_TIE_XZ:
+        if side == "L":
+            s = s + PA.cyl_y(x, z, 10.0, -37.6, -36.6)
+        else:
+            s = s + PA.cyl_y(x, z, 10.0, 36.6, 37.6)
+    for x, z in FORE_TIE_XZ:
+        s = s - PA.cyl_y(x, z, 3.4, y0 - 2.0, y1 + 2.0)
     return s
 
 def j4_cradle():

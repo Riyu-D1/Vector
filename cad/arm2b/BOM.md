@@ -1,7 +1,7 @@
 # BOM — cad/arm2b (A2b additions: wrist J4–J6 + gripper). The A2a BOM (cad/arm2/BOM.md) still applies; fore_l/fore_r are replaced by fore_l2/fore_r2.
 | Qty | Item | Notes | Done |
 |---|---|---|---|
-| 2 | fore_l2 / fore_r2, printed (replace A2a fore_l / fore_r) | 4 mm, Ø38 plugged, fore_r2 4× Ø3.4 | |
+| 2 | fore_l2 / fore_r2, printed (replace A2a fore_l / fore_r) | 5 mm ([FIX2] fallback), Ø38 plugged, tie bores re-drilled Ø3.4, DIN 9021 M3 washers under both heads of the 4 cross-tie bolts | |
 | 1 | j4_cradle, printed (new) | J4 servo pocket, 2.5 walls | |
 | 1 | link4, printed (new, replaces reBot Wrist_Bracket + Lower_Wrist_Link_L/R) | 4 mm horn plate + J5 pocket | |
 | 1 | link5, printed (new, replaces reBot 03_Link5) | 4 mm horn plate + J6 pocket | |

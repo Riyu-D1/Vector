@@ -18,17 +18,17 @@ CLEAR w_link5 x j6 case: intersection 0.00 mm3 PASS
 CLEAR w_grip_frame x g case: intersection 0.00 mm3 PASS
 GRIP open 25.0 mm: racks in the 64 channels, on the gear, no hits PASS
 MASS w_j4_cradle     15.5 cm3 ->  19.7 g solid ( 11.8 g at 0.6)  was  28.7 cm3  -45.8%
-MASS w_link4         18.4 cm3 ->  23.4 g solid ( 14.0 g at 0.6)  was  29.8 cm3  -38.2%
+MASS w_link4         18.4 cm3 ->  23.4 g solid ( 14.0 g at 0.6)  was  29.8 cm3  -38.3%
 MASS w_link5         14.3 cm3 ->  18.1 g solid ( 10.9 g at 0.6)  was  11.2 cm3  +27.3%
 MASS w_grip_frame    21.5 cm3 ->  27.3 g solid ( 16.4 g at 0.6)  was  20.9 cm3  +2.8%
 TORQUE masses: wrist+gripper 0.240 kg (R6 modelled 0.236; R6 cage fix +0.003 kg), payload 0.50 kg at J4 + 137.4
 MASS wrist+gripper 0.240 kg <= 0.241 kg (R9 baseline; pin is fore-side) PASS
 TORQUE J4 0.834 N.m (STS3250 rated 1.569 / 1.4 = 1.12; stage model 0.801) PASS
 TORQUE J5 0.606 N.m with J4 turned 90 (STS3215 0.98 [U] / 1.4 = 0.70) PASS
-TORQUE J2 3.32 N.m (cap 3.0; 2.46 N.m net of J2 spring [U]) - legacy 1-D model, informational only
+TORQUE J2 3.34 N.m (cap 3.0; 2.48 N.m net of J2 spring [U]) - legacy 1-D model, informational only
 TORQUE J2 workspace bound 0.371 kg at flop pose (>= 0.370 regression gate; R6 measured 0.374 < 0.38 requirement - see LOG 20) PASS
 TORQUE J2 0.36 m level-reach bound 0.424 kg (>= 0.42 = 0.38 kg payload headroom) PASS
-TORQUE J3 1.80 N.m (cap 2.0) PASS
+TORQUE J3 1.81 N.m (cap 2.0) PASS
 STRESS J4: min strut section S 64 mm3 at h 24 -> 12.5 MPa, SF 2.0 vs [U] 25 MPa PASS
 WALL cradle top: wall run 2.00 mm at (-20.0, -10.0, 10.0) PASS
 WALL cradle end: wall run 2.05 mm at (-36.5, -10.0, 0.0) PASS
@@ -45,9 +45,9 @@ ROM home pose wrist + gripper clear of every part PASS
 ROM J4 free -95..+85 deg (total 180, need >= 140) stops: + [vendor_sts3215_j6 x w_j4_cradle 189] - [w_link4 x vendor_sts3215_j4 4] PASS
 ROM J5 free -70..+70 deg (total 140, need >= 140) stops: + [w_link5 x fore_r2 3] - [w_link5 x fore_l2 3] PASS
 ROM J6 free -180..+180 deg (total 360, need >= 300) stops: + [] - [] PASS
-ROM J3 free -180..+35 deg (total 215, need >= 150) stops: + [fore_l2 x link1 147] - [] PASS
+ROM J3 free -180..+35 deg (total 215, need >= 150) stops: + [fore_l2 x link1 298] - [] PASS
 ROM J2 free -125..+60 deg (total 185, need >= 150) stops: + [vendor_sts3215_j6 x base_plate 1793] - [upper_out x base_reinf 1] PASS
-YOKE journal bore d3.4 on the J4 axis: [(0.0, 13.7, 0.0, 0.0, 1.0, 0.0), (4.95, -33.1, -4.95, 0.0, 1.0, 0.0)] PASS
+YOKE journal bore d3.4 on the J4 axis: [(4.95, -33.1, -4.95, 0.0, 1.0, 0.0), (-4.95, -33.1, -4.95, 0.0, 1.0, 0.0)] PASS
 YOKE pin d3 slip clear of journal bore + cradle bore (vols 0.00/0.00 mm3) PASS
 CLEAR J4 sweep min dist l4 x cradle = 0.50 mm at -80 deg (gate 0.50) PASS
 CLEAR J4 sweep min dist l4 x case = 0.55 mm at -80 deg (gate 0.50) PASS

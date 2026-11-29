@@ -37,7 +37,7 @@ import ap2 as P
 A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "rebuild/cyclo5/out"))
 WR = os.path.join(ROOT, "refine", "out")
 WRB = os.path.join(ROOT, "rebuild", "wrist", "out")
-WR_RB = {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin"}
+WR_RB = {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin"}
 OUT = os.path.join(HERE, "out")
 TMP = os.path.join(ROOT, "rebuild", "renders", "_tmp")
 os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
@@ -52,7 +52,7 @@ DROP = {"vendor_act_j2", "vendor_act_j3", "vendor_actout_j2", "vendor_actout_j3"
 # R9 wrist set in refine/out (posed home): w_* parts + pin + vendor proxies;
 # skip the vendor_sts3215_j4 proxy (real J4 = cad3 vendor_sts3250_j4) and all
 # fix_/stock_/tool-grip comparison exports.
-WR_PARTS = {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin",
+WR_PARTS = {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin",
             "vendor_sts3215_j5", "vendor_sts3215_j6", "vendor_sts3215_g",
             "vendor_rack_u", "vendor_rack_d", "vendor_gear_grip",
             "finger_u", "finger_d"}
@@ -109,7 +109,7 @@ for d, drop in ((A2B, DROP), (C3, set())):
             if f[:-4] in REPOSE:
                 m.apply_transform(REPOSE[f[:-4]])
             parts.append((f[:-4], g_arm(f[:-4]), m))
-for f in sorted(os.listdir(WR)):                       # R9 wrist parts, posed home
+for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):   # R9 wrist parts, posed home ([FIX1] plate/cage exist only in rebuild/wrist/out)
     if f.endswith(".stl") and f[:-4] in WR_PARTS:
         src = os.path.join(WRB if f[:-4] in WR_RB else WR, f)
         parts.append((f[:-4], g_arm(f[:-4]), trimesh.load_mesh(src, force="mesh")))
@@ -165,7 +165,7 @@ for d, drop in ((A2B, DROP), (C3, set())):
                         s = s.rotate(Axis((J3[0], 0, J3[1]), (0, 1, 0)), P.POSE_J3)
                     s = s.rotate(Axis((J2[0], 0, J2[1]), (0, 1, 0)), P.POSE_J2)
                 solids.append(s)
-for f in sorted(os.listdir(WR)):
+for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):
     if f.endswith(".step") and f[:-5] in WR_PARTS:
         solids.extend(import_step(os.path.join(WRB if f[:-5] in WR_RB else WR, f)).solids())
 cyc_names = [f[:-5] for f in sorted(os.listdir(CYC)) if f.endswith(".step")]

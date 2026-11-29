@@ -1,14 +1,14 @@
-/Users/deepakdiwan/Vector-audit/rebuild/wrist/fea/l4_scrann_roll.frd: 105677 nodes 58991 tets, 4 result blocks
-constrained 34189 (NFIX 7104 NLOAD 27085); excluded-with-elements 40370
-step1: max|U| 0.342 mm (@(66.7, -16.4, 4.0)) | raw maxVM 11.89 | filtered 11.89 | patch 6.41 MPa
-    hot VM 11.89 @n12 (14.0, 13.5, -1.6) | sig_n(y) +0.57 VM_in-layer 11.94
-    hot VM 10.35 @n24890 (14.5, 14.0, -1.6) | sig_n(y) +0.58 VM_in-layer 10.08
-    hot VM 10.33 @n461 (14.7, 13.5, -1.6) | sig_n(y) +0.51 VM_in-layer 10.49
-    hot VM 10.25 @n2122 (14.0, 14.2, -1.6) | sig_n(y) +0.78 VM_in-layer 9.56
-    hot VM 10.23 @n5514 (13.3, 13.5, -1.5) | sig_n(y) +0.46 VM_in-layer 10.40
-    raw-max VM 11.89 @n12 (14.0, 13.5, -1.6) | sig_n +0.57 VM_in-layer 11.94
-l4_scrann_roll.frd axis=y step1: filtered nodes 65307
-   tensile sig_n +8.45 / 2.31 / 2.61 MPa @n29683 (42.0, -15.4, 32.5)
-   compress sig_n -1.90 / 0.63 / 0.76 MPa @n5070 (40.0, -15.3, 34.9)
-   in-layer VM  +0.57 / 11.94 / 1.47 MPa @n12 (14.0, 13.5, -1.6)
-   interlayer tau +1.15 / 5.38 / 3.82 MPa @n2123 (14.0, 15.7, -1.6)
+/Users/deepakdiwan/Vector-audit/rebuild/wrist/fea/l4_scrann_roll.frd: 107267 nodes 59971 tets, 4 result blocks
+constrained 34249 (NFIX 7085 NLOAD 27164); excluded-with-elements 40387
+step1: max|U| 0.345 mm (@(66.7, -16.4, 4.0)) | raw maxVM 11.96 | filtered 11.96 | patch 6.44 MPa
+    hot VM 11.96 @n204 (14.0, 13.5, -1.6) | sig_n(y) +0.57 VM_in-layer 12.00
+    hot VM 10.44 @n39657 (14.5, 14.0, -1.6) | sig_n(y) +0.61 VM_in-layer 10.18
+    hot VM 10.37 @n3526 (14.7, 13.5, -1.6) | sig_n(y) +0.54 VM_in-layer 10.55
+    hot VM 10.28 @n38818 (13.3, 13.5, -1.5) | sig_n(y) +0.46 VM_in-layer 10.45
+    hot VM 10.27 @n3595 (14.0, 14.2, -1.6) | sig_n(y) +0.78 VM_in-layer 9.58
+    raw-max VM 11.96 @n204 (14.0, 13.5, -1.6) | sig_n +0.57 VM_in-layer 12.00
+l4_scrann_roll.frd axis=y step1: filtered nodes 66880
+   tensile sig_n +10.04 / 10.09 / 4.31 MPa @n479 (41.7, -14.9, 32.9)
+   compress sig_n -2.19 / 0.66 / 0.54 MPa @n53531 (40.0, -15.5, 34.7)
+   in-layer VM  +0.57 / 12.00 / 1.47 MPa @n204 (14.0, 13.5, -1.6)
+   interlayer tau +10.04 / 10.09 / 4.31 MPa @n479 (41.7, -14.9, 32.9)

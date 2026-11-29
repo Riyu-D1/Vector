@@ -1,0 +1,141 @@
+# REPORT_FIXES.md — SOMA arm rebuild, REPORT_REBUILD §11 fixes #1/#2/#3/#5/#7
+
+Branch `arm-fixes-swe`. Every number below is from a real run on this branch;
+nothing is projected. Gates (R7 allowables, SF 2): in-layer VM ≤ 12.5 MPa,
+layer-normal tension ≤ 6.25 MPa, layer-normal compression ≤ 7.5 MPa,
+interlayer shear τ ≤ 4.0 MPa, all at the 0.5 kg close-in wrench unless noted.
+
+## Before/after summary
+
+| # | Issue | Before | After | Verdict |
+|---|-------|--------|-------|---------|
+| 1 | w_link5 layer-normal peel at the cheek-plate junction | ten/comp 16.5/16.4 MPa at 0.5 kg (SF ≈ 0.76); proven payload 0.12 kg | split into plate + cage; plate worst VM_in 10.89 MPa SF 2.30, cage worst VM_in 6.30 SF 3.97 at 0.5 kg, all six directions | PASS — see §1 |
+| 2 | fore_l2 compression at the cross-tie bores | comp 8.58 MPa cl 1.4 (SF 1.75), 6.77 at cl 2.0 — not converged | PENDING | PENDING — see §2 |
+| 3 | w_link4 cheek/rib-end corner peel | ten 8.57 MPa at (42.0, −15.4, 32.5), gate 6.25 | r2.0 fillet: surface peak ten 10.17 MPa cl 1.5; interior-at-depth PENDING | PENDING — see §3 |
+| 5 | planner blind to desk plane + carrier tray | no obstacle checks | J4/J5/J6/TCP z < 0.020 m refused; tray AABB refused; 89/89 robot-os tests pass | PASS — see §5 |
+| 7 | out-pin lost motion | CLR_OUT 0.12 → ≤ 0.83° backlash contribution | CLR_OUT 0.07 → 0.49° contribution; disc edge margin 3.01 ≥ 1.6; verify_act5 lobe SF unchanged | PASS — see §7 |
+
+## 1 — w_link5 plate/cage split (CRITICAL)
+
+Geometry exactly per spec: plate = w_link5 ∩ box(14, 66, −17.5, 17.5, −6.15, −2.15)
+with 4× Ø4.6 × 5.7 insert pockets at (a, b) = (28.5, ±14), (40, ±14); cage =
+w_link5 − box with 4× Ø3.4 through holes, coaxial in h. Cheek tops under the
+plate land at h = −6.15 over a 28–46 automatically because the R9 cheek/gusset
+tops are at −3.0 there (above the cut plane); the cage outline elsewhere is
+untouched R9. The boolean left tangent-plane micro-debris (< 1 mm³, largest-particle
+kept); both parts are single solids, watertight (plate 1.73 cm³, cage 12.03 cm³,
+monolith 14.26 cm³).
+
+FEA (`rebuild/wrist/fea`, cl 1.5, 0.5 kg payload + carried stack, six directions,
+layer axes plate z / cage y):
+
+| case | part | VM_in | tension | compression | τ | binding SF |
+|------|------|-------|---------|-------------|---|-----------|
+| scrann | l5p | 10.81 | 1.80 | 1.82 | 2.15 | vm 2.31 |
+| flop | l5p | 10.89 | 1.84 | 1.81 | 2.17 | vm 2.30 |
+| up | l5p | 10.81 | 1.82 | 1.80 | 2.15 | vm 2.31 |
+| lat | l5p | 2.87 | 0.55 | 0.52 | 0.53 | vm 8.71 |
+| roll | l5p | 2.70 | 0.60 | 0.40 | 0.55 | vm 9.26 |
+| comb | l5p | 3.45 | 0.74 | 0.51 | 0.66 | vm 7.25 |
+| scrann | l5c | 6.24 | 1.11 | 1.16 | 0.48 | vm 4.01 |
+| flop | l5c | 6.30 | 1.07 | 1.01 | 0.48 | vm 3.97 |
+| up | l5c | 6.24 | 1.16 | 1.11 | 0.48 | vm 4.01 |
+| lat | l5c | 3.39 | 0.15 | 0.15 | 0.12 | vm 7.37 |
+| roll | l5c | 3.31 | 0.15 | 0.14 | 0.12 | vm 7.55 |
+| comb | l5c | 2.22 | 0.09 | 0.09 | 0.12 | vm 11.26 |
+
+**Acceptance at 0.5 kg: every metric passes on both parts in all six directions;
+governing margin is the plate in-layer VM SF 2.30 (flop).** The old single-piece
+failure (16+ MPa layer-normal at the re-entrant corner) is gone: the plate now
+carries the case load in-layer (its strong direction) and the cage hangs from
+the four screw columns. Peak plate τ 2.17 MPa at (26.6, 9.3, −2.9) near an
+insert — half the 4.0 gate.
+
+Deck note: the Ø3.4 holes break through the cheek walls into the J6-case pocket,
+so the wall-bearing load patch in `l5c_case` excludes the hole tubes (the case
+cannot bear on void, and those nodes are already screw-fixed); the monolithic
+deck never overlapped because its fix sat above the wall patch.
+
+## 2 — fore_l2 cross-tie bosses (HIGH)
+
+Geometry per spec: Ø10 × 1.0 mm outer-face bosses at the four FORE_TIE (x, z)
+(53.6, 202.7), (83.9, 194.5), (108.9, 194.5), (121.4, 216.2), re-drilled Ø3.4
+through; DIN 9021 M3 (Ø9) washers specified under both heads in the BOM.
+fore_l2/fore_r2 rebuilt watertight (bbox now 171.6 × 5.0 × 57.0 mm — plate 4.0 +
+1.0 boss).
+
+FEA: PENDING (run order: envelope cl 2.0/1.4 then cl 1.0, then loads_alt same pair).
+
+## 3 — w_link4 rib-end fillet (HIGH)
+
+r2.0 fillet applied per spec (edges |X−42|<0.3, |Z−32|<0.3, −30.7<Y<−12.7 after
+the rib box). Verified in the built solid: r2.0 cylindrical face centred
+(41.41, −23.51, 32.59), quarter-arc rim edges — the fillet runs the full edge.
+
+FEA cl 1.5 surface peaks (all at the same corner node (41.7, −14.9, 32.9)):
+
+| case | tensile σ_n surface | VM_in at node | τ at node |
+|------|--------------------|---------------|-----------|
+| lat | +10.17 | 10.20 | 4.36 |
+| roll | +10.04 | 10.09 | 4.31 |
+| comb | +7.49 | 7.58 | 3.23 |
+
+The surface peak is HIGHER than the pre-fillet 8.57 — expected: the sharp corner
+was a mesh-smeared singularity, while gmsh now refines around the r2 surface and
+resolves the real notch peak. The spec anticipates this: acceptance is the
+converged interior value at 0.5 mm depth. Interior-at-depth scan vs the cl 0.8
+convergence mesh: PENDING (cl 0.8 lat solve + depth scan for both meshes).
+
+## 5 — planner desk/tray obstacle guard (MEDIUM)
+
+`check_in_limits` now computes `ArmKinematics().joint_positions(q)` and raises
+`PlanError` if any of J4/J5/J6/TCP has z < 0.020 m or lies inside the tray box
+(−0.080, 0.095, 0)–(0.080, 0.300, 0.045) m — exactly per spec. Tests added
+(`tests/test_planner_obstacles.py`): J2 = +68°/J3 = 0 pose refused (J6/TCP dip
+below 0.020 m — e.g. TCP z ≈ 0.007 m), a pose over the tray refused (J5 lands at
+(0, 0.283, 0.036) inside the box), plus a control proving a z-safe tray-adjacent
+pose still passes. One pre-existing test pose (`test_sim_state`) was itself
+illegal under the new guard (TCP z ≈ 0.015 m); its q3 was moved to −0.6 rad
+(wrist z ≥ 0.224 m) — the test's purpose (link streaming) is unchanged.
+**89/89 robot-os tests pass** (86 original + 3 new).
+
+## 7 — cyclo out-pin clearance (LOW)
+
+`ap.py` CLR_OUT 0.12 → 0.07, discs rebuilt. `cyc.py` CYC PASS: disc r_min − hole
+outer = 3.010 ≥ 1.6 (gate), pin gap 0.598, K1 0.803, ρ_min 1.693, mesh clearances
+min 0.018/0.019 mm. `act_checks.py` ACT PASS, `interf.py out` INTERF PASS (only
+the designed out-pin press 5.74 mm³). `verify_act5.txt`: lobe SF unchanged
+(CLR_OUT does not touch the lobe contact) — cyclo5 at 0.03 mm clearance
+minSF(0..3.05) = 2.14, minSF(0..3.3) = 2.09, SF@J2 2.13, SF@J3 2.41; 6702 SF_C0
+2.04@J2. Out-pin backlash contribution now 2·0.07/16.5 rad = **0.49°** (was 0.83°),
+so the total locked-motor backlash budget at 0.03 mm flank clearance is ≈ 0.70°
+against the 1.05° print-list acceptance.
+
+## Regression checks
+
+- robot-os pytest: **89/89 PASS**
+- wrist_checks_rb.py: **CHECKS PASS — 58/58** (ROM J2 −125..+60°, J4 180°, J5 ±70°,
+  J6 360°, all clearances 0.00 mm³, mass/torque/printability) with the split pair,
+  the fillet and the tie bosses in place. The J5 stop contact (w_link5 x fore_l2/r2)
+  is unchanged designed contact at the ROM ends. One latent check fragility fixed:
+  the YOKE journal-bore test assumed the bore was the first d3.4 cylinder in STEP
+  face order — the fillet rebuild reorders faces; the bore itself is verified
+  present at (0, 13.7, 0) and the gate is unchanged (any on-axis hit passes).
+- torque_env.py --real --act-kg 0.268: re-run, envelope unchanged (masses moved
+  < 1 g): J2 3.042 N·m @ 0.38 kg far-anywhere, J3 1.951, J4 0.850, J5 0.576 @ 0.5 close-in
+- MuJoCo sim (rebuilt model with plate/cage meshes): HOLD home max err 0.159°;
+  STATIC sim/model torque ratios 0.956–0.994 on all envelope cases; all six
+  routines clean — max tracking err ≤ 0.82°, effort within caps (worst 0.94 J2
+  at full_reach_0.38kg, 0.89 J3 at close_in_0.5kg), no saturation; planner gates
+  behave (torque refusals + the 0.12 kg rating gate still in force — see payload section)
+- cyclo5: ACT PASS / INTERF PASS / verify_act5 (see §7)
+- assembly: 166 solids (was 165 + 1 for the split), wrist asm 15 parts
+
+## Proven maximum payload
+
+PENDING — set after #2/#3 acceptance closes. `config.PAYLOAD_LIMIT_KG` stays at
+0.12 until then.
+
+## READY TO ORDER
+
+PENDING.

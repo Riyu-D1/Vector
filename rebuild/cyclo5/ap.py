@@ -19,9 +19,10 @@ CLR_TOOTH = 0.03                # [D4] disc flank offset beyond the pin radius:
                                 #   (load_model.py).  Print tolerance >> 0.01, so
                                 #   this is a run-in / selective-pin-fit design:
                                 #   effective working clearance ends ~0-0.02.
-CLR_OUT = 0.12                  # [D4] out-pin hole radial clearance: the disc's
-                                #   orbit needs a print-safe gap; NOT tied to
-                                #   CLR_TOOTH or the printed hole binds.
+CLR_OUT = 0.07                  # [FIX7] 0.12 -> 0.07 (REPORT_REBUILD issue #7): the
+                                #   out-pin holes added <= 0.83 deg backlash at 0.12.  Was
+                                #   [D4] a print-safe gap for the disc orbit; still print-safe
+                                #   at 0.07 (slicer hole compensation), NOT tied to CLR_TOOTH.
 TIP_RELIEF = (0.03, 0.5)         # [REBUILD] smooth lobe-tip relief (h mm, start fraction),
                                 #   cyc.profile(); chosen by sweep8/sweep9: min lobe SF over 0..3.3 N.m
                                 #   = 2.09 @ clr<=0.03, 1.82 @ 0.05, 1.67 @ 0.08 (no low-torque dip)

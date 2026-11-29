@@ -167,6 +167,66 @@ def l5_case(name, P):
     return fix, load, [((com[0], 0.0, com[2]), F)], _grav_for(d)
 
 
+# [FIX1] split-part screw/insert centres (a, b) - p_wrist_rb.L5_SPLIT_INS
+L5_SPLIT_INS = ((28.5, 14.0), (28.5, -14.0), (40.0, 14.0), (40.0, -14.0))
+
+
+def l5p_case(name, P):
+    """[FIX1] w_link5_plate: copy of l5_case with the horn annulus fixed
+    (same scrann set) and the wrench applied at the 4 insert faces (the
+    Ø4.6 pocket walls) instead of the case pocket."""
+    name, d, _floor_only = _wrench_dir(name)
+    name, pay = _payload(name)
+    a, b, h = P[:, 0], P[:, 1], P[:, 2]
+    holes = _holes([(30.6 + O45, O45), (30.6 + O45, -O45),
+                    (30.6 - O45, O45), (30.6 - O45, -O45)])
+    shank = holes(a, b) & (h >= -4.15) & (h <= -2.05)
+    rr = np.hypot(a - 30.6, b)
+    pilot = (h >= -4.3) & (h <= -1.2) & (rr >= 3.4) & (rr <= 3.75)
+    ann = (h >= -2.25) & (rr >= 3.55) & (rr <= 9.65)
+    fix = shank | ann | pilot
+    # insert faces: Ø4.6 pocket walls at the 4 screw centres (r2.3 +- 0.35)
+    load = np.zeros(len(P), bool)
+    for ac, bc in L5_SPLIT_INS:
+        ri = np.hypot(a - ac, b - bc)
+        load |= (ri >= 1.95) & (ri <= 2.65) & (h >= -6.3) & (h <= -0.3)
+    F = tuple(f * (9.81 * pay + 1.965) for f in d)
+    com = _stack_com(pay)
+    return fix, load, [((com[0], 0.0, com[2]), F)], _grav_for(d)
+
+
+def l5c_case(name, P):
+    """[FIX1] w_link5_cage: copy of l5_case with the fix moved to the 4
+    screw-hole bands (Ø3.4 hole walls) and the same wrench applied at the
+    case pocket (floor patch + direction-matched side wall, unchanged)."""
+    name, d, floor_only = _wrench_dir(name)
+    name, pay = _payload(name)
+    a, b, h = P[:, 0], P[:, 1], P[:, 2]
+    fix = np.zeros(len(P), bool)
+    for ac, bc in L5_SPLIT_INS:
+        ri = np.hypot(a - ac, b - bc)
+        fix |= (ri >= 1.35) & (ri <= 2.05) & (h >= -14.6) & (h <= -5.9)
+    load = (h >= -52.55) & (h <= -52.2) & (a >= 17.0) & (a <= 64.5) \
+        & (np.abs(b) <= 12.4)
+    if not floor_only and d[1] > 0.3:
+        load = load | ((b >= 11.8) & (a >= 17.0) & (a <= 62.0)
+                       & (h >= -52.0) & (h <= -8.0))
+    elif not floor_only and d[1] < -0.3:
+        load = load | ((b <= -11.8) & (a >= 17.0) & (a <= 62.0)
+                       & (h >= -52.0) & (h <= -8.0))
+    # [FIX1] the Ø3.4 screw holes break through the cheek walls into the
+    # pocket (hole inner edge |b| 12.3 < wall 12.51): the J6 case cannot
+    # bear on the hole openings, and the screw-band nodes are already
+    # fixed - drop the hole tubes from the load patch so the sets are
+    # disjoint (the monolithic l5 deck never overlapped: its fix sat up
+    # in the plate band, clear of the h <= -8 wall patch).
+    for ac, bc in L5_SPLIT_INS:
+        load &= ~(np.hypot(a - ac, b - bc) <= 2.2)
+    F = tuple(f * (9.81 * pay + 1.965) for f in d)
+    com = _stack_com(pay)
+    return fix, load, [((com[0], 0.0, com[2]), F)], _grav_for(d)
+
+
 # carried stack + payload COM (W frame) as a function of payload kg -
 # masses/COMs from mass_r5.py converted to W (AB - 223.1,0,89.5); payload
 # applied at the TCP point (137.4,0,-17).
@@ -291,7 +351,8 @@ def cr_case(name, P):
     return fix, load, [((0.0, 28.0, 0.0), Fv)], _grav_for(d), None
 
 
-CASES = {"gf": gf_case, "l5": l5_case, "l4": l4_case, "cr": cr_case}
+CASES = {"gf": gf_case, "l5": l5_case, "l4": l4_case, "cr": cr_case,
+         "l5p": l5p_case, "l5c": l5c_case}
 
 
 def main(msh, inp, case):

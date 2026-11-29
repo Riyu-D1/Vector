@@ -37,8 +37,8 @@ E-stop switch,"22mm latching mushroom, 1NC, twist release (J19 loop)",1,eBay UK 
 NC loop jumper wire,J19 2-pin jumper for bench running w/o e-stop fitted,1,-,-,0.20,0.20,2026-11-01,[U]
 Servo cables 3-pin,Feetech TTL bus leads 200-300mm daisy chain x3 (+PCB end),3+1,eBay UK,https://www.ebay.co.uk/,1.00,4.00,2026-11-01,[U] - 1 cable ships with each servo
 Silicone wire kit,18AWG (motor rail) + 22AWG (signal/CAN) red+black,1 lot,Amazon UK,https://www.amazon.co.uk/,8.00,8.00,2026-11-01,[U]
-M3 fastener kit,"ISO7380+ISO10642: 10/8/6/5/4mm + 14/16mm, A2, ~300pcs",1,Amazon UK,https://www.amazon.co.uk/,8.00,8.00,2026-11-01,[U]
-Heat-set inserts M3,"M3x5.7 OD4.6, brass, for J4 cradle + carrier flanges",10+20,Amazon UK,https://www.amazon.co.uk/,4.00,4.00,2026-11-01,[U]
+M3 fastener kit,"ISO7380+ISO10642: 10/8/6/5/4mm + 14/16mm, A2, ~300pcs (incl the 4x M3x8 ISO7380 [FIX1] w_link5 plate screws)",1,Amazon UK,https://www.amazon.co.uk/,8.00,8.00,2026-11-01,[U]
+Heat-set inserts M3,"M3x5.7 OD4.6, brass, for J4 cradle + carrier flanges + 4x [FIX1] w_link5 plate/cage joint",10+20+4,Amazon UK,https://www.amazon.co.uk/,4.00,4.00,2026-11-01,[U]
 Magnet 6x2.5 diametric,N35(H) diametric NdFeB for AS5600,2+1,AMF Magnets UK,https://amfmagnets.co.uk/products/neodymium-disc-6mm-x-2-5mm-n35-diametrically-magnetised,1.40,4.20,2026-11-01,verified
 SSD1306 OLED,"0.96in I2C (J11, optional)",1,Amazon UK,https://www.amazon.co.uk/,5.00,5.00,2026-11-01,[U]
 MPU6050 IMU,"GY-521 I2C (J12, optional)",1,Amazon UK,https://www.amazon.co.uk/,3.00,3.00,2026-11-01,[U]
@@ -48,6 +48,7 @@ USB-C cable,ESP32 flashing/host link,1,Amazon UK,https://www.amazon.co.uk/,5.00,
 Heatsinks,TO-220 sink for IRF4905 + ESC thermal pads,1 lot,eBay UK,https://www.ebay.co.uk/,3.00,3.00,2026-11-01,[U]
 Loctite 243,M3 threadlock (stator/hub screws),1,Amazon UK,https://www.amazon.co.uk/,6.00,6.00,2026-11-01,[U]
 Loctite 603,retaining compound (dowels/press fits),1,Amazon UK,https://www.amazon.co.uk/,8.00,8.00,2026-11-01,[U]
+DIN 9021 washers M3,"Ø9 large-series plain washers, A2: [FIX2] fore cross-tie bolts, under both heads of the 4 tie bolts",8+2,Amazon UK,https://www.amazon.co.uk/,1.50,1.50,2026-11-29,[U] - price estimated for small pack
 PTFE/lithium grease,ring pins + disc teeth (run-in + service),1,Amazon UK,https://www.amazon.co.uk/,5.00,5.00,2026-11-01,[U]
 Feeler gauge set,metric 0.02-1.0 mm - for the calibration-coupon clearance check,1,Amazon UK,https://www.amazon.co.uk/,6.00,6.00,2026-11-02,[U] - any UK metric set
 JLCPCB carrier fab,v1.3-fixed 2-layer 135x115 HASL 1oz x5 + UK delivery+VAT,1 lot,JLCPCB,https://jlcpcb.com/,18.00,18.00,2026-11-01,[U] - quote not reachable, est landed

@@ -44,8 +44,8 @@ BOM, not printed).
 | back_spacer_j3 **D2** | cad3 | 13 | 57×4.7×56.8 | Flat ring down | No | 6 / 100% |
 | dogleg_l | arm2b | 25 | 76.1×5×99 | Flat cheek down | No | 6 / 40% |
 | dogleg_r | arm2b | 25 | 76.1×5×99 | Flat cheek down | No | 6 / 40% |
-| fore_l2 | arm2b | 31 | 171.6×4×57 | Flat plate down | No | 6 / 40% |
-| fore_r2 | arm2b | 31 | 171.6×4×57 | Flat plate down | No | 6 / 40% |
+| fore_l2 | arm2b | 38 | 171.6×5×57 ([FIX2] 5.0 fallback) | Flat plate down | No | 6 / 40% |
+| fore_r2 | arm2b | 38 | 171.6×5×57 ([FIX2] 5.0 fallback) | Flat plate down | No | 6 / 40% |
 | w_j4_cradle **R9** | refine | 20 | 49.6×52.5×29.0 | Bolt plate on bed, sleeve mouth up | Yes — under sleeve +b rim [U] | 6 / 40% |
 | w_link4 **R9** | refine | 23 | 81.7×51.3×53.2 | Horn plate down | Yes — horn counterbores, plug tunnel roof [U] | 6 / 40% |
 | w_link5 **R9** | refine | 19 | 50.2×36.2×52.2 | **keel-bottom plate on bed (up = h)** — REBUILD audit: the R5–R9 FEA assumes up = h; "−a end on bed" (up = a) puts the horn-plate bending across layers (REFINE-LOG §14) | Yes — cheek-window top edges [U] | 6 / 40% |

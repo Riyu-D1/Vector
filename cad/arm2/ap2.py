@@ -44,7 +44,7 @@ BACK_SP_D = 57.0; SEAT_6803 = 26.05; LIP_D = 22.0   # [S rebot back spacer seat 
 BRG_6803 = (17.0, 26.0, 5.0); BRG_6803_Y = (25.3, 30.3)   # [S] reBot position, kept
 FRONT_SP_M3 = 3.2; FRONT_SP_DOWEL = A.OUT_DOWEL_FLANGE_HOLE  # [D] re-drilled reBot front spacer
 PLUG_D = 4.6                                        # [D] plug every old spacer hole before re-drilling
-FORE_L_Y = (-36.6, -32.6); FORE_R_Y = (32.6, 36.6)  # [D] forearm plates, flat 4.0, 0.5 outboard of the upper plates
+FORE_L_Y = (-37.6, -32.6); FORE_R_Y = (32.6, 37.6)  # [D] forearm plates, flat 5.0 ([FIX2] fallback: 4.0+boss failed SF2, REPORT_REBUILD issue #2), 1.5 outboard of the upper plates
 DOGLEG_DY = {"L": -1.0, "R": 2.0}                   # [D] reBot doglegs moved out onto the forearm plates (reBot R dogleg overlapped its FLANGE by 1.0)
 J3_FRONT_SP_EXTRA = 1.0                             # [D] J3 front spacer 4 -> 5 (reBot spacer unioned with itself moved -1.0 Y)
 J3_FLANGE_EXTRA = 1.0                               # [D] J3 FLANGE disc +1.0 toward +Y (unioned with itself moved +1.0 Y)

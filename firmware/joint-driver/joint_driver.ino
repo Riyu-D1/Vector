@@ -49,14 +49,18 @@ extern "C" {
 #define GEAR_EFF        0.7f        /* cycloidal efficiency UNVERIFIED  */
 #define KT_MOTOR        0.0289f     /* Nm/A estimate for 4008 330KV     */
                                     /* (Kt ~= 60/(2*pi*KV)) UNVERIFIED  */
-/* Torque envelope (cyclo4/STATUS-cyc4.md, D4): the printed discs hold
- * lobe SF >= 2 only while OUTPUT torque stays under the joint cap:
+/* Torque envelope (REBUILD cyclo5, REPORT_REBUILD.md sec. 4/6): the
+ * printed discs hold lobe SF >= 2 only while OUTPUT torque stays under
+ * the joint cap:
  *   T_out = I_phase x KT_MOTOR x GEAR_RATIO x GEAR_EFF <= TQ_CAP_NM
- *   J2 cap 3.0 N·m -> 3.71 A phase;  J3 cap 2.0 N·m -> 2.47 A phase.
+ *   J2 cap 3.3 N·m -> 4.08 A phase;  J3 cap 2.2 N·m -> 2.72 A phase.
+ * (eta 0.7 [U]: lifts the worst static loads 3.05 / 1.95 N·m with
+ * 8-13 % dynamic margin; the motor-driven bound at eta 1 is
+ * 4.71 / 3.14 N·m.)
  * Enforced HERE, not only by the host: CURRENT_LIMIT_A is a hard
  * ceiling — SDO_CURRENT_LIMIT_A writes and EEPROM values are clamped
  * to it, so no host command can exceed the disc envelope. */
-#define TQ_CAP_NM       ((DEVICE_CAN_ID == CAN_NODE_J2) ? 3.0f : 2.0f)
+#define TQ_CAP_NM       ((DEVICE_CAN_ID == CAN_NODE_J2) ? 3.3f : 2.2f)
 #define CURRENT_LIMIT_A (TQ_CAP_NM / (KT_MOTOR * GEAR_RATIO * GEAR_EFF))
 #define VOLTAGE_LIMIT   8.0f        /* of the 12 V rail                 */
 /* Velocity cap — slow, smooth motion only (documented in

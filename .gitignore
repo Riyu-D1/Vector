@@ -31,3 +31,21 @@ refine/fea/*.geo
 refine/fea/*.vtu
 final/renders/_tmp/
 final/out/assembly.step
+_chk/
+# rebuild scratch (regenerable)
+rebuild/**/*.msh
+rebuild/**/*.inp
+rebuild/**/*.frd
+rebuild/**/*.dat
+rebuild/**/*.sta
+rebuild/**/*.cvg
+rebuild/**/*.12d
+rebuild/**/*.geo
+rebuild/**/*.vtu
+rebuild/**/spooles.out
+rebuild/**/step_norm/
+rebuild/sim/meshes/
+rebuild/sim/frames/
+rebuild/renders/_tmp/
+rebuild/assembly/out/assembly.step
+cad/arm2b/out/

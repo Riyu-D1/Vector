@@ -44,6 +44,12 @@ def housing():
     r0, r1 = ap.ENC_W / 2 - 0.5, 22.5                            # back-face groove pocket -> notch
     h -= Rot(0, 0, ap.WIRE_ANG) * Pos((r0 + r1) / 2, 0, (ap.ENC_GROOVE_D - 0.01) / 2) * \
         Box(r1 - r0, ap.ENC_GROOVE_W, ap.ENC_GROOVE_D + 0.01)
+    for k in range(ap.FLUTE_N):    # [REBUILD] OD weight-relief flutes over the motor zone
+        ang = ap.FLUTE_ANG0 + 360.0 * k / ap.FLUTE_N
+        if min(abs((ang - ap.WIRE_ANG + 180) % 360 - 180), 360) < 20.0:
+            continue                 # keep the wire channel/notch sector solid
+        h -= Rot(0, 0, ang) * Pos(ap.OD / 2, 0, sum(ap.FLUTE_Z) / 2) * \
+            Box(2 * ap.FLUTE_D, ap.FLUTE_W, ap.FLUTE_Z[1] - ap.FLUTE_Z[0])
     return h
 
 

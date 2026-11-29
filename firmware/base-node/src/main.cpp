@@ -109,11 +109,19 @@ void arm_clear_estop(void) {
     host_link_send_event(LKE_ESTOP_CLEARED, 0);
 }
 
+/* REBUILD: re-assert every servo's torque ceiling (config.h
+ * FT_TORQUE_LIMIT) - SRAM register 48 reloads from EEPROM on power-up. */
+static void ft_apply_torque_limits(void) {
+    for (int i = 0; i < FT_N_SERVOS; i++)
+        ft_write_u16(ft_ids[i], FT_REG_TORQUE_LIMIT, FT_TORQUE_LIMIT[i]);
+}
+
 void arm_set_armed(bool on) {
     if (on && (g_arm.estop || !g_arm.motor.motor_en)) return;
     g_arm.armed = on;
     if (on) {
         can_enable_all();
+        ft_apply_torque_limits();
         for (int i = 0; i < FT_N_SERVOS; i++)
             ft_torque_enable(ft_ids[i], true);
     } else {
@@ -259,6 +267,7 @@ void setup() {
 
     can_bus_init();
     ft_bus_init();
+    ft_apply_torque_limits();
     host_link_init();
 
     /* push driver-side current caps out of reset */

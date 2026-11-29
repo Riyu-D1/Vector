@@ -22,15 +22,17 @@ CLR_TOOTH = 0.03                # [D4] disc flank offset beyond the pin radius:
 CLR_OUT = 0.12                  # [D4] out-pin hole radial clearance: the disc's
                                 #   orbit needs a print-safe gap; NOT tied to
                                 #   CLR_TOOTH or the printed hole binds.
-TIP_RELIEF = (0.06, 0.6)         # [REBUILD] smooth lobe-tip relief (h mm, start fraction),
-                                #   cyc.profile(): SF >= 2.1 for clearance 0.01..0.08 at 3.1 N.m
+TIP_RELIEF = (0.03, 0.5)         # [REBUILD] smooth lobe-tip relief (h mm, start fraction),
+                                #   cyc.profile(); chosen by sweep8/sweep9: min lobe SF over 0..3.3 N.m
+                                #   = 2.09 @ clr<=0.03, 1.82 @ 0.05, 1.67 @ 0.08 (no low-torque dip)
 DISC_M = 1440                   # [D] points used for the disc outline in CAD
 DISC_MAT = "PETG-CF printed (A1)" # [D4] printed discs stay; pins are the only
                                 #   non-printed part (ISO 8734 steel dowels)
 
 # ---------- envelope / interface (reBot joint end) ----------
 OD = 57.0                       # [S rebot-adapt2] R28.5 joint end
-L_TOTAL = 55.5                  # [REBUILD] 55.0 -> 55.5 (thicker discs); back spacer 4.7 -> 4.2
+L_TOTAL = 55.0                  # [D] back face -> output face, gate limit 55.0 (unchanged: the
+                                #   flange/spring stack sits 0.6 behind the back face)
 LINK_PCD = 50.0; LINK_N = 6; LINK_ANG0 = 0.0     # [S rebot] 6x M3 back pattern
 LINK_PILOT_D = 2.5; LINK_PILOT_L = 3.2           # [D] M3 thread-forming pilot (PETG) [U grip]
 OUT_M3_PCD = 27.0; OUT_M3_ANG = (0.0, 120.0, 240.0)      # [S rebot/GIM-36 PCD27, angles D]
@@ -61,20 +63,20 @@ MOT_RECESS = (9.1, 0.6)         # [S BOPP STEP: retaining washer d9.07, 0.5 insi
 Z_MOTOR = (Z_STATOR, Z_STATOR + MOT_H)   # [D] A1c: stator base -> bell top (bell top faces the gearbox)
 Z_ADAPT = (Z_MOTOR[1], Z_MOTOR[1] + 3.0)  # [D] A1c: hub rotor flange, 4.0 thick, clamped on the bell top
 ADAPT_L = 44.0; ADAPT_W = 20.0; ADAPT_CTR = (3.0, 4.0)  # [S Dongil adapter 44x20 bar] ends trimmed to d44; centre clearance d, depth [U bell centre]
-DZF = 0.5                       # [REBUILD] everything in front of the discs moves +0.5
+DZF = 0.0                       # [REBUILD] nothing in front of the carrier plate moves
 Z_DISC1 = (32.65 + DZ, 37.65 + DZ)  # [REBUILD] 5.0 thick (D4 4.25)
 Z_DISC2 = (37.80 + DZ, 42.80 + DZ)  # [REBUILD] 5.0 thick; top clears carrier plate 42.9
 Z_B6702_1 = (33.15 + DZ, 37.15 + DZ)  # [D4] 6702 #1 (4.0 w) centred under disc1
 Z_B6702_2 = (38.30 + DZ, 42.30 + DZ)  # [D4] 6702 #2 (4.0 w) centred under disc2
 Z_RINGPIN = (32.0 + DZ, 44.0 + DZ)  # [REBUILD] ring pins 3x12 (was 3x10) on the groove floors
-Z_HUB = (Z_ADAPT[0], 47.2 + DZ + DZF)  # [D] A1c: rotor flange Z_ADAPT, cam1 to Z_CAM_SPLIT, cam2 to Z_STUB0, stub to 47.2
+Z_HUB = (Z_ADAPT[0], 47.7 + DZ)  # [D] A1c: rotor flange Z_ADAPT, cam1 to Z_CAM_SPLIT, cam2 to Z_STUB0, stub to 47.2
 Z_CAM_SPLIT = 37.725 + DZ; Z_STUB0 = 42.75 + DZ
-Z_CARRIER_PLATE = (42.9 + DZ, 45.9 + DZ)  # [D]
-Z_PIN_RING = (44.0 + DZ, 45.9 + DZ)  # [D] spacer: ring pins -> 6808 outer race
-Z_6808 = (45.9 + DZ, 52.9 + DZ)  # [S 6808 width 7]
-Z_SPIGOT = (45.9 + DZ, 52.9 + DZ)  # [D] carrier spigot inside the 6808
-Z_FRONT_RING = (52.9 + DZ, 54.9 + DZ)  # [D] retains 6808 outer race; housing ends at 54.4
-Z_FLANGE = (52.9 + DZ, 55.5 + DZ)  # [D] out_flange, proud of housing by 0.6
+Z_CARRIER_PLATE = (42.9 + DZ, 45.4 + DZ)  # [REBUILD] 3.0 -> 2.5 thick (FEA SF 72 shear)  # [D]
+Z_PIN_RING = (44.0 + DZ, 45.4 + DZ)  # [REBUILD] 1.9 -> 1.4 (ring pins now end at 44.0)  # [D] spacer: ring pins -> 6808 outer race
+Z_6808 = (45.4 + DZ, 52.4 + DZ)  # [S 6808 width 7]
+Z_SPIGOT = (45.4 + DZ, 52.4 + DZ)  # [D] carrier spigot inside the 6808
+Z_FRONT_RING = (52.4 + DZ, 54.4 + DZ)  # [D] retains 6808 outer race; housing ends at 54.4
+Z_FLANGE = (52.4 + DZ, 55.0 + DZ)  # [D] out_flange, proud of housing by 0.6
 Z_OUTPIN = (33.0 + DZ, 47.0 + DZ)  # [REBUILD] output pins 3x14, pressed 4.1 deep into carrier
 Z_685 = (42.9 + DZ, 47.9 + DZ)  # [S 685 width 5]
 
@@ -120,3 +122,10 @@ ENC_W = 23.4                    # [U] AS5600 board 23 x 23 + 0.4 (Q4)
 ENC_WINDOW_D = 10.0             # [D] chip window through the back wall
 MAG = (6.0, 2.5)                # [S] 6 x 2.5 diametric N35 magnet
 # chip face at z ~3.75 [U SOIC-8 1.75 tall] -> magnet gap 0.95 (AS5600 wants 0.5-3) [U]
+
+# ---------- [REBUILD] housing OD weight-relief flutes ----------
+# housing FEA SF ~790 (J2) / ~1660 (J3) at the old loads (FULLCHECK sec. 4)
+# -> 2.0 mm deep axial flutes over the motor zone; wall left 3.8 mm over
+# the 45.4 motor bore; Z 5..30 stays clear of the back-face pilots (Z<3.2)
+# and of the upper-plate ring grip at the output end (Z > 48).
+FLUTE_N = 12; FLUTE_ANG0 = 15.0; FLUTE_W = 6.0; FLUTE_D = 2.0; FLUTE_Z = (5.0, 30.0)

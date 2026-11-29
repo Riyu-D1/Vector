@@ -53,7 +53,7 @@ def load_model(real=False, act_kg=None, extra=None, wrist=None, j4_kg=None):
     G1.PARTS = [p for p in G1.PARTS if not (p[0] == "fore" and abs(p[1] - 0.02186139) < 2e-5)]
     parts = list(G1.PARTS)
     if wrist is not None:                       # replace the wrist plastic rows
-        rm = {("fore", 0.01222), ("wrist4", 0.01392), ("wrist5", 0.01121), ("grip", 0.01598)}
+        rm = {("fore", 0.01222), ("fore", 0.00095), ("wrist4", 0.01392), ("wrist5", 0.01121), ("grip", 0.01598)}
         parts = [p for p in parts if not any(p[0] == b and abs(p[1] - m) < 2e-5 for b, m in rm)]
         parts += wrist
     if act_kg is not None:                      # the two 0.300 [U] module rows

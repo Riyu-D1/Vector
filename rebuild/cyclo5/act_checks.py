@@ -8,6 +8,6 @@ for n in P:
     wt = bool(m.is_watertight); ok &= wt
     print(f"{n}: watertight={wt} rmax={r:.2f}")
 L = zmax - zmin
-print(f"LENGTH {L:.2f} {'OK' if L <= 55.5 + 0.01 else 'BAD'}"); ok &= L <= 55.51
+print(f"LENGTH {L:.2f} {'OK' if L <= 55.0 + 0.01 else 'BAD'}"); ok &= L <= 55.01
 print(f"OD {2*rmax:.2f} {'OK' if 2*rmax <= 57.0 + 0.02 else 'BAD'}"); ok &= 2 * rmax <= 57.02
 print("ACT PASS" if ok else "ACT FAIL"); sys.exit(0 if ok else 1)

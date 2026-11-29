@@ -72,18 +72,29 @@ J6_SUBLIM_J5_NEG = math.radians(110)
 JOINT_VEL_MAX = [1.5, 0.5, 0.5, 2.0, 2.5, 2.5]
 JOINT_ACC_MAX = [4.0, 3.0, 3.0, 8.0, 8.0, 12.0]
 
-# Rated joint torques (N·m) — stage W1 + fea_arm3; J1/J5/J6 [U].
-RATED_TORQUE_NM = [0.98, 3.5, 2.25, 0.98, 0.98, 0.98]
-TORQUE_DERATE = 0.80                  # planner refuses >80% of rated
+# Rated joint torques (N·m) — REBUILD (REPORT_REBUILD.md sec. 6):
+#   J1/J4 Feetech STS3250 rated 16 kg·cm = 1.569 N·m (stall 4.90) [S ds A/0]
+#   J5/J6 Feetech STS3215-C018 rated 10 kg·cm = 0.981 N·m (stall 2.94) [S]
+#   J2/J3 = the printed-cycloid output torque caps below (not a servo
+#   rating): the planner may use the full cap, servos keep the 80 % derate.
+RATED_TORQUE_NM = [1.569, 3.3, 2.2, 1.569, 0.981, 0.981]
+TORQUE_DERATE = 0.80                  # planner refuses >80% of servo rated
+JOINT_DERATE = [0.80, 1.0, 1.0, 0.80, 0.80, 0.80]   # per joint (J2/J3 = cap)
 
 # ------------------------------------------------------------- CAN (J2-J3)
 CAN_NODE_IDS = {1: 2, 2: 3}           # joint index -> CAN node id
 CAN_BITRATE = 1_000_000
 
-# D4 printed-disc torque envelope (cyclo4/STATUS-cyc4.md): joint index
-# -> max output torque the discs may see. The planner refuses waypoints
-# above these caps AND the ESC clamps phase current to the same bound.
-TORQUE_CAP_NM = {1: 3.0, 2: 2.0}      # J2, J3 (0-based joint index)
+# REBUILD cyclo5 torque caps (rebuild/cyclo5, REPORT_REBUILD.md sec. 4/6):
+# joint index -> output torque the planner may command.  J2 3.3 N·m = the
+# real worst static torque 3.05 N·m (0.38 kg at full horizontal reach, real
+# mass model) + 8 % for the dynamic share seen in the MuJoCo routines; J3
+# 2.2 = 1.95 N·m (0.5 kg close-in) + 13 %.  The ESC phase-current clamp
+# below is sized at the [U] efficiency 0.7 so the arm can LIFT these loads;
+# the motor-driven upper bound (eta -> 1, stall into an obstacle) is
+# I_cap*Kt*40 = 4.71 / 3.14 N·m, inside the disc contact model's verified
+# range (REPORT_REBUILD.md sec. 4).
+TORQUE_CAP_NM = {1: 3.3, 2: 2.2}      # J2, J3 (0-based joint index)
 GEAR_RATIO = 40.0                     # cycloidal 40:1
 GEAR_EFF = 0.7                        # UNVERIFIED
 MOTOR_POLE_PAIRS = 7                  # 4008 assumed 12N14P (UNVERIFIED)
@@ -91,13 +102,24 @@ KT_MOTOR = 60.0 / (2.0 * math.pi * 330.0)   # ~0.0289 N·m/A, Tarot 4008
                                           # 330KV estimate (UNVERIFIED)
 # Driver phase-current caps (A), CAN order [J2, J3]:
 #   I_cap = T_cap / (KT_MOTOR * GEAR_RATIO * GEAR_EFF)
-#   J2 3.0 N·m -> 3.71 A, J3 2.0 N·m -> 2.47 A
+#   J2 3.3 N·m -> 4.08 A, J3 2.2 N·m -> 2.72 A
 CURRENT_LIMIT_A = [TORQUE_CAP_NM[1] / (KT_MOTOR * GEAR_RATIO * GEAR_EFF),
                    TORQUE_CAP_NM[2] / (KT_MOTOR * GEAR_RATIO * GEAR_EFF)]
 
 # ------------------------------------------------------ Feetech (bus A)
-# channel index -> servo id: J1 STS3250, J4/J5/J6 STS3215, GRIP STS3215
+# channel index -> servo id: J1 STS3250, J4 STS3250, J5/J6 STS3215, GRIP STS3215
 SERVO_IDS = {0: 1, 3: 4, 4: 5, 5: 6, 6: 7}
+# REBUILD: Feetech torque-limit register 48 (0..1000 = 0..100 % of stall),
+# written by the base node at boot and on every ARM (mirror of
+# firmware/base-node/src/config.h FT_TORQUE_LIMIT).  Each is >= 1.3x the
+# joint's worst static torque in the payload envelope and keeps a stalled
+# servo from loading the printed wrist far past its FEA load case.
+#   J1 40 % of 4.90 = 1.96 N·m (no gravity load; inertia + friction)
+#   J4 22 % of 4.90 = 1.08 N·m (worst static 0.85 @ 0.5 kg close-in)
+#   J5 26 % of 2.94 = 0.76 N·m (worst static 0.58)
+#   J6 20 % of 2.94 = 0.59 N·m (worst static 0.01)
+#   GRIP 15 % of 2.94 = 0.44 N·m -> ~27 N per finger (m1 16T pinion r 8 mm)
+SERVO_TORQUE_LIMIT = {0: 400, 3: 220, 4: 260, 5: 200, 6: 150}
 SERVO_BAUD = 1_000_000                # factory default; UNVERIFIED on
                                       # this wiring — confirm on bench
 SERVO_COUNTS_PER_RAD = 4096.0 / (2.0 * math.pi)

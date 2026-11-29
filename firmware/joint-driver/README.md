@@ -27,8 +27,8 @@ Edit the top of `joint_driver.ino` before flashing each board:
 
 | Joint | `DEVICE_CAN_ID` | `CAN_TERM_LAST` | `TQ_CAP_NM` | current cap |
 |---|---|---|---|---|
-| J2 shoulder | 2 | false | 3.0 N·m | 3.71 A |
-| J3 elbow | 3 | true (last on bus) | 2.0 N·m | 2.47 A |
+| J2 shoulder | 2 | false | 3.3 N·m | 4.08 A |
+| J3 elbow | 3 | true (last on bus) | 2.2 N·m | 2.72 A |
 
 `TQ_CAP_NM` is the F1/D4 output-torque cap; `CURRENT_LIMIT_A` is
 derived from it (`T = I × KT_MOTOR × GEAR_RATIO × GEAR_EFF ≤ TQ_CAP_NM`)

@@ -162,21 +162,28 @@ def gravity_torques(q, payload_kg=0.0):
     return tau
 
 
+def _derates(derate):
+    """per-joint derate list: explicit scalar -> all joints, else the
+    config.JOINT_DERATE table (servos 80 % of rated, J2/J3 the full cap)."""
+    if derate is not None:
+        return [derate] * 6
+    return list(getattr(config, "JOINT_DERATE", [config.TORQUE_DERATE] * 6))
+
+
 def max_payload(q, derate=None):
     """Largest TCP payload (kg) such that every joint's static gravity
     torque stays within `derate` * rated. Returns
     (payload_kg, limiting_joint_index, per_joint_bounds_kg).
     A joint that already exceeds its derated torque on links alone
     yields a bound of 0 (or negative headroom, reported as 0)."""
-    if derate is None:
-        derate = config.TORQUE_DERATE
+    der = _derates(derate)
     geo, tcp, T = _joint_geometry(q)
     gvec = np.array([0.0, 0.0, -G])
     tau_links = gravity_torques(q, 0.0)
 
     bounds = []
     for i in range(6):
-        allowed = derate * config.RATED_TORQUE_NM[i]
+        allowed = der[i] * config.RATED_TORQUE_NM[i]
         p_i, a_i = geo[i]
         k = float(np.dot(np.cross(tcp - p_i, gvec), a_i))   # Nm per kg
         if abs(k) < 1e-9:
@@ -192,12 +199,11 @@ def max_payload(q, derate=None):
 
 def torque_ok(q, payload_kg=0.0, derate=None):
     """(ok, worst_joint, worst_ratio) — worst_ratio = max |tau|/rated."""
-    if derate is None:
-        derate = config.TORQUE_DERATE
+    der = _derates(derate)
     tau = gravity_torques(q, payload_kg)
     worst, wi = 0.0, 0
     for i in range(6):
-        lim = derate * config.RATED_TORQUE_NM[i]
+        lim = der[i] * config.RATED_TORQUE_NM[i]
         ratio = abs(tau[i]) / lim if lim > 0 else 0.0
         if ratio > worst:
             worst, wi = ratio, i

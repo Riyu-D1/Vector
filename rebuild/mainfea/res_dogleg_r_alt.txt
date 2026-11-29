@@ -1,0 +1,90 @@
+==== dogleg_r @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py dogleg_r_alt 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/dogleg_r.step dogleg_r_alt
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/dogleg_r_alt.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/dogleg_r_alt.inp dogleg_r
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/dogleg_r_alt.inp: 67125 nodes 40000 C3D10 NFIX=7153 NLOAD=4611 (0 dropped, 0 inverted)
+  F=[3.26, 0.0, 7.31] N  M=[-2.9, -1638.8, 1.3] N.mm at ref [-20.0, 0.0, 270.2]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/dogleg_r_alt
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 166089
+ number of nonzero lower triangular matrix elements
+ 6149901
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        71739
+   elements:        55066
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            5
+   single point constraints:        35292
+   multiple point constraints:        13834
+   terms in all multiple point constraints:        82999
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            3
+   terms in all sets:        91764
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            7
+   data points in all amplitudes:            7
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/dogleg_r_alt.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/dogleg_r_alt.inp 0,1,0
+dogleg_r_alt.frd: 67125 nodes 40000 tets | constrained 11764 tainted 18594
+  vm    peak   4.442 MPa SF   5.63 @(10.0, 36.6, 232.9)
+  norm  peak   0.393 MPa SF  31.78 @(-5.8, 36.6, 216.3)
+  comp  peak   5.448 MPa SF   2.75 @(10.3, 36.6, 233.0)
+  shear peak   0.740 MPa SF  10.82 @(10.3, 37.7, 233.6)  | vs 6.1 SF 8.25
+  max|U| 0.214 mm | raw maxVM 6.76
+  BINDING: comp (SF 2.75)

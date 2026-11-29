@@ -31,16 +31,22 @@ the full payload envelope:
 - firmware caps, servo torque limits and the payload gate
 
 **Maximum safe payload: 0.12 kg proven** (SF ≥ 2 at every node, every pose
-direction). This is set by `w_link5`. It is interpolated from the p10–p25
-FEA points, and the 0.12 kg solve is in §5.
+direction). This is set by `w_link5` and was solved directly at 0.12 kg in all
+six wrist load directions (§5); 0.15 kg already fails.
+
+The next two limits are bounds by linear scaling of solved cases, not direct
+solves:
+
+- `w_link4` cheek edge: 8.57 MPa at 0.5 kg → about 0.36 kg
+- `fore_l2` envelope direction: SF 1.75 at 0.5 kg close-in → about 0.42 kg
 
 - 0.25 kg is defensible only if the `w_link5` lip and `w_link4` cheek-edge
   peaks are accepted as mesh singularities. That was FULLCHECK's convention,
   and it overlooked the lip's layer-normal compression (SF 1.57 at 0.25 kg).
   I do not accept it for an SF 2 sign-off.
-- The actuators, links and servos carry **0.38 kg anywhere / 0.5 kg close-in**
-  at SF 2. Fixing `w_link5` (issue #1) is the remaining step to the full
-  rating.
+- The actuators, the other links and the servos carry **0.38 kg anywhere /
+  0.5 kg close-in** at SF 2. Issues #1 (w_link5), #2 (fore_l2) and #3
+  (w_link4 edge) are the remaining steps to the full rating.
 - The planner now refuses payloads above `PAYLOAD_LIMIT_KG = 0.12 kg` (the
   verified limit) unless a caller explicitly opts in for bench or sim
   studies. Raise the gate only with new FEA evidence once issue #1 is closed.
@@ -236,7 +242,50 @@ Same pipeline as FULLCHECK (`rebuild/mainfea/`), with the new wrenches from
 The lower SF governs. Before = FULLCHECK at 0.25 kg. Allowables: VM 25,
 normal 12.5, compression 15, shear 8 MPa.
 
-<<MAINFEA>>
+| Part | Before SF @0.25 kg (FULLCHECK) | After SF, envelope max-|M| pose | After SF, FULLCHECK pose dir. @ envelope payload | Governing after | SF2 |
+|---|---|---|---|---|---|
+| cy2_carrier | 71.67 (shear) | 53.61 (shear) | - | **53.61 (shear)** | PASS |
+| cy2_housing | 786.62 (comp) | 699.71 (norm) | - | **699.71 (norm)** | PASS |
+| cy2_out_flange | 30.53 (norm) | 27.77 (norm) | - | **27.77 (norm)** | PASS |
+| dogleg_l | 3.34 (comp) | 4.35 (comp) | - | **4.35 (comp)** | PASS |
+| dogleg_r | 3.22 (comp) | 4.08 (comp) | 2.75 (comp) | **2.75 (comp)** | PASS |
+| fore_l2 | 3.16 (comp) | 1.75 (comp) | 2.39 (comp) | **1.75 (comp)** | FAIL |
+| fore_r2 | 10.03 (comp) | 6.59 (comp) | - | **6.59 (comp)** | PASS |
+| front_spacer_j2 | 7.18 (comp) | 6.64 (comp) | - | **6.64 (comp)** | PASS |
+| front_spacer_j3 | 17.99 (comp) | 9.87 (comp) | - | **9.87 (comp)** | PASS |
+| link1 | 3.44 (comp) | 3.04 (norm) | - | **3.04 (norm)** | PASS |
+| upper_back | 5.62 (comp) | 3.23 (comp) | - | **3.23 (comp)** | PASS |
+| upper_out | 6.28 (comp) | 3.23 (comp) | 4.98 (comp) | **3.23 (comp)** | PASS |
+| back_spacer_j2 (scaled) | 23.73 (comp) | - | - | **19.33 (comp, x1/1.23)** | PASS |
+| back_spacer_j3 (scaled) | 43.04 (comp) | - | - | **27.74 (comp, x1/1.55)** | PASS |
+| base_link (scaled) | 75.17 (comp) | - | - | **61.86 (comp, x1/1.22)** | PASS |
+| base_plate (scaled) | 3462.01 (shear) | - | - | **2849.22 (shear, x1/1.22)** | PASS |
+| base_reinf (scaled) | 15.80 (comp) | - | - | **13.00 (comp, x1/1.22)** | PASS |
+| cy3_carrier (scaled) | 146.85 (shear) | - | - | **94.63 (shear, x1/1.55)** | PASS |
+| cy3_housing (scaled) | 1662.86 (norm) | - | - | **1071.56 (norm, x1/1.55)** | PASS |
+| cy3_out_flange (scaled) | 61.47 (comp) | - | - | **39.61 (comp, x1/1.55)** | PASS |
+| flange_j2 (scaled) | 28.44 (comp) | - | - | **23.17 (comp, x1/1.23)** | PASS |
+| flange_j3 (scaled) | 79.42 (comp) | - | - | **51.18 (comp, x1/1.55)** | PASS |
+| j1_cradle (scaled) | 7636.20 (comp) | - | - | **6284.56 (comp, x1/1.22)** | PASS |
+| j4_cradle (scaled) | 841.42 (comp) | - | - | **496.96 (comp, x1/1.69)** | PASS |
+| yaw_limit (scaled) | 311.24 (shear) | - | - | **256.15 (shear, x1/1.22)** | PASS |
+
+Reading the table:
+
+- **Re-run** rows were solved on this branch: the cl 2.0 mesh, plus cl 1.4
+  for the binding parts. Fine-mesh values govern where present.
+- The fore_l2 FULLCHECK-direction run converged (2.40 → 2.39). The
+  envelope-direction run did not (2.21 → 1.75) — that is issue #2.
+- dogleg_r alt is coarse-only (2.75). FULLCHECK's coarse → fine shift for
+  that part was −6 %, which would put it at about 2.6.
+- **(scaled)** rows were not re-run (host time budget). They are the
+  FULLCHECK SF divided by the worse of the |M| and |F| load ratios over both
+  after-cases. This is linear elastic, so it is exact for the same pose
+  direction.
+- The cy3 cyclo5 parts are bounded by the re-run cy2 parts: same geometry,
+  1.56× the wrench.
+- Load cases are in `rebuild/mainfea/loads.json` and `loads_alt.json`, raw
+  results in `res_*.txt`.
 
 ## 9. Print orientation, fit, fasteners, wiring, PCB/base, BOM
 
@@ -274,7 +323,7 @@ normal 12.5, compression 15, shear 8 MPa.
 | w_link4 governing SF @ 0.5 kg | 1.48 (VM), 1.13 (edge) | **2.09** (VM), 2.06 (τ), 1.46 (edge) |
 | w_grip_frame governing SF @ 0.5 kg | 1.47–1.69 | **2.03** |
 | w_link5 governing SF @ 0.5 / 0.25 kg | 0.76 / 1.29 | unchanged (issue #1) |
-| Main links min SF | 3.16 @ 0.25 kg | see §8 at the 0.38 / 0.5 envelope |
+| Main links min SF | 3.16 @ 0.25 kg | 1.75 fore_l2 (envelope direction, conservative BC, issue #2; 2.39 in the FULLCHECK direction); every other part ≥ 2.75 at the 0.38 / 0.5 envelope (§8) |
 | Servo torque limits | none | 5 registers set + re-asserted |
 | Planner mass model / J4 rating | stale D6, 0.98 N·m | real model, 1.569 N·m |
 | Sim | J1 ±180, stale forces, no payload | J1 ±150, firmware caps, payload, 6 planner-streamed routines |

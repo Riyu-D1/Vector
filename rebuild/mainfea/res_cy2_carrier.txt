@@ -1,0 +1,90 @@
+==== cy2_carrier @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py cy2_carrier 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/cy2_carrier.step cy2_carrier
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_carrier.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_carrier.inp cy2_carrier
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_carrier.inp: 53423 nodes 34163 C3D10 NFIX=16761 NLOADM=8762 NLOADF=1561 (0 dropped, 0 inverted)
+  F=[0.0, -14.2, -0.0] N  M=[13.4, 0.0, 3045.1] N.mm at ref [0.0, 0.0, 23.4]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_carrier
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 79029
+ number of nonzero lower triangular matrix elements
+ 2818170
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        63752
+   elements:        43174
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            3
+   single point constraints:        81252
+   multiple point constraints:        30970
+   terms in all multiple point constraints:       185815
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            4
+   terms in all sets:        95410
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            5
+   data points in all amplitudes:            5
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_carrier.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_carrier.inp 0,0,1
+cy2_carrier.frd: 53423 nodes 34163 tets | constrained 27084 tainted 40232
+  vm    peak   0.297 MPa SF  84.17 @(1.8, 7.4, 51.2)
+  norm  peak   0.039 MPa SF 322.35 @(0.8, 7.9, 47.6)
+  comp  peak   0.270 MPa SF  55.57 @(1.8, 7.4, 51.2)
+  shear peak   0.149 MPa SF  53.61 @(1.8, 7.4, 51.2)  | vs 6.1 SF 40.87
+  max|U| 0.000 mm | raw maxVM 0.52
+  BINDING: shear (SF 53.61)

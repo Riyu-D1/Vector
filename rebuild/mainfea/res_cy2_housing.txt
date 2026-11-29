@@ -1,0 +1,90 @@
+==== cy2_housing @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py cy2_housing 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/cy2_housing.step cy2_housing
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_housing.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_housing.inp cy2_housing
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_housing.inp: 187221 nodes 110744 C3D10 NFIX=61873 NLOADM=16182 NLOADF=1193 (0 dropped, 0 inverted)
+  F=[-14.2, -0.0, -0.0] N  M=[0.0, -13.4, 3045.1] N.mm at ref [0.0, 0.0, 23.4]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_housing
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 323931
+ number of nonzero lower triangular matrix elements
+ 11761464
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:       204602
+   elements:       156311
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            3
+   single point constraints:       237744
+   multiple point constraints:        52126
+   terms in all multiple point constraints:       312751
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            4
+   terms in all sets:       300736
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            5
+   data points in all amplitudes:            5
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_housing.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/cy2_housing.inp 0,0,1
+cy2_housing.frd: 187221 nodes 110744 tets | constrained 79248 tainted 104684
+  vm    peak   0.015 MPa SF 1665.26 @(25.2, -6.4, 44.9)
+  norm  peak   0.018 MPa SF 699.71 @(-25.0, -7.4, 44.9)
+  comp  peak   0.018 MPa SF 813.34 @(25.0, -7.4, 44.9)
+  shear peak   0.004 MPa SF 1850.66 @(-28.0, 5.3, 45.4)  | vs 6.1 SF 1411.13
+  max|U| 0.000 mm | raw maxVM 0.06
+  BINDING: norm (SF 699.71)

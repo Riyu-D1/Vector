@@ -16,3 +16,75 @@ certain conditions, see gpl.htm
 ************************************************************
 
 You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 29709
+ number of nonzero lower triangular matrix elements
+ 1058193
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        18296
+   elements:        13241
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            5
+   single point constraints:        17508
+   multiple point constraints:         7669
+   terms in all multiple point constraints:        46009
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            3
+   terms in all sets:        23682
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            7
+   data points in all amplitudes:            7
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j3.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j3.inp 0,1,0
+front_spacer_j3.frd: 15737 nodes 8923 tets | constrained 5836 tainted 8487
+  vm    peak   1.179 MPa SF  21.21 @(-16.4, -31.6, 257.8)
+  norm  peak   0.206 MPa SF  60.67 @(-15.9, -31.6, 256.3)
+  comp  peak   1.519 MPa SF   9.87 @(-16.0, -36.6, 256.9)
+  shear peak   0.336 MPa SF  23.78 @(-16.6, -33.6, 258.2)  | vs 6.1 SF 18.13
+  max|U| 0.004 mm | raw maxVM 1.73
+  BINDING: comp (SF 9.87)

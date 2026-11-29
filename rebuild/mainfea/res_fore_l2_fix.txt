@@ -1,0 +1,184 @@
+
+==== fore_l2 envelope @cl=2.0 ====
+==== fore_l2 @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py fore_l2_env_c20 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/fore_l2.step fore_l2_env_c20
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c20.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c20.inp fore_l2
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c20.inp: 251020 nodes 160800 C3D10 NFIX=26610 NLOAD=4617 (39 dropped, 0 inverted)
+  F=[-3.01, 0.0, -6.77] N  M=[1.1, 851.4, -0.5] N.mm at ref [96.4, 0.0, 216.2]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c20
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 4 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 659385
+ number of nonzero lower triangular matrix elements
+ 25586415
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:       255718
+   elements:       200670
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            5
+   single point constraints:        93681
+   multiple point constraints:        13852
+   terms in all multiple point constraints:        83107
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            3
+   terms in all sets:       352827
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            7
+   data points in all amplitudes:            7
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c20.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c20.inp 0,1,0
+fore_l2_env_c20.frd: 251020 nodes 160800 tets | constrained 31227 tainted 40333
+  vm    peak   5.237 MPa SF   4.77 @(50.8, -32.6, 201.3)
+  norm  peak   0.594 MPa SF  21.04 @(50.7, -36.7, 202.0)
+  comp  peak   5.989 MPa SF   2.50 @(50.8, -32.6, 201.3)
+  shear peak   1.135 MPa SF   7.05 @(50.8, -33.3, 201.5)  | vs 6.1 SF 5.38
+  max|U| 0.217 mm | raw maxVM 6.32
+  BINDING: comp (SF 2.50)
+
+==== fore_l2 envelope @cl=1.4 ====
+==== fore_l2 @cl=1.4 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py fore_l2_env_c14 1.4 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/fore_l2.step fore_l2_env_c14
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c14.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c14.inp fore_l2
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c14.inp: 326358 nodes 211121 C3D10 NFIX=31560 NLOAD=4867 (52 dropped, 0 inverted)
+  F=[-3.01, 0.0, -6.77] N  M=[1.1, 851.4, -0.5] N.mm at ref [96.4, 0.0, 216.2]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c14
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 4 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 869799
+ number of nonzero lower triangular matrix elements
+ 33904731
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:       331340
+   elements:       260091
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            5
+   single point constraints:       109281
+   multiple point constraints:        14602
+   terms in all multiple point constraints:        87607
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            3
+   terms in all sets:       458669
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            7
+   data points in all amplitudes:            7
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c14.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fore_l2_env_c14.inp 0,1,0
+fore_l2_env_c14.frd: 326358 nodes 211121 tets | constrained 36427 tainted 48276
+  vm    peak   5.237 MPa SF   4.77 @(50.7, -32.6, 201.6)
+  norm  peak   1.105 MPa SF  11.31 @(50.6, -37.6, 202.6)
+  comp  peak   5.899 MPa SF   2.54 @(50.7, -32.6, 201.6)
+  shear peak   0.933 MPa SF   8.58 @(50.6, -37.6, 202.6)  | vs 6.1 SF 6.54
+  max|U| 0.217 mm | raw maxVM 6.52
+  BINDING: comp (SF 2.54)

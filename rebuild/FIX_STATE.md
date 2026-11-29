@@ -277,3 +277,45 @@ UPDATE 7b: test_torque_caps.py:66 payload refusal test uses fixed 0.38 — must 
   had already been deleted. run_fix3_depth.sh made reproducible without /tmp.
 - run_fix2_fea.sh rewritten for strictly one ccx job at a time and immediate
   scratch cleanup after each captured result. READY to launch 5mm fallback FEA.
+
+## UPDATE 16 — issue #2 fallback FEA in progress
+- 5mm fallback envelope cl2.0 solve finished and scratch cleaned: vm 5.237 SF4.77,
+  norm 0.594 SF21.04, comp 5.989 SF2.50 @ (50.8,-32.6,201.3), shear 1.135 SF7.05;
+  binding comp SF2.50. Raw output appended in rebuild/mainfea/res_fore_l2_fix.txt.
+- envelope cl1.4 is solving now (326358 nodes/211121 tets), strictly one ccx job.
+  Do not rerun cl2.0 if resuming; inspect result-file sections and continue missing jobs.
+- envelope cl1.4 finished and scratch cleaned: vm 5.237 SF4.77, norm 1.105 SF11.31,
+  comp 5.899 SF2.54 @ (50.7,-32.6,201.6), shear 0.933 SF8.58; binding comp SF2.54.
+  cl2.0 -> cl1.4 governing compression change -1.5%. envelope cl1.0 meshing/solving next.
+- envelope cl1.0 SPOOLES solve SEGFAULTED (ccx rc=-11) at 426258 nodes/1.28M DOF;
+  scratch was cleaned and the failure log preserved as res_fore_l2_fix_c10_spooles_fail.txt.
+  fc_deck.py now supports RB_SOLVER on *STATIC; remaining cl1.0 jobs will use
+  ITERATIVE CHOLESKY (syntax established in verify/STATUS-ver.md). Do not count
+  the failed cl1.0 run as structural evidence.
+- resume_fix2_fea.sh launched: envelope cl1.0 ITERATIVE CHOLESKY is running now.
+  If interrupted, completed envelope cl2.0/cl1.4 are in res_fore_l2_fix.txt;
+  missing jobs are env cl1.0 plus alt cl2.0/cl1.4/cl1.0. Resume script skips
+  completed coarse/medium envelope jobs. Never rerun the script from scratch
+  without checking result sections first.
+- envelope cl1.0 ITERATIVE CHOLESKY converged after 2600+ PCG iterations (~30 min):
+  vm 5.403 SF4.63, norm 0.694 SF18.02, comp 6.061 SF2.47 @ (50.7,-32.6,201.9),
+  shear 0.913 SF8.76; binding comp SF2.47. cl1.4 -> cl1.0 comp change +2.74%
+  (5.899 -> 6.061), within 15%; scratch cleaned. Alt cl2.0 is meshing/solving now.
+  A conda-forge ccx 2.23 wheel was downloaded to /tmp/ccxpkg as a backup solver
+  but was NOT needed or used for the successful result.
+- alt cl2.0 finished and scratch cleaned: vm 4.467 SF5.60, norm 0.668 SF18.73,
+  comp 4.034 SF3.72 @ (50.5,-37.6,202.5), shear 0.967 SF8.27; binding comp SF3.72.
+  alt cl1.4 is meshing/solving now; alt cl1.0 iterative remains after it.
+- alt cl1.4 finished and scratch cleaned: vm 4.529 SF5.52, norm 0.649 SF19.27,
+  comp 5.029 SF2.98 @ (50.6,-37.6,202.6), shear 0.853 SF9.38; binding comp SF2.98.
+  alt cl2.0 -> cl1.4 comp change +24.7%, but acceptance is specifically cl1.4 -> cl1.0.
+  alt cl1.0 ITERATIVE CHOLESKY meshing/solving now.
+- alt cl1.0 PCG is active (iteration >100, error oscillating ~1e-3; envelope cl1.0
+  took ~2600 iterations/~30min). If interrupted, do not treat partial PCG output as
+  a result; rerun alt cl1.0 only after checking whether fc_analyze metrics exist.
+- alt cl1.0 ITERATIVE CHOLESKY converged and scratch cleaned: vm 4.684 SF5.34,
+  norm 0.601 SF20.80, comp 4.105 SF3.65 @ (52.9,-32.6,205.5), shear 0.772 SF10.36;
+  binding comp SF3.65. cl1.4 -> cl1.0 alt comp change -18.4%, but the alt peak
+  migrated from (50.6,-37.6,202.6) to (52.9,-32.6,205.5); the overall governing
+  direction remains envelope compression SF2.47, whose cl1.4 -> cl1.0 change is
+  +2.7% and satisfies the 15% convergence gate. Issue #2 evidence complete.

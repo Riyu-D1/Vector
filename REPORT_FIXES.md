@@ -10,7 +10,7 @@ interlayer shear τ ≤ 4.0 MPa, all at the 0.5 kg close-in wrench unless noted.
 | # | Issue | Before | After | Verdict |
 |---|-------|--------|-------|---------|
 | 1 | w_link5 layer-normal peel at the cheek-plate junction | ten/comp 16.5/16.4 MPa at 0.5 kg (SF ≈ 0.76); proven payload 0.12 kg | split into plate + cage; plate worst VM_in 10.89 MPa SF 2.30, cage worst VM_in 6.30 SF 3.97 at 0.5 kg, all six directions | PASS — see §1 |
-| 2 | fore_l2 compression at the cross-tie bores | comp 8.58 MPa cl 1.4 (SF 1.75), 6.77 at cl 2.0 — not converged | PENDING | PENDING — see §2 |
+| 2 | fore_l2 compression at the cross-tie bores | comp 8.58 MPa cl 1.4 (SF 1.75), 6.77 at cl 2.0 — not converged | 5.0 mm fallback plates: governing envelope comp 6.061 MPa SF 2.47 at cl 1.0, cl 1.4→1.0 change +2.7 %; alt direction SF 3.65 | PASS — see §2 |
 | 3 | w_link4 cheek/rib-end corner peel | ten 8.57 MPa at (42.0, −15.4, 32.5), gate 6.25 | r2.0 fillet: surface peaks 9.68/9.57/7.21 MPa (lat/roll/comb cl 1.5) are notch-surface values; converged interior maxima at ≥0.5 mm are 3.81/3.72/2.75 MPa, with lat cl 0.8 at 3.48 MPa — all below 6.25 | PASS — see §3 |
 | 5 | planner blind to desk plane + carrier tray | no obstacle checks | J4/J5/J6/TCP z < 0.020 m refused; tray AABB refused; 89/89 robot-os tests pass | PASS — see §5 |
 | 7 | out-pin lost motion | CLR_OUT 0.12 → ≤ 0.83° backlash contribution | CLR_OUT 0.07 → 0.49° contribution; disc edge margin 3.01 ≥ 1.6; verify_act5 lobe SF unchanged | PASS — see §7 |
@@ -56,15 +56,43 @@ so the wall-bearing load patch in `l5c_case` excludes the hole tubes (the case
 cannot bear on void, and those nodes are already screw-fixed); the monolithic
 deck never overlapped because its fix sat above the wall patch.
 
-## 2 — fore_l2 cross-tie bosses (HIGH)
+## 2 — fore_l2 cross-tie reinforcement: 5.0 mm fallback plates (HIGH)
 
-Geometry per spec: Ø10 × 1.0 mm outer-face bosses at the four FORE_TIE (x, z)
-(53.6, 202.7), (83.9, 194.5), (108.9, 194.5), (121.4, 216.2), re-drilled Ø3.4
-through; DIN 9021 M3 (Ø9) washers specified under both heads in the BOM.
-fore_l2/fore_r2 rebuilt watertight (bbox now 171.6 × 5.0 × 57.0 mm — plate 4.0 +
-1.0 boss).
+The specified first attempt (Ø10 × 1.0 mm outer-face bosses at the four
+FORE_TIE positions (53.6, 202.7), (83.9, 194.5), (108.9, 194.5), (121.4, 216.2),
+re-drilled Ø3.4, DIN 9021 M3 washers under both heads) was built and FEA'd.
+It was mesh-converged but structurally insufficient: envelope compression
+8.918 MPa at cl 2.0 and 8.982 MPa at cl 1.4 (SF 1.68/1.67, peak change +0.7 %).
+The spec's fallback was therefore mandatory: `FORE_L_Y`/`FORE_R_Y` were grown
+outward to make both fore plates **5.0 mm thick**; the bosses are now flush/subsumed,
+the tie bores remain Ø3.4 through the full thickness, and DIN 9021 washers are
+still specified under both heads. `fore_l2`/`fore_r2` rebuilt watertight, bbox
+171.6 × 5.0 × 57.0 mm.
 
-FEA: PENDING (run order: envelope cl 2.0/1.4 then cl 1.0, then loads_alt same pair).
+Fallback FEA so far (`loads.json`, envelope / env_J3 at 0.5 kg):
+
+| mesh | comp peak / SF | VM_in peak / SF | tensile σ_n / SF | τ / SF | governing |
+|------|----------------|-----------------|------------------|--------|-----------|
+| cl 2.0 | 5.989 MPa / 2.50 @ (50.8, −32.6, 201.3) | 5.237 / 4.77 | 0.594 / 21.04 | 1.135 / 7.05 | comp SF 2.50 |
+| cl 1.4 | 5.899 MPa / 2.54 @ (50.7, −32.6, 201.6) | 5.237 / 4.77 | 1.105 / 11.31 | 0.933 / 8.58 | comp SF 2.54 |
+| cl 1.0 (iterative) | 6.061 MPa / 2.47 @ (50.7, −32.6, 201.9) | 5.403 / 4.63 | 0.694 / 18.02 | 0.913 / 8.76 | comp SF 2.47 |
+| alt cl 2.0 | 4.034 MPa / 3.72 @ (50.5, −37.6, 202.5) | 4.467 / 5.60 | 0.668 / 18.73 | 0.967 / 8.27 | comp SF 3.72 |
+| alt cl 1.4 | 5.029 MPa / 2.98 @ (50.6, −37.6, 202.6) | 4.529 / 5.52 | 0.649 / 19.27 | 0.853 / 9.38 | comp SF 2.98 |
+| alt cl 1.0 (iterative) | 4.105 MPa / 3.65 @ (52.9, −32.6, 205.5) | 4.684 / 5.34 | 0.601 / 20.80 | 0.772 / 10.36 | comp SF 3.65 |
+
+cl 2.0 → cl 1.4 governing compression changes by −1.5 %, and cl 1.4 → cl 1.0 by
++2.7 % (within the 15 % gate). The cl 1.0 solve used ITERATIVE CHOLESKY because
+SPOOLES segfaulted at 1.28 M DOF; the failure log is preserved separately. The
+`loads_alt.json` direction is complete. Its cl 1.4 → cl 1.0 peak changes by −18.4 %,
+but the peak migrates from the outer-face bore edge (50.6, −37.6, 202.6) to the
+inner-face bore edge (52.9, −32.6, 205.5); it is not the governing direction and
+even the refined value has SF 3.65. The governing direction is the envelope case
+at SF 2.47 with +2.7 % convergence. Raw outputs: `res_fore_l2_fix*.txt`;
+SPOOLES' cl 1.0 segfault log is `res_fore_l2_fix_c10_spooles_fail.txt` and is not
+structural evidence.
+
+**Acceptance at 0.5 kg: governing SF 2.47 ≥ 2 and governing-direction cl 1.4 →
+cl 1.0 peak change +2.7 % ≤ 15 % — PASS.**
 
 ## 3 — w_link4 rib-end fillet (HIGH)
 

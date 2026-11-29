@@ -18,9 +18,10 @@ run_one() {
   cl=$3
   out=$4
   label=$5
+  solver=$6
   tag=fore_l2$rb_tag
   printf '\n==== fore_l2 %s @cl=%s ====\n' "$label" "$cl" >> "$out"
-  RB_LOADS=$loads_json RB_TAG=$rb_tag OMP_NUM_THREADS=4 \
+  RB_LOADS=$loads_json RB_TAG=$rb_tag RB_SOLVER="$solver" OMP_NUM_THREADS=4 \
     "$PY" run_fcfea.py fore_l2 "$cl" 0 >> "$out" 2>&1
   rc=$?
   clean_tag "$tag"
@@ -36,17 +37,17 @@ run_one() {
 : > res_fore_l2_fix_alt_c10.txt
 
 echo "== fore_l2 envelope loads.json cl2.0 =="
-run_one loads.json _env_c20 2.0 res_fore_l2_fix.txt envelope
+run_one loads.json _env_c20 2.0 res_fore_l2_fix.txt envelope ""
 echo "== fore_l2 envelope loads.json cl1.4 =="
-run_one loads.json _env_c14 1.4 res_fore_l2_fix.txt envelope
+run_one loads.json _env_c14 1.4 res_fore_l2_fix.txt envelope ""
 echo "== fore_l2 envelope loads.json cl1.0 =="
-run_one loads.json _env_c10 1.0 res_fore_l2_fix_c10.txt envelope
+run_one loads.json _env_c10 1.0 res_fore_l2_fix_c10.txt envelope "ITERATIVE CHOLESKY"
 echo "== fore_l2 alt loads_alt.json cl2.0 =="
-run_one loads_alt.json _alt_c20 2.0 res_fore_l2_fix_alt.txt alt
+run_one loads_alt.json _alt_c20 2.0 res_fore_l2_fix_alt.txt alt ""
 echo "== fore_l2 alt loads_alt.json cl1.4 =="
-run_one loads_alt.json _alt_c14 1.4 res_fore_l2_fix_alt.txt alt
+run_one loads_alt.json _alt_c14 1.4 res_fore_l2_fix_alt.txt alt ""
 echo "== fore_l2 alt loads_alt.json cl1.0 =="
-run_one loads_alt.json _alt_c10 1.0 res_fore_l2_fix_alt_c10.txt alt
+run_one loads_alt.json _alt_c10 1.0 res_fore_l2_fix_alt_c10.txt alt "ITERATIVE CHOLESKY"
 
 rm -f step_norm/fore_l2.step spooles.out
 echo "FIX2 FEA DONE"

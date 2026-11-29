@@ -498,7 +498,11 @@ def main(msh, inp, part, loads_json=None):
     for nm, ns, fv, mv in bodies:
         w("*RIGID BODY, NSET=%s, REF NODE=%d\n" % (nm, refs[nm]))
     w("*BOUNDARY\nNFIX, 1, 3, 0.\n")
-    w("*STEP\n*STATIC\n")
+    solver = os.environ.get("RB_SOLVER", "").strip()
+    if solver:
+        w("*STEP\n*STATIC, SOLVER=%s\n0.2, 1., 1e-6, 0.5\n" % solver)
+    else:
+        w("*STEP\n*STATIC\n")
     w("*DLOAD\nEALL, GRAV, 9810.0, %.5f, %.5f, %.5f\n" % tuple(g))
     for nm, ns, fv, mv in bodies:
         for k in range(3):

@@ -1,0 +1,14 @@
+/Users/deepakdiwan/Vector-audit/rebuild/wrist/fea/l5_scrann_flop.frd: 79801 nodes 41954 tets, 4 result blocks
+constrained 5239 (NFIX 2416 NLOAD 2823); excluded-with-elements 12982
+step1: max|U| 0.238 mm (@(64.7, 11.5, -54.4)) | raw maxVM 16.76 | filtered 16.76 | patch 10.74 MPa
+    hot VM 16.76 @n10476 (28.0, 12.4, -6.4) | sig_n(z) +14.73 VM_in-layer 3.10
+    hot VM 16.00 @n36008 (28.0, -12.4, -6.4) | sig_n(z) +14.53 VM_in-layer 3.62
+    hot VM 13.24 @n27 (28.0, 12.5, -6.7) | sig_n(z) +12.33 VM_in-layer 2.54
+    hot VM 12.85 @n127 (28.0, -12.5, -6.7) | sig_n(z) +12.15 VM_in-layer 2.43
+    hot VM 12.61 @n2251 (28.0, -12.5, -7.0) | sig_n(z) +14.04 VM_in-layer 1.63
+    raw-max VM 16.76 @n10476 (28.0, 12.4, -6.4) | sig_n +14.73 VM_in-layer 3.10
+l5_scrann_flop.frd axis=z step1: filtered nodes 66819
+   tensile sig_n +14.73 / 3.10 / 6.54 MPa @n10476 (28.0, 12.4, -6.4)
+   compress sig_n -4.47 / 2.17 / 1.56 MPa @n1474 (28.7, 12.3, -6.7)
+   in-layer VM  -2.28 / 10.02 / 2.99 MPa @n42168 (36.7, -8.1, -2.1)
+   interlayer tau +14.73 / 3.10 / 6.54 MPa @n10476 (28.0, 12.4, -6.4)

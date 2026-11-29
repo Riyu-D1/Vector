@@ -1,0 +1,326 @@
+{
+ "caps": [
+  4.9,
+  3.0,
+  2.0,
+  4.9,
+  2.94,
+  2.94
+ ],
+ "hold": {
+  "max_err_deg": 0.15847104454848063,
+  "effort": [
+   3.7986411502257467e-22,
+   0.18492239240599703,
+   0.2765841496445582,
+   0.03296025511165248,
+   3.34497304466226e-08,
+   1.93157813346472e-06
+  ],
+  "tcp": [
+   0.2337,
+   0.0,
+   0.1977
+  ]
+ },
+ "static": [
+  {
+   "name": "env_J2",
+   "joint": 2,
+   "payload": 0.38,
+   "sim": 2.9299829327356885,
+   "model": 3.046559726014868,
+   "ratio": 0.9617349391565447
+  },
+  {
+   "name": "env_J3",
+   "joint": 3,
+   "payload": 0.5,
+   "sim": 1.9132181565764896,
+   "model": 1.9536280312580523,
+   "ratio": 0.9793154715048082
+  },
+  {
+   "name": "env_J4",
+   "joint": 4,
+   "payload": 0.5,
+   "sim": 0.8432154998387206,
+   "model": 0.8513608379635681,
+   "ratio": 0.9904325665902944
+  },
+  {
+   "name": "env_J5",
+   "joint": 5,
+   "payload": 0.5,
+   "sim": 0.5724972829392748,
+   "model": 0.5763605415504633,
+   "ratio": 0.9932971493836202
+  },
+  {
+   "name": "norm_J2",
+   "joint": 2,
+   "payload": 0.25,
+   "sim": 2.428783288144005,
+   "model": 2.5453372774400522,
+   "ratio": 0.9542088231964015
+  },
+  {
+   "name": "norm_J3",
+   "joint": 3,
+   "payload": 0.25,
+   "sim": 1.2596675784220488,
+   "model": 1.3000709216932576,
+   "ratio": 0.9689222006299579
+  },
+  {
+   "name": "norm_J4",
+   "joint": 4,
+   "payload": 0.25,
+   "sim": 0.5041092951893988,
+   "model": 0.5122683490210928,
+   "ratio": 0.9840726957906237
+  }
+ ],
+ "routines": {
+  "pick_and_place_0.25kg": {
+   "planned": true,
+   "payload": 0.25,
+   "T": 10.075178579013048,
+   "max_track_err_deg": [
+    0.111,
+    0.236,
+    0.377,
+    0.494,
+    0.211,
+    0.367
+   ],
+   "max_effort_over_cap": [
+    0.027,
+    0.406,
+    0.65,
+    0.104,
+    0.058,
+    0.045
+   ],
+   "saturated_frac": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_speed_over_limit": [
+    0.927,
+    1.012,
+    1.011,
+    0.465,
+    0.302,
+    0.985
+   ],
+   "tcp_zmin_m": 0.1956,
+   "tcp_rmax_m": 0.237
+  },
+  "wide_sweep_0.25kg": {
+   "planned": true,
+   "payload": 0.25,
+   "T": 10.799224746714915,
+   "max_track_err_deg": [
+    0.083,
+    0.266,
+    0.373,
+    0.498,
+    0.192,
+    0.25
+   ],
+   "max_effort_over_cap": [
+    0.019,
+    0.458,
+    0.65,
+    0.104,
+    0.047,
+    0.032
+   ],
+   "saturated_frac": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_speed_over_limit": [
+    0.669,
+    1.008,
+    1.006,
+    0.458,
+    0.302,
+    0.8
+   ],
+   "tcp_zmin_m": 0.1955,
+   "tcp_rmax_m": 0.2433
+  },
+  "reach_and_wave_0kg": {
+   "planned": true,
+   "payload": 0.0,
+   "T": 10.799224746714915,
+   "max_track_err_deg": [
+    0.013,
+    0.12,
+    0.176,
+    0.173,
+    0.074,
+    0.368
+   ],
+   "max_effort_over_cap": [
+    0.005,
+    0.201,
+    0.31,
+    0.054,
+    0.023,
+    0.045
+   ],
+   "saturated_frac": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_speed_over_limit": [
+    0.278,
+    1.004,
+    0.556,
+    0.974,
+    0.334,
+    1.002
+   ],
+   "tcp_zmin_m": 0.1976,
+   "tcp_rmax_m": 0.2337
+  },
+  "fold_and_unfold_0kg": {
+   "planned": true,
+   "payload": 0.0,
+   "T": 20.027653166634934,
+   "max_track_err_deg": [
+    0.024,
+    0.295,
+    0.194,
+    0.159,
+    0.05,
+    0.314
+   ],
+   "max_effort_over_cap": [
+    0.005,
+    0.491,
+    0.317,
+    0.034,
+    0.015,
+    0.041
+   ],
+   "saturated_frac": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_speed_over_limit": [
+    0.25,
+    1.006,
+    1.006,
+    0.187,
+    0.15,
+    1.001
+   ],
+   "tcp_zmin_m": 0.0839,
+   "tcp_rmax_m": 0.3996
+  },
+  "full_reach_0.38kg": {
+   "planned": true,
+   "payload": 0.38,
+   "T": 23.758294442772808,
+   "max_track_err_deg": [
+    0.172,
+    0.566,
+    0.472,
+    0.691,
+    0.033,
+    0.001
+   ],
+   "max_effort_over_cap": [
+    0.03,
+    1.0,
+    0.859,
+    0.156,
+    0.008,
+    0.0
+   ],
+   "saturated_frac": [
+    0.0,
+    0.0024,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_speed_over_limit": [
+    0.754,
+    1.012,
+    1.014,
+    0.069,
+    0.001,
+    0.0
+   ],
+   "tcp_zmin_m": 0.1632,
+   "tcp_rmax_m": 0.4127
+  },
+  "close_in_0.5kg": {
+   "planned": true,
+   "payload": 0.5,
+   "T": 15.446163880149818,
+   "max_track_err_deg": [
+    0.084,
+    0.36,
+    0.569,
+    0.823,
+    0.174,
+    0.336
+   ],
+   "max_effort_over_cap": [
+    0.019,
+    0.622,
+    0.976,
+    0.176,
+    0.044,
+    0.043
+   ],
+   "saturated_frac": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_speed_over_limit": [
+    0.743,
+    0.506,
+    1.005,
+    0.251,
+    0.224,
+    1.0
+   ],
+   "tcp_zmin_m": 0.1935,
+   "tcp_rmax_m": 0.2407
+  }
+ },
+ "planner_gate": {
+  "0.38kg_back_horizontal": "accepted",
+  "0.50kg_back_horizontal": "refused: joint 2 gravity torque 3.51 N\u00b7m exceeds the 3.30 N\u00b7m disc cap (payload 0.50 kg) \u2014 refuse move",
+  "0.50kg_close_in": "accepted",
+  "0.60kg_close_in": "refused: joint 3 gravity torque 2.21 N\u00b7m exceeds the 2.20 N\u00b7m disc cap (payload 0.60 kg) \u2014 refuse move"
+ }
+}

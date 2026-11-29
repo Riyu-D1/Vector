@@ -78,8 +78,17 @@ class TrajectoryPlanner:
                 f"— refuse move or reduce payload")
         return ratio
 
+    def check_payload(self, payload_kg, allow_unverified=False):
+        """Refuse payloads above the verified rating (config.PAYLOAD_LIMIT_KG)
+        unless the caller explicitly opts in (bench/sim studies only)."""
+        if payload_kg > config.PAYLOAD_LIMIT_KG + 1e-9 and not allow_unverified:
+            raise PlanError(
+                f"payload {payload_kg:.2f} kg exceeds the verified rating "
+                f"{config.PAYLOAD_LIMIT_KG:.2f} kg (wrist w_link5 not proven "
+                f"at SF 2 above it) — refuse move")
+
     def plan(self, q0, q1, speed_scale=1.0, dt=config.STREAM_DT_S,
-             payload_kg=0.0):
+             payload_kg=0.0, allow_unverified=False):
         """-> (T, [(t, q[6]), ...]) synchronized quintic move.
 
         Includes the endpoint at t=T exactly. Both q0 and q1 must be
@@ -89,6 +98,7 @@ class TrajectoryPlanner:
         """
         self.check_in_limits(q0)
         self.check_in_limits(q1)
+        self.check_payload(payload_kg, allow_unverified)
         T = self.move_time(q0, q1, speed_scale)
         n = max(2, int(math.ceil(T / dt)) + 1)
         pts = []
@@ -102,13 +112,14 @@ class TrajectoryPlanner:
         return T, pts
 
     def plan_via(self, q0, waypoints, speed_scale=1.0,
-                 dt=config.STREAM_DT_S, payload_kg=0.0):
+                 dt=config.STREAM_DT_S, payload_kg=0.0, allow_unverified=False):
         """Multi-segment move through a list of joint targets."""
         traj = []
         t_off = 0.0
         q = list(q0)
         for qn in waypoints:
-            T, pts = self.plan(q, qn, speed_scale, dt, payload_kg)
+            T, pts = self.plan(q, qn, speed_scale, dt, payload_kg,
+                               allow_unverified)
             for (t, p) in pts:
                 traj.append((t + t_off, p))
             t_off += T

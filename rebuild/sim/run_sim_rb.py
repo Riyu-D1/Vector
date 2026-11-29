@@ -22,7 +22,9 @@ sys.path.insert(0, os.path.join(ROOT, "software", "robot-os"))
 from soma_arm import config as C
 from soma_arm.planner import TrajectoryPlanner, PlanError
 
-m = mujoco.MjModel.from_xml_path(os.path.join(HERE, "scene_rb.xml"))
+BEFORE = "--before" in sys.argv
+TAG = "_before" if BEFORE else "_rb"
+m = mujoco.MjModel.from_xml_path(os.path.join(HERE, "scene%s.xml" % TAG))
 d = mujoco.MjData(m)
 NJ = 6
 pay_id = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "payload")
@@ -87,7 +89,9 @@ frames = []
 for name, (pl, wps) in R.items():
     q0 = np.zeros(NJ)
     try:
-        T, traj = P.plan_via(list(q0), [list(D(np.array(w, float))) for w in wps], payload_kg=pl)
+        # baseline run: main had no payload gate matching these loads -> plan unguarded, observe physics
+        T, traj = P.plan_via(list(q0), [list(D(np.array(w, float))) for w in wps], payload_kg=0.0 if BEFORE else pl,
+                             allow_unverified=True)   # actuator-capability study above the 0.25 kg rating
     except PlanError as e:
         res[name] = dict(planned=False, reason=str(e)); print("ROUTINE %-24s REFUSED by planner: %s" % (name, e)); continue
     set_payload(pl); reset(q0); settle(q0, 1.0)
@@ -124,12 +128,16 @@ for nm, q, pl in (("0.38kg_back_horizontal", (150, -92, -112, 14, 0, 0), 0.38),
                   ("0.50kg_close_in", (0, -36, 12, 18, 0, 0), 0.50),
                   ("0.60kg_close_in", (0, -36, 12, 18, 0, 0), 0.60)):
     try:
-        P.check_torque(list(D(np.array(q, float))), pl); gate[nm] = "accepted"
+        P.check_torque(list(D(np.array(q, float))), pl)
+        try:
+            P.check_payload(pl); gate[nm] = "accepted (torque + rating)"
+        except PlanError as e2:
+            gate[nm] = "torque OK; refused by rating gate: " + str(e2)
     except PlanError as e:
         gate[nm] = "refused: " + str(e)
     print("GATE %-24s %s" % (nm, gate[nm]))
 out["planner_gate"] = gate
-json.dump(out, open(os.path.join(HERE, "sim_results.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(HERE, "sim_results%s.json" % TAG), "w"), indent=1)
 
 if "--frames" in sys.argv and frames:
     os.makedirs(os.path.join(HERE, "frames"), exist_ok=True)

@@ -20,12 +20,14 @@ Q_AB = [0.0, math.pi / 2, -math.pi / 2, 0.0, 0.0, 0.0]
 
 
 def test_ab_pose_matches_fea_analytic():
-    """D6 wrist2 mass model at 0.5 kg payload (was parts_AB.json
-    3.286/1.759/0.801 — J4 grew with the +5.6 mm TCP offset)."""
+    """REBUILD 'real' mass model (rebuild/model/export_gravity_parts.py:
+    measured cyclo5 modules 0.268 kg, STS3250 J4 74.5 g, rebuild wrist,
+    fastener/cable allowance) at 0.5 kg payload; same numbers as
+    rebuild/model/torque_env.py --real for this pose."""
     tau = gravity_torques(Q_AB, payload_kg=0.5)
-    assert tau[1] == pytest.approx(3.2486, abs=0.02)   # J2
-    assert tau[2] == pytest.approx(1.7560, abs=0.02)   # J3
-    assert tau[3] == pytest.approx(0.8280, abs=0.02)   # J4
+    assert tau[1] == pytest.approx(3.391, abs=0.02)    # J2
+    assert tau[2] == pytest.approx(1.835, abs=0.02)    # J3
+    assert tau[3] == pytest.approx(0.844, abs=0.02)    # J4
 
 
 def test_links_only_torque():
@@ -36,24 +38,24 @@ def test_links_only_torque():
 
 
 def test_j4_payload_limit_at_full_reach():
-    """The required derating result: at full reach the J4 servo (0.98 Nm
-    rated, 80% derate -> 0.784 Nm) caps payload below 0.5 kg. The
-    overall bound is even tighter — J2 only has a 1.03x rated margin
-    under its own links (FEA case A) so it caps ~0.37 kg."""
+    """REBUILD: at the AB over-reach pose J2 (3.3 N·m cyclo cap) limits
+    the payload to ~0.48 kg - above the 0.38 kg full-reach rating, below
+    0.5 kg.  J4 is now the STS3250 (1.569 N·m rated, 80 % -> 1.255) and
+    is no longer the limiter (bound ~0.81 kg)."""
     m, limiting, bounds = max_payload(Q_AB)
-    assert m < 0.5
-    assert m == pytest.approx(0.380, abs=0.02)
+    assert 0.38 < m < 0.5
+    assert m == pytest.approx(0.476, abs=0.02)
     assert limiting == 1                       # J2 at full reach
-    assert bounds[3] < 0.5                     # J4: the required check
-    assert bounds[3] == pytest.approx(0.467, abs=0.02)
+    assert bounds[3] > 0.5                     # J4 STS3250 carries 0.5 kg
+    assert bounds[3] == pytest.approx(0.805, abs=0.02)
 
 
 def test_max_payload_home_pose():
-    """At the folded home pose J4 (weakest joint, 0.98 Nm rated) is the
-    limiter — its bound is still below the nominal 0.5 kg payload."""
+    """REBUILD: the home pose is close-in (TCP r 234 mm) - J3 (2.2 N·m
+    cap) limits at ~0.65 kg, so the 0.5 kg close-in rating holds."""
     m, limiting, bounds = max_payload([0] * 6)
-    assert limiting == 3
-    assert m < 0.5
+    assert limiting == 2
+    assert m > 0.5
 
 
 def test_torque_ok_thresholds():

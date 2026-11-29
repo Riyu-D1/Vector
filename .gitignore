@@ -49,3 +49,4 @@ rebuild/sim/frames/
 rebuild/renders/_tmp/
 rebuild/assembly/out/assembly.step
 cad/arm2b/out/
+rebuild/sim/meshes_before/

@@ -50,11 +50,11 @@ def brg_job(a):
     return geom, clr, T, fmax, pb, bl
 
 if __name__ == "__main__":
-    jobs = [(g, c, T) for g in ("cyclo4", "cyclo5") for c in CLRS for T in TS]
-    bj = [(g, c, T) for g in ("cyclo4", "cyclo5") for c in CLRS for T in (T_J3, T_J2, CAP2, MOTOR2)]
-    with Pool(8) as p:
-        sf = p.map(sf_job, jobs)
-        bb = p.map(brg_job, bj)
+    sf, bb = [], []
+    for g in ("cyclo4", "cyclo5"):          # fresh worker pool per geometry: ap/cyc/load_model are
+        with Pool(8) as p:                  # module-level imports and would otherwise stay cached
+            sf += p.map(sf_job, [(g, c, T) for c in CLRS for T in TS])
+            bb += p.map(brg_job, [(g, c, T) for c in CLRS for T in (T_J3, T_J2, CAP2, MOTOR2)])
     out = {}
     lines = []
     for g in ("cyclo4", "cyclo5"):

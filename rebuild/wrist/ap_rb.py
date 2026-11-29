@@ -20,17 +20,16 @@ L4_ARM_B = (13.5, 17.8)
 GF_CHEEK_B = (12.51, 15.71)
 GF_RIB = (67.5, 74.5, 15.71, 17.8, -51.4, -10.0)
 
-# [RB] w_link5 lip - round 1 tried DETACHING the cheek from the relief lip
-# (cheek top (31,-3)->(22,-16)); FEA moved the peak to the new junction start
-# at (28.0, 12.4, -6.4) and made it WORSE (tau 6.47 vs 5.34 MPa @ 0.5 kg) -
-# reverted to the R9 cage outline.  Round 2: fillet strips in the pocket
-# ceiling corner (p_wrist_rb.w_link5) over the plate/cheek junction.
-L5_FIL_R = 0.6
-L5_FIL_A = (24.0, 41.0)
-
-# [RB] w_link4 shoulder rib: the R9 box rib (a 26..42, h 32..37.8) ended
-# square on the -b cheek; its +a/-h corner (42,-15.4,32.5) is the R9
-# divergent peel edge (sig_n +10.9 @ 0.5 kg).  Tapered end: the rib bottom
-# ramps from h 32 at a 34 to the fin top (37.8) at a 47, so load leaves the
-# rib gradually and no corner sits on the cheek face.
-L4_RIB_POLY = ((26.0, 32.0), (34.0, 32.0), (47.0, 37.8), (26.0, 37.8))
+# [RB] w_link5 - NOT CHANGED (R9 geometry kept).  Two attempts on the R9
+# binding lip (26.2, +-13, -6.2) were built and FEA'd at 0.5 kg and both
+# were WORSE, so both are reverted (evidence: fea/l5_*_rb.txt, fea2/l5_*_rb2.txt):
+#   round 1 - cheek detached from the relief lip (top edge (31,-3)->(22,-16)):
+#             peak moved to (28.0, 12.4, -6.4); tau 6.47 / comp 14.57 MPa
+#   round 2 - 0.6 mm fillet strips in the pocket-ceiling corner:
+#             tau 7.09 / comp 15.54 / ten(flop) 15.69 MPa
+# The lip is boxed in by the J4xJ5 swept phantom (loft_diag.txt: intrusion
+# for |J5| > ~27 deg at almost every J4) above and the J6 case (0.74 mm) below.
+# Fix spec: REPORT_REBUILD.md issue #1.
+#
+# [RB] w_link4 shoulder rib - a tapered rib end (round 2) raised the cheek
+# peel to 14.2 MPa (vs 8.5 with the R9 box rib) -> reverted to the R9 box rib.

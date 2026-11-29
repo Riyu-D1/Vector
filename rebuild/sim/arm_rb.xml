@@ -1,0 +1,186 @@
+<mujoco model="soma_arm_rb">
+  <compiler meshdir="meshes" angle="radian"/>
+  <option gravity="0 0 -9.81" timestep="0.001" integrator="implicitfast"/>
+  <default><joint damping="0.05"/><geom contype="0" conaffinity="0" rgba="0.32 0.34 0.38 1"/></default>
+  <asset>
+    <mesh name="base_plate" file="base_plate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base_link" file="base_link.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="j1_cradle" file="j1_cradle.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_sts3250_j1" file="vendor_sts3250_j1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base_reinf" file="base_reinf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="yaw_limit" file="yaw_limit.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="link1" file="link1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front_spacer_j2" file="front_spacer_j2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="flange_j2" file="flange_j2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_carrier" file="cy2_carrier.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_out_flange" file="cy2_out_flange.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_685" file="cy2_vendor_685.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_dowels" file="cy2_vendor_dowels.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_outpins" file="cy2_vendor_outpins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="upper_out" file="upper_out.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="upper_back" file="upper_back.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back_spacer_j2" file="back_spacer_j2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="back_spacer_j3" file="back_spacer_j3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_spring_j2" file="vendor_spring_j2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_spring_j3" file="vendor_spring_j3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_disc1" file="cy2_disc1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_disc2" file="cy2_disc2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_front_ring" file="cy2_front_ring.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_housing" file="cy2_housing.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_hub" file="cy2_hub.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_mag_puck" file="cy2_mag_puck.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_pin_ring" file="cy2_pin_ring.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_6702a" file="cy2_vendor_6702a.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_6702b" file="cy2_vendor_6702b.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_6808" file="cy2_vendor_6808.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_as5600" file="cy2_vendor_as5600.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_magnet" file="cy2_vendor_magnet.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_motor" file="cy2_vendor_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy2_vendor_ringpins" file="cy2_vendor_ringpins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_disc1" file="cy3_disc1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_disc2" file="cy3_disc2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_front_ring" file="cy3_front_ring.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_housing" file="cy3_housing.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_hub" file="cy3_hub.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_mag_puck" file="cy3_mag_puck.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_pin_ring" file="cy3_pin_ring.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_6702a" file="cy3_vendor_6702a.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_6702b" file="cy3_vendor_6702b.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_6808" file="cy3_vendor_6808.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_as5600" file="cy3_vendor_as5600.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_magnet" file="cy3_vendor_magnet.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_motor" file="cy3_vendor_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_ringpins" file="cy3_vendor_ringpins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="front_spacer_j3" file="front_spacer_j3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="flange_j3" file="flange_j3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dogleg_l" file="dogleg_l.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dogleg_r" file="dogleg_r.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fore_l2" file="fore_l2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fore_r2" file="fore_r2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_j4_cradle" file="w_j4_cradle.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wrist_pin" file="wrist_pin.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_sts3250_j4" file="vendor_sts3250_j4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_carrier" file="cy3_carrier.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_out_flange" file="cy3_out_flange.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_685" file="cy3_vendor_685.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_dowels" file="cy3_vendor_dowels.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cy3_vendor_outpins" file="cy3_vendor_outpins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_link4" file="w_link4.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_sts3215_j5" file="vendor_sts3215_j5.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_link5" file="w_link5.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_sts3215_j6" file="vendor_sts3215_j6.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_grip_frame" file="w_grip_frame.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_sts3215_g" file="vendor_sts3215_g.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_gear_grip" file="vendor_gear_grip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_rack_u" file="vendor_rack_u.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vendor_rack_d" file="vendor_rack_d.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="finger_u" file="finger_u.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="finger_d" file="finger_d.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+  <body name="base">
+    <geom name="g_base_plate" type="mesh" mesh="base_plate" mass="0.30300"/>
+    <geom name="g_base_link" type="mesh" mesh="base_link" mass="0.19130"/>
+    <geom name="g_j1_cradle" type="mesh" mesh="j1_cradle" mass="0.08155"/>
+    <geom name="g_vendor_sts3250_j1" type="mesh" mesh="vendor_sts3250_j1" mass="0.07450" rgba="0.85 0.45 0.15 1"/>
+    <geom name="g_base_reinf" type="mesh" mesh="base_reinf" mass="0.02145"/>
+    <body name="upper_base">
+      <joint name="J1" pos="0.00000 0.00000 0.08080" axis="0.00000 0.00000 1.00000" range="-2.6180 2.6180" armature="0.0100"/>
+      <geom name="g_yaw_limit" type="mesh" mesh="yaw_limit" mass="0.01035"/>
+      <geom name="g_link1" type="mesh" mesh="link1" mass="0.03347"/>
+      <geom name="g_front_spacer_j2" type="mesh" mesh="front_spacer_j2" mass="0.00221"/>
+      <geom name="g_flange_j2" type="mesh" mesh="flange_j2" mass="0.00374"/>
+      <geom name="g_cy2_carrier" type="mesh" mesh="cy2_carrier" mass="0.01482"/>
+      <geom name="g_cy2_out_flange" type="mesh" mesh="cy2_out_flange" mass="0.00494"/>
+      <geom name="g_cy2_vendor_685" type="mesh" mesh="cy2_vendor_685" mass="0.00130"/>
+      <geom name="g_cy2_vendor_dowels" type="mesh" mesh="cy2_vendor_dowels" mass="0.00236"/>
+      <geom name="g_cy2_vendor_outpins" type="mesh" mesh="cy2_vendor_outpins" mass="0.00465"/>
+      <body name="upper">
+        <joint name="J2" pos="-0.02000 0.00000 0.14350" axis="0.00000 1.00000 0.00000" range="-2.0944 1.2217" armature="0.0320"/>
+        <geom name="g_upper_out" type="mesh" mesh="upper_out" mass="0.01488"/>
+        <geom name="g_upper_back" type="mesh" mesh="upper_back" mass="0.02168"/>
+        <geom name="g_back_spacer_j2" type="mesh" mesh="back_spacer_j2" mass="0.00764"/>
+        <geom name="g_back_spacer_j3" type="mesh" mesh="back_spacer_j3" mass="0.00764"/>
+        <geom name="g_vendor_spring_j2" type="mesh" mesh="vendor_spring_j2" mass="0.00600"/>
+        <geom name="g_vendor_spring_j3" type="mesh" mesh="vendor_spring_j3" mass="0.00600"/>
+        <geom name="g_cy2_disc1" type="mesh" mesh="cy2_disc1" mass="0.00708"/>
+        <geom name="g_cy2_disc2" type="mesh" mesh="cy2_disc2" mass="0.00708"/>
+        <geom name="g_cy2_front_ring" type="mesh" mesh="cy2_front_ring" mass="0.00121"/>
+        <geom name="g_cy2_housing" type="mesh" mesh="cy2_housing" mass="0.05489"/>
+        <geom name="g_cy2_hub" type="mesh" mesh="cy2_hub" mass="0.00570"/>
+        <geom name="g_cy2_mag_puck" type="mesh" mesh="cy2_mag_puck" mass="0.00065"/>
+        <geom name="g_cy2_pin_ring" type="mesh" mesh="cy2_pin_ring" mass="0.00096"/>
+        <geom name="g_cy2_vendor_6702a" type="mesh" mesh="cy2_vendor_6702a" mass="0.00360"/>
+        <geom name="g_cy2_vendor_6702b" type="mesh" mesh="cy2_vendor_6702b" mass="0.00360"/>
+        <geom name="g_cy2_vendor_6808" type="mesh" mesh="cy2_vendor_6808" mass="0.03100"/>
+        <geom name="g_cy2_vendor_as5600" type="mesh" mesh="cy2_vendor_as5600" mass="0.00150"/>
+        <geom name="g_cy2_vendor_magnet" type="mesh" mesh="cy2_vendor_magnet" mass="0.00050"/>
+        <geom name="g_cy2_vendor_motor" type="mesh" mesh="cy2_vendor_motor" mass="0.08500" rgba="0.85 0.45 0.15 1"/>
+        <geom name="g_cy2_vendor_ringpins" type="mesh" mesh="cy2_vendor_ringpins" mass="0.02726"/>
+        <geom name="g_cy3_disc1" type="mesh" mesh="cy3_disc1" mass="0.00708"/>
+        <geom name="g_cy3_disc2" type="mesh" mesh="cy3_disc2" mass="0.00708"/>
+        <geom name="g_cy3_front_ring" type="mesh" mesh="cy3_front_ring" mass="0.00121"/>
+        <geom name="g_cy3_housing" type="mesh" mesh="cy3_housing" mass="0.05489"/>
+        <geom name="g_cy3_hub" type="mesh" mesh="cy3_hub" mass="0.00570"/>
+        <geom name="g_cy3_mag_puck" type="mesh" mesh="cy3_mag_puck" mass="0.00065"/>
+        <geom name="g_cy3_pin_ring" type="mesh" mesh="cy3_pin_ring" mass="0.00096"/>
+        <geom name="g_cy3_vendor_6702a" type="mesh" mesh="cy3_vendor_6702a" mass="0.00360"/>
+        <geom name="g_cy3_vendor_6702b" type="mesh" mesh="cy3_vendor_6702b" mass="0.00360"/>
+        <geom name="g_cy3_vendor_6808" type="mesh" mesh="cy3_vendor_6808" mass="0.03100"/>
+        <geom name="g_cy3_vendor_as5600" type="mesh" mesh="cy3_vendor_as5600" mass="0.00150"/>
+        <geom name="g_cy3_vendor_magnet" type="mesh" mesh="cy3_vendor_magnet" mass="0.00050"/>
+        <geom name="g_cy3_vendor_motor" type="mesh" mesh="cy3_vendor_motor" mass="0.08500" rgba="0.85 0.45 0.15 1"/>
+        <geom name="g_cy3_vendor_ringpins" type="mesh" mesh="cy3_vendor_ringpins" mass="0.02726"/>
+        <body name="fore">
+          <joint name="J3" pos="-0.02000 0.00000 0.27020" axis="0.00000 1.00000 0.00000" range="-3.1416 0.5236" armature="0.0320"/>
+          <geom name="g_front_spacer_j3" type="mesh" mesh="front_spacer_j3" mass="0.00279"/>
+          <geom name="g_flange_j3" type="mesh" mesh="flange_j3" mass="0.00442"/>
+          <geom name="g_dogleg_l" type="mesh" mesh="dogleg_l" mass="0.01524"/>
+          <geom name="g_dogleg_r" type="mesh" mesh="dogleg_r" mass="0.01524"/>
+          <geom name="g_fore_l2" type="mesh" mesh="fore_l2" mass="0.01881"/>
+          <geom name="g_fore_r2" type="mesh" mesh="fore_r2" mass="0.01870"/>
+          <geom name="g_w_j4_cradle" type="mesh" mesh="w_j4_cradle" mass="0.01222"/>
+          <geom name="g_wrist_pin" type="mesh" mesh="wrist_pin" mass="0.00095"/>
+          <geom name="g_vendor_sts3250_j4" type="mesh" mesh="vendor_sts3250_j4" mass="0.07450" rgba="0.85 0.45 0.15 1"/>
+          <geom name="g_cy3_carrier" type="mesh" mesh="cy3_carrier" mass="0.01482"/>
+          <geom name="g_cy3_out_flange" type="mesh" mesh="cy3_out_flange" mass="0.00494"/>
+          <geom name="g_cy3_vendor_685" type="mesh" mesh="cy3_vendor_685" mass="0.00130"/>
+          <geom name="g_cy3_vendor_dowels" type="mesh" mesh="cy3_vendor_dowels" mass="0.00236"/>
+          <geom name="g_cy3_vendor_outpins" type="mesh" mesh="cy3_vendor_outpins" mass="0.00465"/>
+          <body name="wrist4">
+            <joint name="J4" pos="0.09640 0.00000 0.21620" axis="0.00000 1.00000 0.00000" range="-1.2217 1.2217" armature="0.0060"/>
+            <geom name="g_w_link4" type="mesh" mesh="w_link4" mass="0.01447"/>
+            <geom name="g_vendor_sts3215_j5" type="mesh" mesh="vendor_sts3215_j5" mass="0.05500" rgba="0.85 0.45 0.15 1"/>
+            <body name="wrist5">
+              <joint name="J5" pos="0.12700 0.00000 0.22380" axis="0.00000 0.00000 1.00000" range="-1.2217 1.2217" armature="0.0040"/>
+              <geom name="g_w_link5" type="mesh" mesh="w_link5" mass="0.01121"/>
+              <geom name="g_vendor_sts3215_j6" type="mesh" mesh="vendor_sts3215_j6" mass="0.05500" rgba="0.85 0.45 0.15 1"/>
+              <body name="grip">
+                <joint name="J6" pos="0.14940 0.00000 0.19920" axis="1.00000 0.00000 0.00000" range="-3.1416 3.1416" armature="0.0040"/>
+                <geom name="g_w_grip_frame" type="mesh" mesh="w_grip_frame" mass="0.01688"/>
+                <geom name="g_vendor_sts3215_g" type="mesh" mesh="vendor_sts3215_g" mass="0.05500" rgba="0.85 0.45 0.15 1"/>
+                <geom name="g_vendor_gear_grip" type="mesh" mesh="vendor_gear_grip" mass="0.00800"/>
+                <geom name="g_vendor_rack_u" type="mesh" mesh="vendor_rack_u" mass="0.01200"/>
+                <geom name="g_vendor_rack_d" type="mesh" mesh="vendor_rack_d" mass="0.01200"/>
+                <geom name="g_finger_u" type="mesh" mesh="finger_u" mass="0.00100"/>
+                <geom name="g_finger_d" type="mesh" mesh="finger_d" mass="0.00100"/>
+                <site name="tcp" pos="0.23380 0.00000 0.19920" size="0.004"/>
+                <body name="payload" pos="0.23380 0.00000 0.19920"><geom name="g_payload" type="sphere" size="0.012" mass="0.001" rgba="0.1 0.6 0.2 1"/></body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </body>
+  </worldbody>
+  <actuator>
+    <position name="J1" joint="J1" kp="40.0" kv="3.00" ctrlrange="-2.6180 2.6180" forcerange="-1.960 1.960"/>
+    <position name="J2" joint="J2" kp="300.0" kv="25.00" ctrlrange="-2.0944 1.2217" forcerange="-3.300 3.300"/>
+    <position name="J3" joint="J3" kp="200.0" kv="15.00" ctrlrange="-3.1416 0.5236" forcerange="-2.200 2.200"/>
+    <position name="J4" joint="J4" kp="60.0" kv="2.00" ctrlrange="-1.2217 1.2217" forcerange="-1.078 1.078"/>
+    <position name="J5" joint="J5" kp="40.0" kv="1.20" ctrlrange="-1.2217 1.2217" forcerange="-0.764 0.764"/>
+    <position name="J6" joint="J6" kp="15.0" kv="0.40" ctrlrange="-3.1416 3.1416" forcerange="-0.588 0.588"/>
+  </actuator>
+  <keyframe><key name="home" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0"/></keyframe>
+</mujoco>

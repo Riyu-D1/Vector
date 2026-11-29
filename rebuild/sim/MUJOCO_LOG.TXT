@@ -1,0 +1,12 @@
+WARNING Sun Nov 29 01:28:32 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 3.9410.
+
+WARNING Sun Nov 29 01:29:13 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 3.6010.
+
+WARNING Sun Nov 29 01:29:46 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 3.9410.
+
+WARNING Sun Nov 29 01:30:43 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 8.8410.
+
+WARNING Sun Nov 29 01:31:47 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 6.4210.
+
+WARNING Sun Nov 29 01:32:17 2026: Nan, Inf or huge value in CTRL at ACTUATOR 0. The simulation is unstable. Time = 4.9210.
+

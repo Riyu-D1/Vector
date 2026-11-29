@@ -80,6 +80,12 @@ JOINT_ACC_MAX = [4.0, 3.0, 3.0, 8.0, 8.0, 12.0]
 RATED_TORQUE_NM = [1.569, 3.3, 2.2, 1.569, 0.981, 0.981]
 TORQUE_DERATE = 0.80                  # planner refuses >80% of servo rated
 JOINT_DERATE = [0.80, 1.0, 1.0, 0.80, 0.80, 0.80]   # per joint (J2/J3 = cap)
+# REBUILD verified payload rating (REPORT_REBUILD.md sec. 9): the actuators,
+# links and servos carry the 0.38 kg-anywhere / 0.5 kg-close-in envelope at
+# SF 2, but the printed wrist link w_link5 (R9 relief lip) is not proven at
+# SF 2 above 0.25 kg - the planner refuses heavier payloads until that part
+# is fixed and re-verified (issue #1).  Raise only with new FEA evidence.
+PAYLOAD_LIMIT_KG = 0.25
 
 # ------------------------------------------------------------- CAN (J2-J3)
 CAN_NODE_IDS = {1: 2, 2: 3}           # joint index -> CAN node id

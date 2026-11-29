@@ -1,0 +1,14 @@
+/Users/deepakdiwan/Vector-audit/rebuild/wrist/fea2/l4_scrann.frd: 104775 nodes 58277 tets, 4 result blocks
+constrained 12351 (NFIX 7147 NLOAD 5204); excluded-with-elements 17237
+step1: max|U| 0.194 mm (@(66.7, -8.2, 27.0)) | raw maxVM 10.76 | filtered 10.76 | patch 4.71 MPa
+    hot VM 10.76 @n12 (14.0, 13.5, -1.6) | sig_n(y) -0.66 VM_in-layer 11.15
+    hot VM 10.20 @n2116 (14.0, 14.2, -1.6) | sig_n(y) -1.15 VM_in-layer 10.87
+    hot VM 10.08 @n24971 (14.5, 14.0, -1.6) | sig_n(y) -0.30 VM_in-layer 10.20
+    hot VM 9.94 @n24973 (14.5, 14.7, -1.6) | sig_n(y) -1.02 VM_in-layer 10.45
+    hot VM 9.35 @n463 (14.7, 13.5, -1.6) | sig_n(y) -0.30 VM_in-layer 9.51
+    raw-max VM 10.76 @n12 (14.0, 13.5, -1.6) | sig_n -0.66 VM_in-layer 11.15
+l4_scrann.frd axis=y step1: filtered nodes 87538
+   tensile sig_n +4.59 / 1.13 / 1.19 MPa @n29614 (40.2, -15.2, 34.8)
+   compress sig_n -3.29 / 0.73 / 0.81 MPa @n47589 (40.0, -22.3, 34.9)
+   in-layer VM  -0.66 / 11.15 / 0.14 MPa @n12 (14.0, 13.5, -1.6)
+   interlayer tau -0.42 / 1.40 / 3.81 MPa @n99720 (20.5, 13.0, -0.7)

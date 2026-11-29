@@ -15,7 +15,7 @@ import numpy as np, trimesh, manifold3d as m3d
 from build123d import import_step, GeomType, Vector, Axis, Pos
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "..", "refine"))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "..", "refine")); sys.path.insert(0, os.path.join(HERE, "..", "..", "upgrade1"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "cad", "arm2b"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "cad", "arm2"))
 import p_arm2b as PB, ap2b as B, p_wrist_rb as PW, ap_rb as N

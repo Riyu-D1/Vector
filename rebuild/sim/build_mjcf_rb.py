@@ -18,16 +18,18 @@ import trimesh
 from trimesh.transformations import rotation_matrix as rotmat, translation_matrix as tmat
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-MESHDIR = os.path.join(HERE, "meshes"); os.makedirs(MESHDIR, exist_ok=True)
+BEFORE = "--before" in sys.argv          # baseline: main @6e4beb5 part set + caps
+TAG = "_before" if BEFORE else "_rb"
+MESHDIR = os.path.join(HERE, "meshes" + ("_before" if BEFORE else "")); os.makedirs(MESHDIR, exist_ok=True)
 sys.path.insert(0, os.path.join(ROOT, "cad", "arm2"))
 sys.path.insert(0, os.path.join(ROOT, "software", "robot-os"))
 import ap2 as P
 from soma_arm import config as C
 
-A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "rebuild/cyclo5/out"))
+A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "cyclo4/out" if BEFORE else "rebuild/cyclo5/out"))
 WR, WRB = os.path.join(ROOT, "refine", "out"), os.path.join(ROOT, "rebuild", "wrist", "out")
-WR_RB = {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin"}
-WR_PARTS = WR_RB | {"vendor_sts3215_j5", "vendor_sts3215_j6", "vendor_sts3215_g", "vendor_rack_u",
+WR_RB = set() if BEFORE else {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin"}
+WR_PARTS = {"w_j4_cradle", "w_link4", "w_link5", "w_grip_frame", "wrist_pin"} | {"vendor_sts3215_j5", "vendor_sts3215_j6", "vendor_sts3215_g", "vendor_rack_u",
                     "vendor_rack_d", "vendor_gear_grip", "finger_u", "finger_d"}
 DROP = {"vendor_act_j2", "vendor_act_j3", "vendor_actout_j2", "vendor_actout_j3", "vendor_sts3215_j4",
         "vendor_6803_j2", "vendor_6803_j3", "back_spacer_j2", "back_spacer_j3", "flange_j2", "flange_j3",
@@ -80,6 +82,9 @@ STALL_3250, STALL_3215 = 4.90, 2.94
 ACT = {"J1": (0.40 * STALL_3250, 40.0, 3.0, 0.01), "J2": (3.3, 300.0, 25.0, 0.032),
        "J3": (2.2, 200.0, 15.0, 0.032), "J4": (0.22 * STALL_3250, 60.0, 2.0, 0.006),
        "J5": (0.26 * STALL_3215, 40.0, 1.2, 0.004), "J6": (0.20 * STALL_3215, 15.0, 0.4, 0.004)}
+if BEFORE:   # main: J2/J3 caps 3.0/2.0, no Feetech torque-limit writes (servos run to stall)
+    ACT.update({"J1": (STALL_3250, 40.0, 3.0, 0.01), "J2": (3.0, 300.0, 25.0, 0.032), "J3": (2.0, 200.0, 15.0, 0.032),
+                "J4": (STALL_3250, 60.0, 2.0, 0.006), "J5": (STALL_3215, 40.0, 1.2, 0.004), "J6": (STALL_3215, 15.0, 0.4, 0.004)})
 BODIES = [
     ("base", None, ["base_plate", "base_link", "j1_cradle", "vendor_sts3250_j1", "base_reinf"]),
     ("upper_base", "J1", ["yaw_limit", "link1", "front_spacer_j2", "flange_j2"] + ["cy2_" + n for n in sorted(CYC_OUT)]),
@@ -115,7 +120,7 @@ def part_mass(n):
     return MESH[n].volume * 1.31e-6 * 0.6
 
 f3 = lambda v: " ".join("%.5f" % x for x in v)
-x = ['<mujoco model="soma_arm_rebuild">', '  <compiler meshdir="meshes" angle="radian"/>',
+x = ['<mujoco model="soma_arm%s">' % TAG, '  <compiler meshdir="%s" angle="radian"/>' % os.path.basename(MESHDIR),
      '  <option gravity="0 0 -9.81" timestep="0.001" integrator="implicitfast"/>',
      '  <default><joint damping="0.05"/><geom contype="0" conaffinity="0" rgba="0.32 0.34 0.38 1"/></default>', '  <asset>']
 for b in BODIES:
@@ -143,10 +148,10 @@ for jn in ("J1", "J2", "J3", "J4", "J5", "J6"):
     cap, kp, kv, _ = ACT[jn]
     x.append('    <position name="%s" joint="%s" kp="%.1f" kv="%.2f" ctrlrange="%.4f %.4f" forcerange="%.3f %.3f"/>' % (jn, jn, kp, kv, *LIM[jn], -cap, cap))
 x += ['  </actuator>', '  <keyframe><key name="home" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0"/></keyframe>', '</mujoco>']
-open(os.path.join(HERE, "arm_rb.xml"), "w").write("\n".join(x) + "\n")
-open(os.path.join(HERE, "scene_rb.xml"), "w").write('''<mujoco model="soma_arm_rebuild_scene">
-  <compiler meshdir="meshes" angle="radian"/>
-  <include file="arm_rb.xml"/>
+open(os.path.join(HERE, "arm%s.xml" % TAG), "w").write("\n".join(x) + "\n")
+open(os.path.join(HERE, "scene%s.xml" % TAG), "w").write('''<mujoco model="soma_arm_scene">
+  <compiler meshdir="%s" angle="radian"/>
+  <include file="arm%s.xml"/>''' % (os.path.basename(MESHDIR), TAG) + '''
   <visual><global offwidth="1280" offheight="960"/></visual>
   <worldbody>
     <light directional="true" pos="1 -1 2.5" dir="-0.4 0.4 -1" diffuse="0.8 0.8 0.8"/>
@@ -159,4 +164,4 @@ for bn, jn, ns in BODIES:
     m = sum(part_mass(n) for n in ns); tot += m
     print("%-11s %.4f kg  (%d parts)" % (bn, m, len(ns)))
 print("moving mass (excl. base) %.3f kg" % (tot - sum(part_mass(n) for n in BODIES[0][2])))
-print("WROTE arm_rb.xml scene_rb.xml, TCP", TCP)
+print("WROTE arm%s.xml scene%s.xml, TCP" % (TAG, TAG), TCP)

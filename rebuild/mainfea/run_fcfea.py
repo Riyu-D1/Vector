@@ -1,4 +1,7 @@
-"""fullcheck/fea/run_fcfea.py - per-part bolted/pinned SF2 pipeline:
+"""rebuild/mainfea/run_fcfea.py - copy of fullcheck/fea/run_fcfea.py on the REBUILD
+part set (cyclo5 modules) with rebuild/mainfea/loads.json (rb_loads.py).
+
+fullcheck/fea/run_fcfea.py - per-part bolted/pinned SF2 pipeline:
 STEP -> gmsh C3D10 (two densities) -> fc_deck deck -> ccx -> fc_analyze.
 
   python3 run_fcfea.py <part> [cl] [finecl]
@@ -8,13 +11,13 @@ fullcheck/fea/.
 import os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+ROOT = os.path.dirname(os.path.dirname(HERE))   # rebuild/mainfea -> repo root
 CCX = shutil.which("ccx") or \
     "/Applications/FreeCAD.app/Contents/Resources/bin/ccx"
 
 DIRS = [os.path.join(ROOT, "cad", "arm2b", "out"),
         os.path.join(ROOT, "cad3", "out"),
-        os.path.join(ROOT, "cyclo4", "out")]
+        os.path.join(ROOT, "rebuild", "cyclo5", "out")]   # REBUILD modules
 # print-bed normal in the mesh frame (z=up flat, y=side plates)
 NORMAL = {"base_plate": "0,0,1", "base_link": "0,0,1", "j1_cradle": "0,0,1",
           "base_reinf": "0,0,1", "yaw_limit": "0,0,1", "link1": "0,1,0",
@@ -50,7 +53,7 @@ def solid_step(part, src):
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(src):
         return out
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    venv = "/Users/deepakdiwan/Vector-wt/cradlefix/.venv/bin/python"
+    venv = os.path.join(ROOT, ".venv", "bin", "python")   # build123d 0.13
     code = ("from build123d import import_step, export_step; "
             "s = import_step(%r); "
             "export_step(s.solids()[0], %r)" % (src, out))
@@ -85,7 +88,8 @@ if __name__ == "__main__":
     cl = float(sys.argv[2]) if len(sys.argv) > 2 else 2.0
     fine = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
     print("==== %s @cl=%.1f ====" % (part, cl))
-    one(part, cl, part)
+    suf = os.environ.get("RB_TAG", "")       # rebuild: alternate load-case runs
+    one(part, cl, part + suf)
     if fine > 0:
         print("==== %s @cl=%.1f (convergence mesh) ====" % (part, fine))
-        one(part, fine, part + "_f")
+        one(part, fine, part + suf + "_f")

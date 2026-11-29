@@ -413,7 +413,7 @@ def arm2cyc(v):
     return np.array([v[0], v[2], -v[1]])
 
 def main(msh, inp, part, loads_json=None):
-    loads = json.load(open(loads_json or os.path.join(HERE, "loads.json")))
+    loads = json.load(open(loads_json or os.environ.get("RB_LOADS") or os.path.join(HERE, "loads.json")))
     ld = loads[part]
     F = np.asarray(ld["F"]); M = np.asarray(ld["M"]); B = np.asarray(ld["B"])
     g = np.asarray(ld["g"]); g = g / np.linalg.norm(g)

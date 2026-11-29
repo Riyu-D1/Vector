@@ -35,7 +35,12 @@ for j in (1, 2, 3):                        # J2, J3, J4 (0-based)
     r = env["envelope"][j] if not before else env["norm"][j]
     cands.append(("env_J%d" % (j + 1), r["q"], r["pl"]))
 for kk, p in FL.POSES.items():
-    cands.append(("fc_" + kk, p, 0.25 if before else (TE.PL_NEAR if 0 else TE.PL_FAR)))
+    if before:
+        pl = 0.25
+    else:
+        _, pts, _ = TE.frames(np.radians(np.array([p], float)))
+        pl = TE.PL_NEAR if np.hypot(pts[0, 6, 0], pts[0, 6, 1]) <= TE.R_NEAR else TE.PL_FAR
+    cands.append(("fc_" + kk, p, pl))
 out = {}
 for name, (body, jj, _pk) in FL.SPEC.items():
     best = None

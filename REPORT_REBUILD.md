@@ -9,16 +9,25 @@ input, carried from the repo or flagged here.
 
 ## VERDICT: READY TO ORDER — **NO**
 
-What blocks it: the printed wrist link **`w_link5` does not meet SF 2**. The
-part keeps the R9 geometry; I tried two redesigns and a J5-limit variant and
-none passed (§5). Under the repo's own FEA convention (raw filtered peak
-against the R7 mode allowables), its relief-lip edge reaches layer-normal
-tension 6.95 MPa at 0.15 kg (the SF 2 gate is 6.25) and compression 16.4 MPa
-at 0.5 kg (gate 7.5). Everything else on the arm now meets SF 2 on the real
-worst-case static torque across the full payload envelope:
+Two parts block it:
+
+1. **The printed wrist link `w_link5` does not meet SF 2.** The part keeps
+   the R9 geometry; I tried two redesigns and a J5-limit variant and none
+   passed (§5). Under the repo's own FEA convention (raw filtered peak
+   against the R7 mode allowables), its relief-lip edge reaches layer-normal
+   tension 6.95 MPa at 0.15 kg (the SF 2 gate is 6.25) and compression
+   16.4 MPa at 0.5 kg (gate 7.5).
+2. **The forearm plate `fore_l2` drops to SF 1.75** (layer-normal
+   compression next to a cross-tie bore) on the fine mesh at the 0.5 kg
+   close-in wrench. That figure comes from the deliberately conservative
+   FULLCHECK boundary conditions, where the whole wrist wrench goes through
+   the four tie bores, and the mesh is not converged (2.21 → 1.75).
+
+Everything else now meets SF 2 on the real worst-case static torque across
+the full payload envelope:
 
 - J2/J3 actuators at ≤ 0.03 mm effective flank clearance
-- the main links, the other three wrist parts and all five servos
+- the other main links (§8), the other three wrist parts and all five servos
 - firmware caps, servo torque limits and the payload gate
 
 **Maximum safe payload: 0.12 kg proven** (SF ≥ 2 at every node, every pose
@@ -32,9 +41,9 @@ FEA points, and the 0.12 kg solve is in §5.
 - The actuators, links and servos carry **0.38 kg anywhere / 0.5 kg close-in**
   at SF 2. Fixing `w_link5` (issue #1) is the remaining step to the full
   rating.
-- The planner now refuses payloads above `PAYLOAD_LIMIT_KG = 0.25` and raises
-  the gate only with new evidence. Operators must treat **0.12 kg as the
-  verified limit** until issue #1 is closed.
+- The planner now refuses payloads above `PAYLOAD_LIMIT_KG = 0.12 kg` (the
+  verified limit) unless a caller explicitly opts in for bench or sim
+  studies. Raise the gate only with new FEA evidence once issue #1 is closed.
 
 ## 1. Design rules applied
 
@@ -139,7 +148,10 @@ layer-normal tension 12.5 / compression 15, interlayer shear 8 MPa
 | 0.38 kg | 13.09 | — | 4.28 | FAIL |
 | 0.50 kg | 16.36 | 16.52 | 5.34 | FAIL |
 
-<<L5P12>>
+**0.12 kg solved** (`fea_r9/l5_scrann_p12*_r9rep.txt`, all six directions):
+tension 6.12 (flop, **SF 2.04**), compression 5.96 (SF 2.52), τ 2.01 (SF 3.98;
+3.03 against the 6.1 bound), VM_in ≤ 5.48. **Every metric passes, so 0.12 kg
+is the proven limit.**
 
 **J5-limit variant** (`var_j5lim/`): the loft diagnostic
 (`loft_diag.txt`, J4 × J5 at 4° steps) shows that |J5| ≤ 23° removes every
@@ -186,7 +198,7 @@ targets **build clean** (PlatformIO 6.1.18: ESP32-S3 RAM 6.0 % / flash
 robot-os changes, **86/86 tests pass** (84 before, 4 updated, 2 added):
 
 - `config.py`: rated torques, caps, per-joint derate (J2/J3 = full cap),
-  servo torque limits, `PAYLOAD_LIMIT_KG = 0.25`.
+  servo torque limits, `PAYLOAD_LIMIT_KG = 0.12`.
 - `gravity.py`: regenerated from the real mass model.
 - `planner.check_payload` added.
 
@@ -209,7 +221,7 @@ feed-forward.
 | **full reach @ 0.38 kg** (to 413 mm, J1 150° back reach) | J2 **at its 3.0 N·m cap** (saturated 0.2 % of samples) | J2 **0.94** of 3.3, no saturation, track 0.69° |
 | **close-in @ 0.5 kg** | J3 0.98 of 2.0 | J3 **0.89** of 2.2, track 0.82° |
 | Joint speed / limits | ≤ 1.01 × vmax | ≤ 1.01 × vmax, J1 stays in ±150° |
-| Planner gate | — | 0.5 kg back reach refused (J2 3.51 > 3.3); 0.6 kg close-in refused (J3 2.21 > 2.2); 0.38 / 0.5 kg in-envelope refused by the rating gate only |
+| Planner gate | — | 0.5 kg back reach refused (J2 3.51 > 3.3); 0.6 kg close-in refused (J3 2.21 > 2.2); 0.38 / 0.5 kg in-envelope pass the torque gate and are refused only by the 0.12 kg rating gate |
 
 Frames: `rebuild/renders/sim_coordinated_frames.png`.
 
@@ -269,7 +281,7 @@ normal 12.5, compression 15, shear 8 MPa.
 | PCB/ESC location | none | printed tray |
 | Arm mass (real model incl. 64 g hardware allowance) | 1.120 kg (cyclo4 modules 266 g) | 1.117 kg (cyclo5 modules 268 g incl. −3 g flutes each; wrist +1.5 g) |
 | Tests | 84 pass | 86 pass |
-| Verified payload (SF 2, every node) | claimed 0.25 kg | **0.12 kg**. Actuators, links and servos: 0.38 / 0.5 kg |
+| Verified payload (SF 2, every node) | claimed 0.25 kg | **0.12 kg** (planner gate). Actuators, other links and servos: 0.38 / 0.5 kg |
 
 ## 11. Remaining issues, ranked (each with an exact fix spec)
 
@@ -303,7 +315,27 @@ plate/cheek junction in an up = h print. A J5 limit alone does not fix it
 must stay all PASS), set `config.PAYLOAD_LIMIT_KG = 0.5` (or the proven
 bound), and add M3×8 ISO 7380 ×4 + inserts ×4 to the BOM.
 
-### 2 — HIGH: w_link4 cheek / rib-end corner peel
+### 2 — HIGH: fore_l2 at the 0.5 kg close-in wrench
+
+**Problem.** Layer-normal compression next to cross-tie bore (53.6, 202.7)
+is 8.58 MPa (cl 1.4, SF 1.75) against 6.77 MPa at cl 2.0 — not converged.
+The BC is conservative: the full wrench goes through the 4 tie bores.
+
+**Fix.**
+
+1. In `cad/arm2b/p_arm2b.py` `fore2(side)`, add an outer-face boss Ø10 ×
+   1.0 mm (y −36.6 → −37.6 for L, +36.6 → +37.6 for R) at each `FORE_TIE`
+   (x, z) of `fullcheck/fea/fc_deck.py`. Re-drill Ø3.4 through.
+2. Specify DIN 9021 M3 washers (Ø9) under both heads.
+3. Rebuild arm2b, then run `rebuild/mainfea/run_fcfea.py fore_l2 2.0 1.4`
+   and `... 1.0` (fine). Use `loads.json` and `loads_alt.json` (`RB_LOADS`).
+4. Re-run `rebuild/wrist/wrist_checks_rb.py`; J3 / J5 ROM must stay PASS.
+
+**Acceptance:** governing SF ≥ 2 with the cl 1.4 → 1.0 peak change ≤ 15 %.
+If the boss is not enough, fall back to a 5.0 mm plate (`FORE_L_Y` /
+`FORE_R_Y` grown outward by 1 mm) and repeat the same checks.
+
+### 3 — HIGH: w_link4 cheek / rib-end corner peel
 
 **Problem.** Layer-normal tension at (42, −15.4, 32.5) is 8.57 MPa at 0.5 kg
 (gate 6.25).
@@ -317,7 +349,7 @@ Re-run `l4_scrann_{lat,roll,comb}` at cl 1.5 and l4_scrann_lat at cl 0.8
 (`CONVERGE_CL`). **Acceptance:** tension ≤ 6.25 MPa, or a converged interior
 value ≤ 6.25 MPa at 0.5 mm depth (report both).
 
-### 3 — HIGH: cycloid SF depends on as-built clearance
+### 4 — HIGH: cycloid SF depends on as-built clearance
 
 **Problem.** Lobe SF ≥ 2 holds only at ≤ 0.03 mm (1.87 at 0.05 mm).
 
@@ -326,7 +358,7 @@ locked-motor backlash must be ≤ 1.05° total. If it is above, reprint both
 discs with the slicer XY hole/contour compensation reduced by 0.02 mm and
 repeat. Do not load J2 above 0.25 kg until a unit passes. No geometry change.
 
-### 4 — MEDIUM: tray and wrist are unguarded desk obstacles
+### 5 — MEDIUM: tray and wrist are unguarded desk obstacles
 
 **Problem.** The carrier tray (x ±75, y 100–293, z < 40 mm) and the wrist
 below the table plane (J2 > +60°) are obstacles the planner does not see.
@@ -337,7 +369,7 @@ Raise `PlanError` if any z < 0.020 m, or if a point lies inside the
 axis-aligned box (−0.080, 0.095, 0)–(0.080, 0.300, 0.045) m. Add tests for
 J2 = +68° with J3 = 0 and for a pose over the tray.
 
-### 5 — MEDIUM: [U] actuator constants
+### 6 — MEDIUM: [U] actuator constants
 
 **Problem.** Motor Kt 0.0289 N·m/A (from KV), η 0.7, PETG-CF allowables and
 the Feetech register-to-torque linearity are all unverified.
@@ -350,7 +382,7 @@ the Feetech register-to-torque linearity are all unverified.
 3. For each servo, read Present_Load at its torque-limit register value
    against a spring scale. Record the results in `docs/bringup.md`.
 
-### 6 — LOW: out-pin lost motion
+### 7 — LOW: out-pin lost motion
 
 **Problem.** The out-pin holes (CLR_OUT 0.12) add ≤ 0.83° backlash.
 
@@ -358,7 +390,7 @@ the Feetech register-to-torque linearity are all unverified.
 rebuild the discs, re-run `cyc.py` (gate: disc r_min − hole outer ≥ 1.6)
 and `verify_act5.py`.
 
-### 7 — LOW: J1 STS3250 torque limit is a judgement value
+### 8 — LOW: J1 STS3250 torque limit is a judgement value
 
 **Problem.** The 40 % value is not derived from a load case.
 

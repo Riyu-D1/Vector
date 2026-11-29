@@ -80,7 +80,7 @@ def test_planner_refuses_overloaded_move():
 def test_planner_allows_light_move():
     planner = TrajectoryPlanner()
     T, pts = planner.plan([0] * 6, [0.2, -0.3, 0.4, 0, 0, 0],
-                          payload_kg=0.2)
+                          payload_kg=0.12)   # REBUILD verified rating (config.PAYLOAD_LIMIT_KG)
     assert T > 0 and pts[-1][0] == T
 
 

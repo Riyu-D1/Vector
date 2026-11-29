@@ -1,0 +1,18 @@
+==== front_spacer_j3 @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py front_spacer_j3 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/front_spacer_j3.step front_spacer_j3
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j3.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j3.inp front_spacer_j3
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j3.inp: 15737 nodes 8923 C3D10 NFIX=3280 NLOAD=2556 (0 dropped, 0 inverted)
+  F=[-3.73, 0.0, -8.39] N  M=[2.9, 1952.4, -1.3] N.mm at ref [-20.0, 0.0, 270.2]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j3
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025

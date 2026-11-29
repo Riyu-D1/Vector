@@ -1,0 +1,90 @@
+==== upper_back @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py upper_back 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/upper_back.step upper_back
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/upper_back.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/upper_back.inp upper_back
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/upper_back.inp: 57607 nodes 31463 C3D10 NFIX=11884 NLOAD=8968 (0 dropped, 0 inverted)
+  F=[-5.4, 0.0, -7.43] N  M=[2.6, 1952.4, -1.9] N.mm at ref [-20.0, 0.0, 270.2]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/upper_back
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 110271
+ number of nonzero lower triangular matrix elements
+ 3732627
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        66578
+   elements:        48283
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            5
+   single point constraints:        62556
+   multiple point constraints:        26905
+   terms in all multiple point constraints:       161425
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            3
+   terms in all sets:        83778
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            7
+   data points in all amplitudes:            7
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/upper_back.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/upper_back.inp 0,1,0
+upper_back.frd: 57607 nodes 31463 tets | constrained 20852 tainted 29013
+  vm    peak   4.577 MPa SF   5.46 @(-31.3, 28.1, 229.1)
+  norm  peak   0.261 MPa SF  47.90 @(-7.9, 32.1, 172.5)
+  comp  peak   4.637 MPa SF   3.23 @(-31.6, 28.1, 228.1)
+  shear peak   0.704 MPa SF  11.36 @(-9.4, 30.3, 230.9)  | vs 6.1 SF 8.66
+  max|U| 1.862 mm | raw maxVM 4.58
+  BINDING: comp (SF 3.23)

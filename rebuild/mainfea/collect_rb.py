@@ -29,6 +29,16 @@ for f in sorted(glob.glob(os.path.join(H, "res_*.txt"))):
     a = after(f); b = after(os.path.join(H, "res_%s_alt.txt" % p))
     gov = min([x for x in (a, b) if x], default=None)
     rows.append((p, before.get(p), a, b, gov))
+import json
+import numpy as np
+LA = json.load(open(os.path.join(H, "loads.json"))); LB = json.load(open(os.path.join(H, "loads_before.json")))
+LT = json.load(open(os.path.join(H, "loads_alt.json")))
+done = {r[0] for r in rows}
+for p in sorted(before):
+    if p in done or p not in LA:
+        continue
+    ratio = max(max(np.linalg.norm(L[p]["M"]) / np.linalg.norm(LB[p]["M"]), np.linalg.norm(L[p]["F"]) / np.linalg.norm(LB[p]["F"])) for L in (LA, LT))
+    rows.append((p + " (scaled)", before[p], None, None, (before[p][0] / ratio, before[p][1] + ", x1/%.2f" % ratio)))
 print("| Part | Before SF @0.25 kg (FULLCHECK) | After SF, envelope max-|M| pose | After SF, FULLCHECK pose dir. @ envelope payload | Governing after | SF2 |")
 print("|---|---|---|---|---|---|")
 for p, b, a, alt, g in rows:

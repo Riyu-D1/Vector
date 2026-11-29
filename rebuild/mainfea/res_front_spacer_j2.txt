@@ -1,0 +1,90 @@
+==== front_spacer_j2 @cl=2.0 ====
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/gen_geo.py front_spacer_j2 2.0 /Users/deepakdiwan/Vector-audit/rebuild/mainfea/step_norm/front_spacer_j2.step front_spacer_j2
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_deck.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j2.msh /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j2.inp front_spacer_j2
+/Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j2.inp: 13393 nodes 7329 C3D10 NFIX=2806 NLOAD=2007 (0 dropped, 0 inverted)
+  F=[0.0, 0.0, -14.2] N  M=[13.4, -3045.1, 0.0] N.mm at ref [-20.0, 0.0, 143.5]
++ /Applications/FreeCAD.app/Contents/Resources/bin/ccx -i /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j2
+
+************************************************************
+
+CalculiX Version 2.23, Copyright(C) 1998-2025 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Fri Nov  7 12:06:11 UTC 2025
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 6 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 25746
+ number of nonzero lower triangular matrix elements
+ 897675
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+ Using up to 6 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using 1 cpu for spooles.
+
+ Using up to 6 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        15403
+   elements:        11389
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            1
+   concentrated loads:            3
+   single point constraints:        14439
+   multiple point constraints:         6022
+   terms in all multiple point constraints:        36127
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            3
+   terms in all sets:        19471
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            5
+   data points in all amplitudes:            5
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+
+ Job finished
+
++ /Users/deepakdiwan/opt/anaconda3/bin/python /Users/deepakdiwan/Vector-audit/rebuild/mainfea/fc_analyze.py /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j2.frd /Users/deepakdiwan/Vector-audit/rebuild/mainfea/front_spacer_j2.inp 0,1,0
+front_spacer_j2.frd: 13393 nodes 7329 tets | constrained 4813 tainted 6994
+  vm    peak   1.914 MPa SF  13.06 @(-23.4, -31.6, 131.2)
+  norm  peak   0.318 MPa SF  39.32 @(-16.4, -31.6, 156.5)
+  comp  peak   2.258 MPa SF   6.64 @(-16.4, -35.6, 156.5)
+  shear peak   0.808 MPa SF   9.90 @(-23.6, -34.5, 155.4)  | vs 6.1 SF 7.55
+  max|U| 0.008 mm | raw maxVM 3.48
+  BINDING: comp (SF 6.64)

@@ -53,7 +53,7 @@ def _payload(name):
     """trailing _pNN suffix -> payload share multiplier.
     Decks carry a ~0.5 kg-class wrench = payload force + fixed carried
     stack; the suffix scales ONLY the payload share."""
-    for tag, kg in (("_p25", 0.25), ("_p38", 0.38), ("_p50", 0.5)):
+    for tag, kg in (("_p10", 0.10), ("_p12", 0.12), ("_p15", 0.15), ("_p20", 0.20), ("_p25", 0.25), ("_p38", 0.38), ("_p50", 0.5)):   # rebuild: +p15/p20
         if name.endswith(tag):
             return name[: -len(tag)], kg
     return name, 0.5

@@ -5,7 +5,7 @@ Feetech STS3250 servo,"12V 50kg.cm TTL bus servo, 74.5g (J1+J4)",2,Amazon UK,htt
 Feetech STS3215 servo,"12V 30kg.cm TTL bus servo (J5,J6,gripper; +1 spare from J4 swap)",3+1,RoboSavvy UK,https://robosavvy.co.uk/dfrobot-st3215-serial-bus-servo-12v-30kg-360-magnetic-encoder-df-ser0070.html,22.56,90.24,2026-11-01,verified
 AS5600 encoder module,"12-bit magnetic encoder breakout, 23x23mm",2,38-3D UK,https://38-3d.co.uk/products/as5600-encoder-module,4.04,8.08,2026-11-01,verified
 6808-2RS bearing,40x52x7 output bearing,2+1,Search4Parts,https://www.search4parts.co.uk/product/6808-2rs-generic-40x52x7-single-row-metric-ball-bearing-with-2-rubber-seals,3.94,11.82,2026-11-01,verified
-6702-2RS bearing,15x21x4 eccentric/disc bearing,4+1,Bearing Options,https://www.bearingoptions.co.uk/6702-2rs-dunlop-rubber-sealed-thin-wall-bearing-15mm-x-21mm-x-4mm-61702-11644-p.asp,2.04,10.20,2026-11-01,verified
+6702-2RS bearing,"15x21x4 eccentric/disc bearing - CHROME STEEL 52100, C0 >= 0.58 kN [S AST/Runstar 6702-2RS]; not stainless W61702 (C0 0.29)",4+1,Bearing Options,https://www.bearingoptions.co.uk/6702-2rs-dunlop-rubber-sealed-thin-wall-bearing-15mm-x-21mm-x-4mm-61702-11644-p.asp,2.04,10.20,2026-11-28,verified
 685-2RS bearing,5x11x5 hub front bearing,2+1,Search4Parts,https://www.search4parts.co.uk/product/685-2rs-sealed-5x11x5-minature-ball-bearing,1.08,3.24,2026-11-01,verified
 AXK5578 thrust cage,55x78x3 needle thrust bearing (J1),1,Henderson Bearings,https://www.hendersonbearings.co.uk/axk5578-55x78x3-needle-thrust-brand-neutral.html,1.91,1.91,2026-11-01,verified
 AS5578 thrust washers,55x78x1 washers for AXK5578,2,Henderson Bearings,https://www.hendersonbearings.co.uk/,0.60,1.20,2026-11-01,[U] - price not confirmed on page
@@ -55,3 +55,4 @@ Crimp/JST tool kit,"dupont+KK254 crimps, ferrules, spades",1 lot,Amazon UK,https
 Gear rack m1,"PRINTED on A1 (vendor_rack_u/d), not purchased",2,-,-,0.00,0.00,2026-11-01,resolved - printed part, PETG-CF
 Cycloidal discs x4,"PRINTED PETG-CF (rebuild/cyclo5/out disc1/2): 5.0 mm, E 0.46, lobe-tip relief 0.03 mm, CLR 0.03",4,-,-,0.00,0.00,2026-11-28,"resolved - printed, see rebuild/PRINT_LIST_REBUILD.md"
 Calibration coupon,"flank-clearance gauge, PRINTED on A1 (final/out/coupon.stl)",1,-,-,0.00,0.00,2026-11-02,resolved - printed part, PETG-CF
+Carrier tray,"PRINTED PETG-CF (rebuild/electronics/carrier_tray.stl, 150x192.5x30, 128 cc): carrier v1.3 + 2x ESC; 4 of the M3 inserts + 2x M3x8 into the base plate",1,-,-,0.00,0.00,2026-11-28,resolved - printed part (inserts/screws from existing kit lines)

@@ -48,7 +48,7 @@ BOM, not printed).
 | fore_r2 | arm2b | 31 | 171.6×4×57 | Flat plate down | No | 6 / 40% |
 | w_j4_cradle **R9** | refine | 20 | 49.6×52.5×29.0 | Bolt plate on bed, sleeve mouth up | Yes — under sleeve +b rim [U] | 6 / 40% |
 | w_link4 **R9** | refine | 23 | 81.7×51.3×53.2 | Horn plate down | Yes — horn counterbores, plug tunnel roof [U] | 6 / 40% |
-| w_link5 **R9** | refine | 19 | 50.2×36.2×52.2 | −a end on bed | Yes — cheek-window top edges [U] | 6 / 40% |
+| w_link5 **R9** | refine | 19 | 50.2×36.2×52.2 | **keel-bottom plate on bed (up = h)** — REBUILD audit: the R5–R9 FEA assumes up = h; "−a end on bed" (up = a) puts the horn-plate bending across layers (REFINE-LOG §14) | Yes — cheek-window top edges [U] | 6 / 40% |
 | w_grip_frame **R9** | refine | 27 | 62.4×64.0×59.8 | Bottom on bed, channel up | Yes — channel roof + window ledges | 6 / 40% |
 | vendor_rack_u/d **R9** | refine | 3 ea | 6×36×12 | Flat flank down | No | 6 / 100% |
 | finger_u/d **R9** | refine | 2 ea | 14.4×4×25.2 | Flat side down | No | 6 / 100% |

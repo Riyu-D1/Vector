@@ -1,5 +1,11 @@
 # SOMA — a 6-DOF printed robot arm with printed cycloidal actuators
 
+> **Rebuild status (branch `arm-rebuild-opus`, 28 Nov 2026):** see
+> [`REPORT_REBUILD.md`](REPORT_REBUILD.md). Verdict **NOT READY TO ORDER** — the
+> printed wrist link `w_link5` misses SF 2 (fix spec in the report, issue #1).
+> The figures below are the pre-rebuild `main` claims and are superseded where
+> the report says so.
+
 SOMA is a desk-scale robotic arm (6 joints + parallel-jaw gripper) designed
 to be driven by software — a script or an agent — over a documented serial
 protocol and Python API. The structure is 3D-printed PETG-CF, and the two

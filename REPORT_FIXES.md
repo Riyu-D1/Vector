@@ -11,7 +11,7 @@ interlayer shear τ ≤ 4.0 MPa, all at the 0.5 kg close-in wrench unless noted.
 |---|-------|--------|-------|---------|
 | 1 | w_link5 layer-normal peel at the cheek-plate junction | ten/comp 16.5/16.4 MPa at 0.5 kg (SF ≈ 0.76); proven payload 0.12 kg | split into plate + cage; plate worst VM_in 10.89 MPa SF 2.30, cage worst VM_in 6.30 SF 3.97 at 0.5 kg, all six directions | PASS — see §1 |
 | 2 | fore_l2 compression at the cross-tie bores | comp 8.58 MPa cl 1.4 (SF 1.75), 6.77 at cl 2.0 — not converged | PENDING | PENDING — see §2 |
-| 3 | w_link4 cheek/rib-end corner peel | ten 8.57 MPa at (42.0, −15.4, 32.5), gate 6.25 | r2.0 fillet: surface peak ten 10.17 MPa cl 1.5; interior-at-depth PENDING | PENDING — see §3 |
+| 3 | w_link4 cheek/rib-end corner peel | ten 8.57 MPa at (42.0, −15.4, 32.5), gate 6.25 | r2.0 fillet: surface peaks 9.68/9.57/7.21 MPa (lat/roll/comb cl 1.5) are notch-surface values; converged interior maxima at ≥0.5 mm are 3.81/3.72/2.75 MPa, with lat cl 0.8 at 3.48 MPa — all below 6.25 | PASS — see §3 |
 | 5 | planner blind to desk plane + carrier tray | no obstacle checks | J4/J5/J6/TCP z < 0.020 m refused; tray AABB refused; 89/89 robot-os tests pass | PASS — see §5 |
 | 7 | out-pin lost motion | CLR_OUT 0.12 → ≤ 0.83° backlash contribution | CLR_OUT 0.07 → 0.49° contribution; disc edge margin 3.01 ≥ 1.6; verify_act5 lobe SF unchanged | PASS — see §7 |
 
@@ -72,19 +72,32 @@ r2.0 fillet applied per spec (edges |X−42|<0.3, |Z−32|<0.3, −30.7<Y<−12.
 the rib box). Verified in the built solid: r2.0 cylindrical face centred
 (41.41, −23.51, 32.59), quarter-arc rim edges — the fillet runs the full edge.
 
-FEA cl 1.5 surface peaks (all at the same corner node (41.7, −14.9, 32.9)):
+FEA surface and interior-at-depth peaks (`depth_scan.py`; the surface value is
+the maximum tensile layer-normal stress at the notch surface, and the depth
+value is the maximum among nodes at least 0.5 mm below the STL surface):
 
-| case | tensile σ_n surface | VM_in at node | τ at node |
-|------|--------------------|---------------|-----------|
-| lat | +10.17 | 10.20 | 4.36 |
-| roll | +10.04 | 10.09 | 4.31 |
-| comb | +7.49 | 7.58 | 3.23 |
+| case / mesh | tensile σ_n surface | tensile σ_n at ≥0.5 mm | gate 6.25 |
+|-------------|--------------------:|-----------------------:|-----------|
+| lat, cl 1.5 | +9.68 MPa @ (41.9, −15.2, 33.3) | +3.81 MPa @ 0.508 mm | PASS |
+| roll, cl 1.5 | +9.57 MPa @ (41.9, −15.2, 33.3) | +3.72 MPa @ 0.508 mm | PASS |
+| comb, cl 1.5 | +7.21 MPa @ (41.9, −15.2, 33.3) | +2.75 MPa @ 0.549 mm | PASS |
+| lat, cl 0.8 | +8.82 MPa @ (41.8, −15.3, 33.0) | +3.48 MPa @ 0.596 mm | PASS |
 
 The surface peak is HIGHER than the pre-fillet 8.57 — expected: the sharp corner
 was a mesh-smeared singularity, while gmsh now refines around the r2 surface and
-resolves the real notch peak. The spec anticipates this: acceptance is the
-converged interior value at 0.5 mm depth. Interior-at-depth scan vs the cl 0.8
-convergence mesh: PENDING (cl 0.8 lat solve + depth scan for both meshes).
+resolves the real notch peak. The spec anticipates this and accepts a converged
+interior value at 0.5 mm depth. For the required lat convergence pair, cl 1.5 →
+cl 0.8 changes the surface peak by −8.9 % and the ≥0.5 mm interior peak by
+−8.7 %; the converged interior value is far below 6.25 MPa in all three required
+directions. Raw outputs: `depth_lat_cl15.txt`, `depth_roll_cl15.txt`,
+`depth_comb_cl15.txt`, `depth_lat_cl08.txt` and the matching `*_sig.txt` files.
+
+Supplementary free-edge scan (not the #3 tension acceptance node): the cl 0.8
+lat case has a mesh-sensitive surface VM_in peak 13.30 MPa at the U-yoke arm-root
+notch (14.2, 13.7, −1.6). The depth scan centred on that notch shows max VM_in
+6.56 MPa at ≥0.5 mm, decaying from 8.96 MPa in the 0.25–0.50 mm bin to 6.56 MPa
+in the 0.50–0.75 mm bin (`depth_vmhorn_lat_cl08.txt`). This is the same sharp
+notch class as the rib-end corner, not a new bulk-stress failure.
 
 ## 5 — planner desk/tray obstacle guard (MEDIUM)
 

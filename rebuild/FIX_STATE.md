@@ -260,3 +260,20 @@ UPDATE 7b: test_torque_caps.py:66 payload refusal test uses fixed 0.38 — must 
 - backlash gate logic: accept <=0.70 (0.21+0.49), reject >0.9 (~0.05mm flank).
 - STILL WAITING: cl0.8 lat solve (~15min in), wc6 completion, then FORE FEA marathon
   (run_fix2_fea.sh as-is — reads fresh step automatically), then payload endgame.
+
+## UPDATE 15 — issue #3 depth acceptance complete: PASS
+- cl0.8 lat solve completed cleanly (ccx Job finished; one job only). sigscan:
+  surface tensile sig_n +8.82 MPa @n31148 (41.8,-15.3,33.0), in-layer VM surface
+  13.30 @ (14.2,13.7,-1.6), interlayer tau surface max 4.48 @ horn-plate notch.
+- depth_scan results against the 6.25 MPa gate (surface -> max tensile sig_n at
+  depth >=0.5 mm): lat cl1.5 9.68 -> 3.81 PASS; roll cl1.5 9.57 -> 3.72 PASS;
+  comb cl1.5 7.21 -> 2.75 PASS; lat cl0.8 8.82 -> 3.48 PASS.
+- Lat convergence cl1.5 -> cl0.8: surface -8.9%, interior@0.5mm -8.7%. Interior
+  value is converged and below gate -> issue #3 PASS. REPORT_FIXES.md updated.
+- Horn-notch VM red flag checked with the cl0.8 frd before deletion: surface max
+  VMin 13.30 but max VMin at depth >=0.5mm only 6.56 MPa (8.96 in 0.25-0.50 bin),
+  output depth_vmhorn_lat_cl08.txt. Sharp free-edge peak, not bulk failure.
+- cl0.8 mesh/deck/frd/scratch deleted immediately after the scans; cl1.5 scratch
+  had already been deleted. run_fix3_depth.sh made reproducible without /tmp.
+- run_fix2_fea.sh rewritten for strictly one ccx job at a time and immediate
+  scratch cleanup after each captured result. READY to launch 5mm fallback FEA.

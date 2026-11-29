@@ -1,0 +1,26 @@
+hot node n31148 (41.75, -15.29, 33.04) sig_n 8.82
+l4_scrann_lat_c0.8.frd axis=y hot (np.float64(41.8), np.float64(-15.3), np.float64(33.0)) : 7650 nodes within 6 mm
+  depth(mm)  sig_n    VMin    tau   node
+   0.000    +7.35    7.61   3.63  n2 (surface-most)
+   0.000    +4.07    5.21   2.38  n13 (surface-most)
+   0.000    -0.39    1.44   0.44  n269 (surface-most)
+   0.000    -1.41    0.67   0.79  n270 (surface-most)
+   0.000    -1.06    1.68   0.75  n271 (surface-most)
+   0.000    -1.39    1.57   0.85  n272 (surface-most)
+  max tensile sig_n at depth>=0.45mm: +3.81 MPa @depth 0.453 n308756 (41.7, -14.6, 33.7) (VMin 4.03 tau 0.74)
+  max tensile sig_n at depth>=0.50mm: +3.48 MPa @depth 0.596 n244595 (41.2, -15.9, 33.2)
+  max VMin at depth>=0.50mm: 5.00 MPa @depth 0.510 n317927 (41.5, -14.7, 33.7) (sig_n +3.01 tau 0.95)
+  VMin depth profile (bin max, count):
+   0.00-0.25 mm: maxVMin 9.98 n=3024
+   0.25-0.50 mm: maxVMin 5.99 n=2083
+   0.50-0.75 mm: maxVMin 5.00 n=918
+   0.75-1.00 mm: maxVMin 2.80 n=995
+   1.00-1.25 mm: maxVMin 2.42 n=608
+   1.25-1.50 mm: maxVMin 1.53 n=22
+  depth profile (bin: max/mean sig_n, count):
+   0.00-0.25 mm: max +8.82 mean +0.19 n=3024
+   0.25-0.50 mm: max +5.83 mean +0.21 n=2083
+   0.50-0.75 mm: max +3.48 mean +0.27 n=918
+   0.75-1.00 mm: max +2.58 mean +0.23 n=995
+   1.00-1.25 mm: max +2.27 mean +0.12 n=608
+   1.25-1.50 mm: max +0.80 mean -0.00 n=22

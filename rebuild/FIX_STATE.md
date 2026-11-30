@@ -339,7 +339,7 @@ UPDATE endgame-1:
 
 UPDATE endgame-final:
 - wrist_checks_rb.py final manifold-fixed run: CHECKS PASS, 58 PASS / 0 FAIL
-  (rebuild/wrist/wrist_checks_rb.txt). No FEA scratch remains; disk ~87Gi free.
+  (rebuild/wrist/wrist_checks_rb.txt). Scratch from this fix campaign is cleaned; three ignored legacy files remain outside the active decks (rebuild/wrist/fea_r9/fix_w_link5.msh plus two empty spooles.out files). Disk ~87Gi free.
 - cyclo final verification complete: CYC PASS / ACT PASS / INTERF PASS; verify_act5
   cyclo5 @0.03mm minSF(0..3.05)=2.14, minSF(0..cap3.3)=2.09, SF@J2=2.13, SF@J3=2.41.
 - MuJoCo rebuilt and run with --frames: static sim/model ratios 0.962-1.004;

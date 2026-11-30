@@ -194,7 +194,7 @@ try:
         q = [math.radians(x) for x in qd]
         t0 = np.array(_G1.gravity_torques(q, 0.0, spring=False))
         k = np.array(_G1.gravity_torques(q, 1.0, spring=False)) - t0
-        caps = {1: 3.0, 2: 2.0, 3: 1.12, 4: 0.70, 5: 0.70}
+        caps = {1: 3.3, 2: 2.2, 3: 1.12, 4: 0.70, 5: 0.70}   # cyclo5 output caps (J2/J3)
         return min(max(0.0, (caps[i] - t0[i] * math.copysign(1.0, k[i]))
                        / abs(k[i]))
                    for i in caps if abs(k[i]) > 1e-9)

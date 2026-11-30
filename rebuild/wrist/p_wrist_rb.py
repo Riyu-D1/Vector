@@ -344,7 +344,12 @@ def w_link5():
 # plane h = -6.15: the plate is a flat up = h print, the cage an up = b
 # print, joined by 4x M3x8 ISO 7380 screws into heat-set inserts.
 L5_SPLIT_BOX = (14.0, 66.0, -17.5, 17.5, -6.15, -2.15)      # a0,a1,b0,b1,h0,h1
-L5_SPLIT_INS = ((28.5, 14.0), (28.5, -14.0), (40.0, 14.0), (40.0, -14.0))   # (a,b) insert/screw centres
+# Centres are 0.01 mm outboard of the nominal +/-14.0 mm positions: at exactly
+# +/-14.0 the Ø3.4 cage holes are tangent to the gusset inner face at |b| 12.3,
+# which makes a zero-width non-manifold edge in the STL.  The shift is below
+# both the FEA mesh size and print tolerance and keeps the holes fully aligned
+# between plate and cage.
+L5_SPLIT_INS = ((28.5, 14.01), (28.5, -14.01), (40.0, 14.01), (40.0, -14.01))   # (a,b) insert/screw centres
 
 def _drop_bool_dust(s):
     """[FIX1] keep only the largest solid: the plate-band booleans leave

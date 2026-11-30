@@ -138,8 +138,8 @@
           <geom name="g_flange_j3" type="mesh" mesh="flange_j3" mass="0.00442"/>
           <geom name="g_dogleg_l" type="mesh" mesh="dogleg_l" mass="0.01524"/>
           <geom name="g_dogleg_r" type="mesh" mesh="dogleg_r" mass="0.01524"/>
-          <geom name="g_fore_l2" type="mesh" mesh="fore_l2" mass="0.01893"/>
-          <geom name="g_fore_r2" type="mesh" mesh="fore_r2" mass="0.01881"/>
+          <geom name="g_fore_l2" type="mesh" mesh="fore_l2" mass="0.02344"/>
+          <geom name="g_fore_r2" type="mesh" mesh="fore_r2" mass="0.02330"/>
           <geom name="g_w_j4_cradle" type="mesh" mesh="w_j4_cradle" mass="0.01222"/>
           <geom name="g_wrist_pin" type="mesh" mesh="wrist_pin" mass="0.00095"/>
           <geom name="g_vendor_sts3250_j4" type="mesh" mesh="vendor_sts3250_j4" mass="0.07450" rgba="0.85 0.45 0.15 1"/>

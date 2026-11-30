@@ -1,24 +1,28 @@
 # rebuild/PRINT_LIST_REBUILD.md — print plan delta over `final/PRINT_LIST.md`
 
 Printer **Bambu A1 (256³), PETG-CF only, hardened 0.4 nozzle**, filament dried.
+This list supersedes `final/PRINT_LIST.md` wherever they conflict — in
+particular the final list's cyclo4 actuator table and monolithic R9 `w_link5`
+row are historical; use the cyclo5 rows and the split `w_link5` pair below.
 Every part not listed here prints exactly as in `final/PRINT_LIST.md`
-(arm2b/cad3 structure unchanged). Largest printed part dimension in the
-whole arm is still ≤ 200 mm (fore plates 171.6 mm); every rebuild part is
+(arm2b/cad3 structure otherwise unchanged). Largest printed part dimension in
+the whole arm is still ≤ 200 mm (fore plates 171.6 mm); every rebuild part is
 watertight (trimesh) and ≤ 82 mm.
 
 ## Changed parts
 
 | Part | STL/STEP | Vol cc | Solid g | Bbox mm | Orientation (layer axis) | Supports | Walls / infill |
 |---|---|---|---|---|---|---|---|
-| housing ×2 | rebuild/cyclo5/out | 52.38 | 68.6 | 57×57×54.4 | back face on bed (up = module +Z) | No — flutes are vertical slots | 6 / 40 % gyroid |
-| disc1, disc2 ×2 each | rebuild/cyclo5/out | 5.40 | 7.1 | 44.7×44.7×5.0 | flat (lobe loads in-layer) | No | 100 %, 0.12 mm layers, profile offset per coupon |
+| housing ×2 | rebuild/cyclo5/out | 52.40 | 68.6 | 57×57×54.4 | back face on bed (up = module +Z) | No — flutes are vertical slots | 6 / 40 % gyroid |
+| disc1, disc2 ×2 each | rebuild/cyclo5/out | 5.42 | 7.1 | 44.7×44.7×5.0 | flat (lobe loads in-layer) | No | 100 %, 0.12 mm layers, profile offset per coupon |
 | hub ×2 | rebuild/cyclo5/out | 4.35 | 5.7 | 20×44×18.5 | rotor flange down | No | 100 % |
 | carrier ×2 | rebuild/cyclo5/out | 11.32 | 14.8 | 43×43×9.5 | plate down (2.5 mm plate now) | No | 100 % |
 | out_flange, pin_ring, front_ring, mag_puck ×2 | rebuild/cyclo5/out | 3.77 / 0.73 / 0.92 / 0.49 | — | — | flat | No | 100 % |
+| fore_l2 / fore_r2 | cad/arm2b/out | 29.83 / 29.64 | 39.1 / 38.8 | 171.6×5.0×57.0 | flat plate down (up = y) | No | 6 / 40 % |
 | w_link4 | rebuild/wrist/out | 18.41 | 24.1 | 81.7×51.3×53.2 | horn plate down (up = b) | as R9 | 6 / 40 % |
 | w_grip_frame | rebuild/wrist/out | 21.48 | 28.1 | 62.4×64.0×59.8 | keel bottom on bed (up = h) | as R9 | 6 / 40 % |
 | w_link5_plate [FIX1] | rebuild/wrist/out | 1.73 | 2.3 | 25.9×32.8×4.0 + rib slivers | plate top on bed (up = h) | No | 6 / 40 % |
-| w_link5_cage [FIX1] | rebuild/wrist/out | 12.03 | 15.8 | 50.2×36.2×48.3 | on its side, mating faces up (up = b) | Yes — window tops | 6 / 40 % |
+| w_link5_cage [FIX1] | rebuild/wrist/out | 12.03 | 15.8 | 50.2×36.2×48.2 | on its side, mating faces up (up = b) | Yes — window tops | 6 / 40 % |
 | w_j4_cradle | rebuild/wrist/out (= R9) | 15.54 | 20.4 | 49.6×52.5×29.0 | bolt plate on bed (up = b) | as R9 | 6 / 40 % |
 
 **Orientation correction (audit finding):** `final/PRINT_LIST.md` says

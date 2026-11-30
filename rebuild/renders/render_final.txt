@@ -1,0 +1,5 @@
+wrote /Users/deepakdiwan/Vector-audit/rebuild/renders/arm_front.png
+wrote /Users/deepakdiwan/Vector-audit/rebuild/renders/arm_side.png
+wrote /Users/deepakdiwan/Vector-audit/rebuild/renders/arm_frontiso.png
+wrote /Users/deepakdiwan/Vector-audit/rebuild/renders/wrist_side.png
+wrote /Users/deepakdiwan/Vector-audit/rebuild/renders/wrist_frontiso.png

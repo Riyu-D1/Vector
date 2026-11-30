@@ -319,3 +319,38 @@ UPDATE 7b: test_torque_caps.py:66 payload refusal test uses fixed 0.38 — must 
   migrated from (50.6,-37.6,202.6) to (52.9,-32.6,205.5); the overall governing
   direction remains envelope compression SF2.47, whose cl1.4 -> cl1.0 change is
   +2.7% and satisfies the 15% convergence gate. Issue #2 evidence complete.
+
+UPDATE endgame-1:
+- robot-os pytest with PAYLOAD_LIMIT_KG=0.5: 89/89 PASS.
+- torque_env --real --act-kg 0.268 saved to rebuild/model/torque_env_final.txt:
+  far_anywhere J2 3.060 Nm @0.38kg (cap 3.3), envelope J3 1.958/J4 0.850/J5 0.576
+  @0.5kg close-in (caps 2.2/1.12/0.70 respectively). Structural scalar rating set
+  to 0.5kg; planner torque gate still enforces pose-dependent 0.38-anywhere/0.5-close-in.
+- w_link5 cage STL non-manifold root cause found: Ø3.4 holes at exactly b=±14.0 are
+  tangent to gusset inner face |b|=12.3 (two zero-width 4-use mesh edges). STEP solid
+  valid but STL non-printable. Insert/screw centres nudged 0.01mm outboard to ±14.01;
+  rebuilt plate/cage both watertight, volumes unchanged 1.733/12.028 cm3. FEA mesh
+  1.5mm, so this is below mesh/print tolerance and does not change the evidence.
+- wrist_checks_rb.py stale cyclo caps corrected in its authoritative J2/J3 bound
+  spot check (3.0/2.0 -> 3.3/2.2). Re-run in progress on final manifold-fixed parts;
+  44/44 PASS so far, final sweep/cable/overhang lines pending.
+- cyclo checks re-run: cyc CYC PASS, act ACT PASS, interf INTERF PASS; verify_act5
+  still running. static_ref.json updated to the current mass model.
+
+UPDATE endgame-final:
+- wrist_checks_rb.py final manifold-fixed run: CHECKS PASS, 58 PASS / 0 FAIL
+  (rebuild/wrist/wrist_checks_rb.txt). No FEA scratch remains; disk ~87Gi free.
+- cyclo final verification complete: CYC PASS / ACT PASS / INTERF PASS; verify_act5
+  cyclo5 @0.03mm minSF(0..3.05)=2.14, minSF(0..cap3.3)=2.09, SF@J2=2.13, SF@J3=2.41.
+- MuJoCo rebuilt and run with --frames: static sim/model ratios 0.962-1.004;
+  routines all complete, worst effort 0.95 cap (J2 full_reach_0.38kg), 0.89 cap
+  (J3 close_in_0.5kg), no saturation; gates accept 0.38kg back-horizontal and
+  0.5kg close-in, refuse 0.5kg back-horizontal and 0.6kg close-in.
+- Assembly regenerated: 74 parts / 166 solids; assembly.stl 12.1MB,
+  assembly.step.gz 5.8MB. artifact_check_final.txt: every individual printed-part
+  STL in the rebuild print plan is watertight and matching STEP exists. Renders
+  regenerated incl. sim_coordinated_frames.png. BOM 58 rows, no empty fields/TBC,
+  all-in £827.06. PRINT_LIST_REBUILD is controlling print plan.
+- REPORT_FIXES.md completed: proven structural payload 0.5kg close-in /
+  0.38kg anywhere (planner torque-gated), PAYLOAD_LIMIT_KG=0.5,
+  READY TO ORDER = YES with mandatory coupon/backlash and bench bring-up gates.

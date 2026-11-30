@@ -1,0 +1,42 @@
+RATIO 40.0
+N = 40
+NP = 41
+R = 23.5
+RP = 1.5
+E = 0.46
+K1 e*NP/R < 0.95: 0.803 OK
+E <= 0.5*RP (e_lim): 0.460 OK
+pin gap >= 0.3: 0.598 OK
+rho_min > RP + CLR_TOOTH (no undercut): 1.693 OK
+disc r_min - hole outer >= 1.6: 3.010 OK
+disc1 mesh clearance min >= 0.25*CLR (no interference): 0.018 OK
+disc1 mesh clearance worst-step <= 4*CLR: 0.019 OK
+disc2 mesh clearance min >= 0.25*CLR (no interference): 0.018 OK
+disc2 mesh clearance worst-step <= 4*CLR: 0.019 OK
+disc r_min 21.540 r_max 22.430  out-pin hole d 4.06  pin pitch 3.598
+CYC PASS
+housing: watertight=True rmax=28.50
+mag_puck: watertight=True rmax=6.00
+hub: watertight=True rmax=22.00
+disc1: watertight=True rmax=22.86
+disc2: watertight=True rmax=22.86
+carrier: watertight=True rmax=21.50
+out_flange: watertight=True rmax=22.00
+pin_ring: watertight=True rmax=25.95
+front_ring: watertight=True rmax=26.00
+LENGTH 55.00 OK
+OD 57.00 OK
+ACT PASS
+carrier          x vendor_outpins       5.74 mm3  PRESS (designed)
+watertight: True  undeclared interferences: 0
+INTERF PASS
+== cyclo4
+  clr 0.01  minSF(0..3.05)=1.91  minSF(0..cap 3.3)=1.91  SF@J2 2.15  SF@J3 2.56 | 6702 F@J2 124 N SF_C0 2.34, @cap 2.17, @motor 1.53 | p_opin 7.2 MPa | backlash 0.07 deg
+  clr 0.03  minSF(0..3.05)=1.08  minSF(0..cap 3.3)=1.08  SF@J2 1.86  SF@J3 1.14 | 6702 F@J2 126 N SF_C0 2.30, @cap 2.13, @motor 1.50 | p_opin 7.2 MPa | backlash 0.20 deg
+  clr 0.05  minSF(0..3.05)=0.90  minSF(0..cap 3.3)=0.87  SF@J2 0.89  SF@J3 1.05 | 6702 F@J2 127 N SF_C0 2.28, @cap 2.11, @motor 1.48 | p_opin 7.2 MPa | backlash 0.34 deg
+  clr 0.08  minSF(0..3.05)=0.83  minSF(0..cap 3.3)=0.80  SF@J2 0.82  SF@J3 0.97 | 6702 F@J2 128 N SF_C0 2.26, @cap 2.10, @motor 1.47 | p_opin 7.2 MPa | backlash 0.55 deg
+== cyclo5
+  clr 0.01  minSF(0..3.05)=3.20  minSF(0..cap 3.3)=3.20  SF@J2 3.38  SF@J3 3.96 | 6702 F@J2 150 N SF_C0 1.94, @cap 1.80, @motor 1.29 | p_opin 6.2 MPa | backlash 0.07 deg
+  clr 0.03  minSF(0..3.05)=2.14  minSF(0..cap 3.3)=2.09  SF@J2 2.13  SF@J3 2.41 | 6702 F@J2 142 N SF_C0 2.04, @cap 1.90, @motor 1.34 | p_opin 6.2 MPa | backlash 0.21 deg
+  clr 0.05  minSF(0..3.05)=1.87  minSF(0..cap 3.3)=1.82  SF@J2 1.86  SF@J3 2.49 | 6702 F@J2 138 N SF_C0 2.11, @cap 1.95, @motor 1.39 | p_opin 6.2 MPa | backlash 0.35 deg
+  clr 0.08  minSF(0..3.05)=1.71  minSF(0..cap 3.3)=1.67  SF@J2 1.70  SF@J3 1.95 | 6702 F@J2 134 N SF_C0 2.16, @cap 2.00, @motor 1.41 | p_opin 6.2 MPa | backlash 0.55 deg

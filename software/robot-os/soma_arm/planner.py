@@ -103,8 +103,7 @@ class TrajectoryPlanner:
         if payload_kg > config.PAYLOAD_LIMIT_KG + 1e-9 and not allow_unverified:
             raise PlanError(
                 f"payload {payload_kg:.2f} kg exceeds the verified rating "
-                f"{config.PAYLOAD_LIMIT_KG:.2f} kg (wrist w_link5 not proven "
-                f"at SF 2 above it) — refuse move")
+                f"{config.PAYLOAD_LIMIT_KG:.2f} kg — refuse move")
 
     def plan(self, q0, q1, speed_scale=1.0, dt=config.STREAM_DT_S,
              payload_kg=0.0, allow_unverified=False):

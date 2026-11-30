@@ -26,8 +26,8 @@ MASS wrist+gripper 0.240 kg <= 0.241 kg (R9 baseline; pin is fore-side) PASS
 TORQUE J4 0.834 N.m (STS3250 rated 1.569 / 1.4 = 1.12; stage model 0.801) PASS
 TORQUE J5 0.606 N.m with J4 turned 90 (STS3215 0.98 [U] / 1.4 = 0.70) PASS
 TORQUE J2 3.34 N.m (cap 3.0; 2.48 N.m net of J2 spring [U]) - legacy 1-D model, informational only
-TORQUE J2 workspace bound 0.371 kg at flop pose (>= 0.370 regression gate; R6 measured 0.374 < 0.38 requirement - see LOG 20) PASS
-TORQUE J2 0.36 m level-reach bound 0.424 kg (>= 0.42 = 0.38 kg payload headroom) PASS
+TORQUE J2 workspace bound 0.444 kg at flop pose (>= 0.370 regression gate; R6 measured 0.374 < 0.38 requirement - see LOG 20) PASS
+TORQUE J2 0.36 m level-reach bound 0.501 kg (>= 0.42 = 0.38 kg payload headroom) PASS
 TORQUE J3 1.81 N.m (cap 2.0) PASS
 STRESS J4: min strut section S 64 mm3 at h 24 -> 12.5 MPa, SF 2.0 vs [U] 25 MPa PASS
 WALL cradle top: wall run 2.00 mm at (-20.0, -10.0, 10.0) PASS

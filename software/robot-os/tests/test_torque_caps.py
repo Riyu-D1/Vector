@@ -64,11 +64,13 @@ def test_servo_torque_limits_mirror_firmware():
 
 
 def test_planner_refuses_unverified_payload():
-    # REBUILD: payload rating gate (config.PAYLOAD_LIMIT_KG) - wrist w_link5
+    # REBUILD: payload rating gate (config.PAYLOAD_LIMIT_KG)
     p = TrajectoryPlanner()
     q = [0.0] * 6
-    p.plan(q, [0.0, -0.2, -0.4, 0.2, 0.0, 0.0], payload_kg=config.PAYLOAD_LIMIT_KG)
+    target = [0.0, -0.2, -0.4, 0.2, 0.0, 0.0]
+    over = config.PAYLOAD_LIMIT_KG + 0.01
+    p.plan(q, target, payload_kg=config.PAYLOAD_LIMIT_KG)
     with pytest.raises(PlanError, match="verified rating"):
-        p.plan(q, [0.0, -0.2, -0.4, 0.2, 0.0, 0.0], payload_kg=0.38)
+        p.plan(q, target, payload_kg=over)
     # explicit opt-in for bench/sim studies still applies the torque gate
-    p.plan(q, [0.0, -0.2, -0.4, 0.2, 0.0, 0.0], payload_kg=0.38, allow_unverified=True)
+    p.plan(q, target, payload_kg=over, allow_unverified=True)

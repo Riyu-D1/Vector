@@ -1,5 +1,10 @@
 # final/PRINT_LIST.md — Stage F1+F2 print + tolerance plan
 
+> **Current-branch note:** this is the historical base print list. For the
+> arm-fixes rebuild, use `rebuild/PRINT_LIST_REBUILD.md` as the controlling
+> print plan; it supersedes every conflicting row here (cyclo5 actuators,
+> 5 mm fore plates, and the split w_link5 plate/cage pair).
+
 Final arm = `cad/arm2b` structure + `cad3/out` D2-changed parts + **2×
 `cyclo4` 40:1 cycloidal actuator modules** (J2, J3 — the D4 redesign:
 PETG-CF discs, near-zero flank clearance, run-in/selective-fit design)

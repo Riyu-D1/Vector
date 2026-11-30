@@ -8,19 +8,19 @@
   0.588
  ],
  "hold": {
-  "max_err_deg": 0.1586516976714407,
+  "max_err_deg": 0.16048179199766857,
   "effort": [
-   9.77459838476171e-22,
-   0.16829926825834726,
-   0.2517267716586586,
-   0.15059917579351234,
-   1.2990700689344426e-07,
-   1.0487989358482412e-05
+   9.883763675521658e-22,
+   0.17024704888392228,
+   0.2546305145327262,
+   0.15059739919845436,
+   1.3082556740003159e-07,
+   1.0487985244039902e-05
   ],
   "tcp": [
    0.2337,
    0.0,
-   0.1977
+   0.1976
   ]
  },
  "static": [
@@ -28,57 +28,57 @@
    "name": "env_J2",
    "joint": 2,
    "payload": 0.38,
-   "sim": 2.9348420779807056,
-   "model": 3.046559726014868,
-   "ratio": 0.9633299005825506
+   "sim": 2.953871609381799,
+   "model": 3.0503616616401574,
+   "ratio": 0.9683676681779182
   },
   {
    "name": "env_J3",
    "joint": 3,
    "payload": 0.5,
-   "sim": 1.9141863470817984,
-   "model": 1.9536280312580523,
-   "ratio": 0.9798110574043846
+   "sim": 1.9220363731390289,
+   "model": 1.9424990155138755,
+   "ratio": 0.9894658158323785
   },
   {
    "name": "env_J4",
    "joint": 4,
    "payload": 0.5,
-   "sim": 0.8440511758477366,
-   "model": 0.8513608379635681,
-   "ratio": 0.9914141433457099
+   "sim": 0.844051077195834,
+   "model": 0.8419393168903707,
+   "ratio": 1.0025082096335196
   },
   {
    "name": "env_J5",
    "joint": 5,
    "payload": 0.5,
-   "sim": 0.5730308189797628,
-   "model": 0.5763605415504633,
-   "ratio": 0.9942228477998455
+   "sim": 0.5730307588839701,
+   "model": 0.5718637521771679,
+   "ratio": 1.002040707602745
   },
   {
    "name": "norm_J2",
    "joint": 2,
    "payload": 0.25,
-   "sim": 2.433698093021855,
-   "model": 2.5453372774400522,
-   "ratio": 0.9561397283543981
+   "sim": 2.452836706717871,
+   "model": 2.5493152295068273,
+   "ratio": 0.9621551224139431
   },
   {
    "name": "norm_J3",
    "joint": 3,
    "payload": 0.25,
-   "sim": 1.2606825961557797,
-   "model": 1.3000709216932576,
-   "ratio": 0.9697029409086566
+   "sim": 1.268641681269707,
+   "model": 1.2891104535377018,
+   "ratio": 0.9841217855213086
   },
   {
    "name": "norm_J4",
    "joint": 4,
    "payload": 0.25,
-   "sim": 0.5049389125189776,
-   "model": 0.5122683490210928,
-   "ratio": 0.9856921933277331
+   "sim": 0.5049388004097094,
+   "model": 0.5028394860199271,
+   "ratio": 1.0041749195282947
   }
  ],
  "routines": {
@@ -88,16 +88,16 @@
    "T": 10.075178579013048,
    "max_track_err_deg": [
     0.111,
-    0.236,
-    0.377,
+    0.237,
+    0.379,
     0.494,
     0.211,
     0.367
    ],
    "max_effort_over_cap": [
     0.067,
-    0.369,
-    0.592,
+    0.371,
+    0.595,
     0.473,
     0.223,
     0.225
@@ -118,7 +118,7 @@
     0.302,
     0.985
    ],
-   "tcp_zmin_m": 0.1956,
+   "tcp_zmin_m": 0.1955,
    "tcp_rmax_m": 0.237
   },
   "wide_sweep_0.25kg": {
@@ -127,16 +127,16 @@
    "T": 10.799224746714915,
    "max_track_err_deg": [
     0.083,
-    0.266,
-    0.373,
+    0.268,
+    0.375,
     0.499,
     0.193,
     0.25
    ],
    "max_effort_over_cap": [
     0.047,
-    0.417,
-    0.591,
+    0.42,
+    0.595,
     0.476,
     0.181,
     0.162
@@ -166,16 +166,16 @@
    "T": 10.799224746714915,
    "max_track_err_deg": [
     0.013,
-    0.12,
-    0.177,
+    0.121,
+    0.179,
     0.173,
     0.074,
     0.368
    ],
    "max_effort_over_cap": [
     0.012,
-    0.183,
-    0.283,
+    0.185,
+    0.286,
     0.246,
     0.087,
     0.227
@@ -205,16 +205,16 @@
    "T": 20.027653166634934,
    "max_track_err_deg": [
     0.024,
-    0.296,
-    0.195,
+    0.299,
+    0.197,
     0.16,
     0.051,
     0.314
    ],
    "max_effort_over_cap": [
     0.013,
-    0.448,
-    0.288,
+    0.454,
+    0.292,
     0.157,
     0.06,
     0.203
@@ -244,17 +244,17 @@
    "T": 23.758294442772808,
    "max_track_err_deg": [
     0.172,
-    0.567,
-    0.472,
-    0.688,
+    0.57,
+    0.474,
+    0.689,
     0.033,
     0.001
    ],
    "max_effort_over_cap": [
     0.076,
-    0.942,
-    0.769,
-    0.7,
+    0.948,
+    0.774,
+    0.701,
     0.03,
     0.001
    ],
@@ -274,7 +274,7 @@
     0.001,
     0.0
    ],
-   "tcp_zmin_m": 0.1632,
+   "tcp_zmin_m": 0.1631,
    "tcp_rmax_m": 0.4127
   },
   "close_in_0.5kg": {
@@ -283,16 +283,16 @@
    "T": 15.446163880149818,
    "max_track_err_deg": [
     0.084,
-    0.36,
-    0.569,
+    0.361,
+    0.572,
     0.823,
     0.175,
     0.336
    ],
    "max_effort_over_cap": [
     0.048,
-    0.566,
-    0.888,
+    0.568,
+    0.891,
     0.8,
     0.17,
     0.213
@@ -313,14 +313,14 @@
     0.224,
     1.0
    ],
-   "tcp_zmin_m": 0.1935,
+   "tcp_zmin_m": 0.1934,
    "tcp_rmax_m": 0.2407
   }
  },
  "planner_gate": {
-  "0.38kg_back_horizontal": "torque OK; refused by rating gate: payload 0.38 kg exceeds the verified rating 0.12 kg (wrist w_link5 not proven at SF 2 above it) \u2014 refuse move",
-  "0.50kg_back_horizontal": "refused: joint 2 gravity torque 3.51 N\u00b7m exceeds the 3.30 N\u00b7m disc cap (payload 0.50 kg) \u2014 refuse move",
-  "0.50kg_close_in": "torque OK; refused by rating gate: payload 0.50 kg exceeds the verified rating 0.12 kg (wrist w_link5 not proven at SF 2 above it) \u2014 refuse move",
-  "0.60kg_close_in": "refused: joint 3 gravity torque 2.21 N\u00b7m exceeds the 2.20 N\u00b7m disc cap (payload 0.60 kg) \u2014 refuse move"
+  "0.38kg_back_horizontal": "accepted (torque + rating)",
+  "0.50kg_back_horizontal": "refused: joint 2 gravity torque 3.53 N\u00b7m exceeds the 3.30 N\u00b7m disc cap (payload 0.50 kg) \u2014 refuse move",
+  "0.50kg_close_in": "accepted (torque + rating)",
+  "0.60kg_close_in": "refused: joint 3 gravity torque 2.22 N\u00b7m exceeds the 2.20 N\u00b7m disc cap (payload 0.60 kg) \u2014 refuse move"
  }
 }

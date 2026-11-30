@@ -1,0 +1,27 @@
+ARTIFACT CHECK
+housing          stl_watertight=True step=True vol=52.399 cc
+disc1            stl_watertight=True step=True vol=5.423 cc
+disc2            stl_watertight=True step=True vol=5.423 cc
+hub              stl_watertight=True step=True vol=4.348 cc
+carrier          stl_watertight=True step=True vol=11.315 cc
+out_flange       stl_watertight=True step=True vol=3.773 cc
+pin_ring         stl_watertight=True step=True vol=0.734 cc
+front_ring       stl_watertight=True step=True vol=0.922 cc
+mag_puck         stl_watertight=True step=True vol=0.493 cc
+fore_l2          stl_watertight=True step=True vol=29.826 cc
+fore_r2          stl_watertight=True step=True vol=29.645 cc
+w_link4          stl_watertight=True step=True vol=18.398 cc
+w_grip_frame     stl_watertight=True step=True vol=21.476 cc
+w_link5_plate    stl_watertight=True step=True vol=1.733 cc
+w_link5_cage     stl_watertight=True step=True vol=12.028 cc
+w_j4_cradle      stl_watertight=True step=True vol=15.544 cc
+printed-part STL/STEP present and watertight: True
+BOM rows 58 all-in GBP 827.06
+rebuild/assembly/out/assembly.stl exists True size 12119484
+rebuild/assembly/out/assembly.step.gz exists True size 6035852
+rebuild/renders/arm_front.png exists True size 153401
+rebuild/renders/arm_side.png exists True size 80386
+rebuild/renders/arm_frontiso.png exists True size 203029
+rebuild/renders/wrist_side.png exists True size 95577
+rebuild/renders/wrist_frontiso.png exists True size 190536
+rebuild/renders/sim_coordinated_frames.png exists True size 211646

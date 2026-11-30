@@ -17,14 +17,20 @@ interlayer shear τ ≤ 4.0 MPa, all at the 0.5 kg close-in wrench unless noted.
 
 ## 1 — w_link5 plate/cage split (CRITICAL)
 
-Geometry exactly per spec: plate = w_link5 ∩ box(14, 66, −17.5, 17.5, −6.15, −2.15)
+Geometry per spec (with one 0.01 mm manufacturability cleanup documented below):
+plate = w_link5 ∩ box(14, 66, −17.5, 17.5, −6.15, −2.15)
 with 4× Ø4.6 × 5.7 insert pockets at (a, b) = (28.5, ±14), (40, ±14); cage =
 w_link5 − box with 4× Ø3.4 through holes, coaxial in h. Cheek tops under the
 plate land at h = −6.15 over a 28–46 automatically because the R9 cheek/gusset
 tops are at −3.0 there (above the cut plane); the cage outline elsewhere is
 untouched R9. The boolean left tangent-plane micro-debris (< 1 mm³, largest-particle
 kept); both parts are single solids, watertight (plate 1.73 cm³, cage 12.03 cm³,
-monolith 14.26 cm³).
+monolith 14.26 cm³). One print-geometry cleanup was needed after the FEA: at
+exactly b = ±14.0 the Ø3.4 cage holes were tangent to the gusset inner face at
+|b| = 12.3, producing a zero-width non-manifold STL edge although the STEP solid
+was valid. The plate/cage insert centres are now b = ±14.01 (0.01 mm outboard,
+below the 1.5 mm FEA mesh size and below print tolerance); final trimesh checks:
+plate watertight True, cage watertight True, volumes unchanged at 1.733/12.028 cm³.
 
 FEA (`rebuild/wrist/fea`, cl 1.5, 0.5 kg payload + carried stack, six directions,
 layer axes plate z / cage y):
@@ -127,6 +133,16 @@ notch (14.2, 13.7, −1.6). The depth scan centred on that notch shows max VM_in
 in the 0.50–0.75 mm bin (`depth_vmhorn_lat_cl08.txt`). This is the same sharp
 notch class as the rib-end corner, not a new bulk-stress failure.
 
+For completeness, the raw cl 0.8 lat surface interlayer-shear peak is 4.48 MPa
+at the horn-plate notch (above the 4.0 MPa surface gate). It is outside the
+specified #3 acceptance metric, which is layer-normal tension at the rib-end
+corner, but it is the same localized free-edge class: at the rib-end acceptance
+hotspot the cl 1.5 nodes at ≈0.508 mm depth have τ 2.39/2.36/1.37 MPa
+(lat/roll/comb), and in the horn-notch depth scan the deep max-VM node has
+τ 0.45 MPa while the deep max-tension node has τ 1.28 MPa. No converged interior
+shear breach is indicated; the 4.48 MPa value is documented here rather than
+treated as a bulk pass/fail result.
+
 ## 5 — planner desk/tray obstacle guard (MEDIUM)
 
 `check_in_limits` now computes `ArmKinematics().joint_positions(q)` and raises
@@ -149,34 +165,67 @@ the designed out-pin press 5.74 mm³). `verify_act5.txt`: lobe SF unchanged
 (CLR_OUT does not touch the lobe contact) — cyclo5 at 0.03 mm clearance
 minSF(0..3.05) = 2.14, minSF(0..3.3) = 2.09, SF@J2 2.13, SF@J3 2.41; 6702 SF_C0
 2.04@J2. Out-pin backlash contribution now 2·0.07/16.5 rad = **0.49°** (was 0.83°),
-so the total locked-motor backlash budget at 0.03 mm flank clearance is ≈ 0.70°
-against the 1.05° print-list acceptance.
+so the total locked-motor backlash budget at 0.03 mm flank clearance is ≈ 0.70°;
+the print-list build gate is accept ≤0.70°, reject >0.9°.
 
 ## Regression checks
 
-- robot-os pytest: **89/89 PASS**
-- wrist_checks_rb.py: **CHECKS PASS — 58/58** (ROM J2 −125..+60°, J4 180°, J5 ±70°,
-  J6 360°, all clearances 0.00 mm³, mass/torque/printability) with the split pair,
-  the fillet and the tie bosses in place. The J5 stop contact (w_link5 x fore_l2/r2)
-  is unchanged designed contact at the ROM ends. One latent check fragility fixed:
-  the YOKE journal-bore test assumed the bore was the first d3.4 cylinder in STEP
-  face order — the fillet rebuild reorders faces; the bore itself is verified
-  present at (0, 13.7, 0) and the gate is unchanged (any on-axis hit passes).
-- torque_env.py --real --act-kg 0.268: re-run, envelope unchanged (masses moved
-  < 1 g): J2 3.042 N·m @ 0.38 kg far-anywhere, J3 1.951, J4 0.850, J5 0.576 @ 0.5 close-in
-- MuJoCo sim (rebuilt model with plate/cage meshes): HOLD home max err 0.159°;
-  STATIC sim/model torque ratios 0.956–0.994 on all envelope cases; all six
-  routines clean — max tracking err ≤ 0.82°, effort within caps (worst 0.94 J2
-  at full_reach_0.38kg, 0.89 J3 at close_in_0.5kg), no saturation; planner gates
-  behave (torque refusals + the 0.12 kg rating gate still in force — see payload section)
-- cyclo5: ACT PASS / INTERF PASS / verify_act5 (see §7)
-- assembly: 166 solids (was 165 + 1 for the split), wrist asm 15 parts
+- robot-os pytest: **89/89 PASS** with `PAYLOAD_LIMIT_KG = 0.5`.
+- `rebuild/wrist/wrist_checks_rb.py`: **CHECKS PASS — 58/58** on the final
+  manifold-fixed split wrist (`rebuild/wrist/wrist_checks_rb.txt`). ROM remains
+  J2 −125..+60°, J4 180°, J5 ±70°, J6 360°; all servo/case intersections are
+  0.00 mm³; swept J4 clearances pass (cradle 0.50 mm, case 0.55 mm, pin 0.20 mm).
+  The script's spot-check caps were corrected to the cyclo5 caps (J2 3.3 / J3 2.2);
+  the measured payload bounds are 0.444 kg at the flop pose and 0.501 kg at the
+  0.36 m level-reach pose.
+- `torque_env.py --real --act-kg 0.268` (`rebuild/model/torque_env_final.txt`):
+  far-anywhere J2 **3.060 N·m at 0.38 kg** (cap 3.3); close-in envelope J3
+  **1.958**, J4 **0.850**, J5 **0.576 N·m at 0.5 kg** (caps/derated limits 2.2,
+  1.12, 0.70 respectively). The pose-dependent torque gate therefore passes the
+  specified 0.38-anywhere / 0.5-close-in envelope.
+- MuJoCo (`build_mjcf_rb.py`, `run_sim_rb.py --frames`; `sim_results_rb.json`):
+  HOLD home max err 0.160°. STATIC sim/model torque ratios 0.962–1.004 on all
+  seven reference cases. All six coordinated routines complete with no actuator
+  saturation: max tracking error 0.82°, worst effort 0.95 of cap at J2 in
+  `full_reach_0.38kg` and 0.89 at J3 in `close_in_0.5kg`; measured joint speed
+  peaks are ≤1.014× the nominal limits (a worst 1.4% sim/tracking overshoot). Planner gates:
+  0.38 kg back-horizontal accepted, 0.50 kg back-horizontal refused
+  (J2 3.53 > 3.30 N·m), 0.50 kg close-in accepted, 0.60 kg close-in refused
+  (J3 2.22 > 2.20 N·m). Frames: `rebuild/renders/sim_coordinated_frames.png`.
+- cyclo5 (`rebuild/cyclo5/cyclo_checks_final.txt`): CYC PASS, ACT PASS, INTERF PASS.
+  `verify_act5`: at the required ≤0.03 mm coupon clearance minSF(0..3.05)=2.14,
+  minSF(0..cap 3.3)=2.09, SF@J2 2.13, SF@J3 2.41; at 0.05 mm minSF drops to
+  1.87/1.82, so the coupon/backlash build gate remains mandatory. The tabulated
+  6702 SF uses the conservative stainless C0=0.29 kN bound even though chrome
+  steel is mandated.
+- assembly/artifacts: `export_assembly_rb.py` wrote 74 parts / 166 solids;
+  `assembly.stl` is 12.1 MB and `assembly.step.gz` 5.8 MB. The combined assembly
+  STL is not a single watertight print part (expected for contacting/intersecting
+  multi-part assembly meshes), but `artifact_check_final.txt` verifies every
+  individual printed part STL in the rebuild print list is watertight and every
+  matching STEP exists. Renders regenerated in `rebuild/renders/`.
+- BOM/print: `rebuild/BOM_REBUILD_GBP.csv` has 58 complete rows, no TBC lines,
+  all-in cost about **£827.06**. `rebuild/PRINT_LIST_REBUILD.md` is the controlling
+  print plan and now includes the 5 mm fore plates and split w_link5 pair.
 
 ## Proven maximum payload
 
-PENDING — set after #2/#3 acceptance closes. `config.PAYLOAD_LIMIT_KG` stays at
-0.12 until then.
+**Structural SF≥2 payload proven: 0.5 kg close-in; 0.38 kg anywhere in the
+specified workspace envelope.** `config.PAYLOAD_LIMIT_KG` is therefore **0.5**,
+the highest payload proven at SF 2 at every structural node in the required
+load directions. This scalar is not an everywhere torque guarantee: the planner's
+pose-dependent actuator gate remains mandatory and is verified to refuse 0.5 kg
+at back horizontal reach while accepting 0.5 kg close-in and 0.38 kg at the
+full-reach envelope. In practical use: **0.38 kg anywhere, 0.5 kg only where the
+planner torque gate accepts the pose** (the close-in envelope).
 
 ## READY TO ORDER
 
-PENDING.
+**YES** — for procurement and printing. All five targeted rebuild issues
+(#1/#2/#3/#5/#7) pass, the regenerated print parts are watertight, the assembly,
+renders, BOM and print list are complete, and the verified payload gate is in
+software. This is not permission to skip bring-up: the cycloid coupon/backlash
+gate (total ≤0.70° with the motor locked), actuator-efficiency/servo bench
+calibration (#6) and J1 friction measurement (#8) remain mandatory before real
+payload operation. Many BOM rows are still price/availability `[U]` estimates,
+but there is no unknown part or TBC row blocking purchase.

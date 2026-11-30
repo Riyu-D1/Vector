@@ -1,0 +1,20 @@
+HOLD home: max err 0.160 deg, effort/cap [0.0, 0.17, 0.255, 0.151, 0.0, 0.0], TCP [0.2337, 0.0, 0.1976]
+STATIC env_J2     J2 pl 0.38  sim 2.954  model 3.050  sim/model 0.968
+STATIC env_J3     J3 pl 0.50  sim 1.922  model 1.942  sim/model 0.989
+STATIC env_J4     J4 pl 0.50  sim 0.844  model 0.842  sim/model 1.003
+STATIC env_J5     J5 pl 0.50  sim 0.573  model 0.572  sim/model 1.002
+STATIC norm_J2    J2 pl 0.25  sim 2.453  model 2.549  sim/model 0.962
+STATIC norm_J3    J3 pl 0.25  sim 1.269  model 1.289  sim/model 0.984
+STATIC norm_J4    J4 pl 0.25  sim 0.505  model 0.503  sim/model 1.004
+ROUTINE pick_and_place_0.25kg    10.1 s  err max 0.49 deg  effort/cap max 0.60 (J3)  sat 0.000  v/vmax 1.01  TCP zmin 0.196 r 0.237
+ROUTINE wide_sweep_0.25kg        10.8 s  err max 0.50 deg  effort/cap max 0.59 (J3)  sat 0.000  v/vmax 1.01  TCP zmin 0.196 r 0.243
+ROUTINE reach_and_wave_0kg       10.8 s  err max 0.37 deg  effort/cap max 0.29 (J3)  sat 0.000  v/vmax 1.00  TCP zmin 0.198 r 0.234
+ROUTINE fold_and_unfold_0kg      20.0 s  err max 0.31 deg  effort/cap max 0.45 (J2)  sat 0.000  v/vmax 1.01  TCP zmin 0.084 r 0.400
+ROUTINE full_reach_0.38kg        23.8 s  err max 0.69 deg  effort/cap max 0.95 (J2)  sat 0.000  v/vmax 1.01  TCP zmin 0.163 r 0.413
+ROUTINE close_in_0.5kg           15.4 s  err max 0.82 deg  effort/cap max 0.89 (J3)  sat 0.000  v/vmax 1.00  TCP zmin 0.193 r 0.241
+GATE 0.38kg_back_horizontal   accepted (torque + rating)
+GATE 0.50kg_back_horizontal   refused: joint 2 gravity torque 3.53 N·m exceeds the 3.30 N·m disc cap (payload 0.50 kg) — refuse move
+GATE 0.50kg_close_in          accepted (torque + rating)
+GATE 0.60kg_close_in          refused: joint 3 gravity torque 2.22 N·m exceeds the 2.20 N·m disc cap (payload 0.60 kg) — refuse move
+rendered 12 frames
+SIM DONE

@@ -88,6 +88,13 @@ JOINT_DERATE = [0.80, 1.0, 1.0, 0.80, 0.80, 0.80]   # per joint (J2/J3 = cap)
 # Raise only with new FEA evidence.
 PAYLOAD_LIMIT_KG = 0.5
 
+# Locked-motor actuator backlash acceptance gate (bring-up, bringup/backlash.py):
+# must equal rebuild/PRINT_LIST_REBUILD.md "Actuator build actions" step 3
+# (tests/test_bringup.py checks the print list text).
+BACKLASH_ACCEPT_DEG = 0.70
+BACKLASH_REJECT_DEG = 0.90
+BACKLASH_GATE_SOURCE = "rebuild/PRINT_LIST_REBUILD.md"
+
 # ------------------------------------------------------------- CAN (J2-J3)
 CAN_NODE_IDS = {1: 2, 2: 3}           # joint index -> CAN node id
 CAN_BITRATE = 1_000_000

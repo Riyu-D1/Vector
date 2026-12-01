@@ -121,6 +121,134 @@ drops on boot timeout, and dies on e-stop.**
     (J4 collapses it at full reach — expected, that's the derating
     doing its job).
 
+## Stage 5 — bench measurements (before any payload test)
+
+Four CLI tools in `software/robot-os/bringup/` close the REPORT_REBUILD
+§11 bench items (#4 backlash gate, #6 [U] actuator constants, #8 J1 torque
+limit). Run them from `software/robot-os` after Stages 0–4 pass, with
+the motors armed (`arm-motors`, `enable`; every tool refuses otherwise).
+
+```bash
+cd software/robot-os
+PYTHONPATH=. python3 -m bringup.<tool> --port /dev/ttyUSB0 [options]
+PYTHONPATH=. python3 -m bringup.<tool> --sim          # dry run on the mock bench
+```
+
+Each run is appended to `docs/bringup_results/<YYYY-MM-DD>.json`
+(inputs, every raw sample, the fit, the verdict). A tool that wants to
+change a firmware constant prints the proposal and asks `[y/N]`; only
+`y` edits **both** `firmware/base-node/src/config.h` and
+`software/robot-os/soma_arm/config.py`, after which it re-reads both and
+fails loudly if the mirror disagrees. `--no-update` never asks. After a
+change: re-run `python -m pytest -q`, rebuild + flash the base node
+(`uv tool run --no-cache --from platformio==6.1.18 pio run -t upload` in
+`firmware/base-node`), and `arm-motors` again so the new servo limits
+are written. Commit the results file with the change.
+
+Run order: **servo_load → j1_friction** (j1 uses the servo_load
+calibration), then **backlash** and **efficiency** per actuator.
+
+### 5.1 Backlash — `bringup.backlash` (gate: print list "Actuator build actions" 3)
+
+Do this after the 200-rev greased run-in. Gate = `config.BACKLASH_ACCEPT_DEG`
+/ `BACKLASH_REJECT_DEG` (checked against `rebuild/PRINT_LIST_REBUILD.md`
+by the test suite). Exit code 0 PASS, 2 MARGINAL (rework, not accepted),
+1 FAIL.
+
+**locked-motor (default, the print-list method)** — the ESC holds the
+motor in position; you load the output.
+
+1. Clamp the module (or the arm with J2 vertical) so the output lever
+   is free. Fix a lever to the output flange with a hook at radius
+   `r_lever` (0.10–0.20 m).
+2. Output sensor: a dial indicator touching the lever at radius
+   `r_dial` (`--sensor dial`, reading in mm, + = output turning +) or
+   a digital inclinometer on the lever (`--sensor incl`, degrees).
+3. `python -m bringup.backlash --port ... --joint J2 --tmax 1.0`.
+   Enter `r_lever` / `r_dial`. For every step the tool prints the
+   mass to hang and on which side (0 → +T_max → 0 → −T_max → 0 → +T_max,
+   4 steps per side); hang it, let it settle, press Enter, type the
+   sensor reading.
+4. The motor-side encoder is logged at every step and subtracted, so a
+   soft position loop does not count as backlash. The tool fits the
+   loaded branches (|T| ≥ 0.4 T_max) and reports the zero-torque
+   intercept distance (= backlash) and the mesh stiffness.
+
+**locked-output (automatic cross-check)** — `--method locked-output`:
+clamp the output link to the bench, motor free. The tool drops the
+phase-current clamp to 1.0 A, sweeps the motor ±1.6° (output units)
+through the lost motion in 0.02° steps, reads the motor encoder + iq and
+reports the dead-band width between the contact intercepts (at the
+measured free-running friction torque). The current clamp is restored
+to `CURRENT_LIMIT_A` afterwards, even on error. Stiffness here is
+motor-side (includes 1/η).
+
+If not PASS: reprint both discs with the slicer XY contour/hole
+compensation per the print list and repeat; do not load the joint above
+0.25 kg until a unit passes.
+
+### 5.2 Actuator efficiency — `bringup.efficiency` (J2, REPORT_REBUILD #6)
+
+1. J2 module on the bench, output lever with **0.5 kg at 0.20 m**
+   (`--mass`, `--radius`). Weigh the lever; enter its self-moment about
+   the axis at horizontal (N·m, 0 if negligible).
+2. Jog J2 until the lever is level (spirit level), press Enter.
+3. The tool holds 5 s (iq logged 3 s), then sweeps ±12° about
+   horizontal at 0.10 rad/s in each direction and keeps the samples
+   within ±5° of horizontal (speed ramps dropped).
+4. Per direction: η = T / (iq·Kt·40) with T = (m g r + M_lever)·cos(θ−θ_h).
+   The direction with the larger |iq| is **raise** (η_fwd); for
+   **lower** the same ratio is > 1 when the load back-drives
+   (η_back = 1/ratio). Hold is reported for reference only (it sits
+   inside the static-friction band).
+5. If **η_fwd > 0.75** the [U] GEAR_EFF 0.7 under-states what the joint
+   delivers at its current clamp. The tool recommends
+   `J2_TORQUE_CAP_NM = 3.3 × 0.7 / η_fwd`: the delivered torque at the
+   clamp returns to the SF-2 verified 3.3 N·m, and I_cap·Kt·40 =
+   cap/0.7 ≤ 4.71 N·m. It warns that the planner cap mirror drops with it
+   (0.38 kg at full reach, 3.06 N·m, is then refused) and offers the
+   alternative `GEAR_EFF = η_fwd` with the cap unchanged (same current
+   clamp). Answer `y` to at most one of them.
+
+### 5.3 Servo load calibration — `bringup.servo_load` (all STS, REPORT_REBUILD #6)
+
+1. Per servo (ids 1, 4, 5, 6, 7 — one at a time, `--ids`): a lever on
+   the horn; hook a spring scale at radius `--radius` (default 0.05 m),
+   scale anchored to the bench, lever pushing in the servo's + direction.
+2. The tool writes torque-limit register 48 to 50/75/100/125 % of the
+   configured value, drives the horn 200 counts into the scale (the
+   servo stalls at its limit), averages Present_Load (reg 60) and asks
+   for the scale reading (N, or `--unit kg`).
+3. It fits torque vs register and torque vs Present_Load, prints the
+   measured torque at the configured register against the assumed
+   register/1000 × stall, and proposes the register that gives the design
+   torque if it differs by > 2 counts / 2 %. The configured register is
+   written back to the servo when it finishes.
+
+### 5.4 J1 friction/inertia — `bringup.j1_friction` (REPORT_REBUILD #8)
+
+1. Put the arm in an extended pose (J2→TCP horizontal reach ≥ 0.30 m,
+   checked by FK — e.g. `move-joints 0 1.05 -1.31 0 0 0`, reach 0.37 m), J1 near 0.
+2. `python -m bringup.j1_friction --port ... --swing 60 --cycles 3`.
+   J1 runs between ±swing (refused if that leaves ±150°) at the base
+   node's goal speed 600 counts/s; Present_Load is logged at 25 Hz.
+3. Load units → N·m with the latest servo_load fit for id 1 (else the
+   nominal 4.90/1000 [U], flagged). Reported: cruise friction,
+   acceleration peak, and **new limit = max(1.5 × peak, 25 % of stall)**
+   as a register value; `y` writes it to `FT_TORQUE_LIMIT[J1]` /
+   `SERVO_TORQUE_LIMIT[0]`.
+
+### Tests
+
+`python -m pytest -q tests/test_bringup.py` runs every tool against
+`bringup/mock_hw.py`: the real host-link frames into a mock base node
+that talks to mock ESCs through `can_proto` SDO/PDO frames and to mock
+STS servos through `feetech` packets. Each mock has known truth values
+(backlash, stiffness, efficiency, friction, register and load-reading
+gain errors). The tests check that each tool recovers those values,
+gives the right PASS/MARGINAL/FAIL, writes its results file, and edits
+temp copies of `config.h`/`config.py` only on `y`.
+
 ## If something trips
 
 - Fuse blows → find the short first (usually servo stall or a motor

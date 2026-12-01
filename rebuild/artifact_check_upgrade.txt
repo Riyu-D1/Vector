@@ -1,0 +1,31 @@
+ARTIFACT CHECK (UPGRADE)
+housing        rebuild/cyclo6/out       stl_watertight=True step=True vol=50.559 cc max_extent=57.0 mm
+disc1          rebuild/cyclo6/out       stl_watertight=True step=True vol=6.845 cc max_extent=46.6 mm
+disc2          rebuild/cyclo6/out       stl_watertight=True step=True vol=6.845 cc max_extent=46.8 mm
+hub            rebuild/cyclo6/out       stl_watertight=True step=True vol=4.525 cc max_extent=44.0 mm
+carrier        rebuild/cyclo6/out       stl_watertight=True step=True vol=9.849 cc max_extent=43.0 mm
+out_flange     rebuild/cyclo6/out       stl_watertight=True step=True vol=3.773 cc max_extent=44.0 mm
+pin_ring       rebuild/cyclo6/out       stl_watertight=True step=True vol=0.734 cc max_extent=51.9 mm
+front_ring     rebuild/cyclo6/out       stl_watertight=True step=True vol=0.922 cc max_extent=52.0 mm
+mag_puck       rebuild/cyclo6/out       stl_watertight=True step=True vol=0.493 cc max_extent=12.0 mm
+fore_l2        cad/arm2b/out            stl_watertight=True step=True vol=29.826 cc max_extent=171.6 mm
+fore_r2        rebuild/lighten/out      stl_watertight=True step=True vol=18.711 cc max_extent=171.6 mm
+dogleg_l       rebuild/lighten/out      stl_watertight=True step=True vol=17.887 cc max_extent=99.0 mm
+upper_out      cad/arm2b/out            stl_watertight=True step=True vol=18.925 cc max_extent=187.5 mm
+upper_back     cad/arm2b/out            stl_watertight=True step=True vol=27.578 cc max_extent=187.5 mm
+w_link4        rebuild/wrist/out        stl_watertight=True step=True vol=18.398 cc max_extent=81.7 mm
+w_grip_frame   rebuild/wrist/out        stl_watertight=True step=True vol=21.476 cc max_extent=64.0 mm
+w_link5_plate  rebuild/wrist/out        stl_watertight=True step=True vol=1.733 cc max_extent=32.8 mm
+w_link5_cage   rebuild/wrist/out        stl_watertight=True step=True vol=12.028 cc max_extent=50.2 mm
+w_j4_cradle    rebuild/wrist/out        stl_watertight=True step=True vol=15.544 cc max_extent=52.5 mm
+printed-part STL/STEP present, watertight, <= 256 mm (A1): True
+BOM rows 59 all-in GBP 839.06
+rebuild/assembly/out/assembly.stl exists True size 15083084
+rebuild/assembly/out/assembly.step.gz exists True size 3498274
+rebuild/renders/arm_front.png exists True size 155791
+rebuild/renders/arm_side.png exists True size 80531
+rebuild/renders/arm_frontiso.png exists True size 205485
+rebuild/renders/wrist_side.png exists True size 95577
+rebuild/renders/wrist_frontiso.png exists True size 190536
+rebuild/renders/sim_coordinated_frames.png exists True size 211646
+ARTIFACT CHECK PASS

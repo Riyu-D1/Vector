@@ -1,0 +1,4 @@
+parts 74  tris 301660
+assembly.stl 15.1 MB  bbox 304 x 200 x 297 mm  watertight False
+assembly.step 18.1 MB  166 solids
+DONE

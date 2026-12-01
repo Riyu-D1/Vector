@@ -12,7 +12,7 @@ Commit+push after every finished stage. Every number from a script run on this b
       tools use already exists in base-node/joint-driver: SET_TORQUE, SET_CURRENT_LIM, READ_PARAM SDO IQ_MEAS_A, servo regs)
 - [x] C link mass reduction — DONE, committed. dogleg_l -1.52cc (gov SF 2.46), fore_r2 -10.95cc (gov 3.33/3.74);
       upper plates rejected (SF <= 1.97). headroom far 0.442->0.447 kg, close-in J3 0.592->0.595 (torque gate).
-- [ ] FINAL
+- [x] FINAL — DONE, committed (REPORT_UPGRADE.md, READY TO ORDER yes with the <= 0.65 deg backlash gate)
 
 ## Log
 - step 0: branch created, cyclo6/ copied from cyclo5 (all .py + NOTICE.md), out/ empty.
@@ -79,3 +79,4 @@ Commit+push after every finished stage. Every number from a script run on this b
   waiting payload_headroom.txt, then commit Stage C.
 - step 22: payload_headroom.py fixed (load_model mutates gravity_up1.PARTS -> one case per subprocess); rerunning bg. first (valid) 'before' row: far J2-cap 0.442 kg, close-in J3 0.592/J4 0.798/J5 0.712.
 - step 23: payload_headroom.txt (fixed): before far 0.442 / J3 0.592; after far 0.447 / J3 0.595 kg. PAYLOAD_LIMIT_KG stays 0.5.
+- step 24 FINAL: fw both SUCCESS, 108 tests, wrist 58/58, cyclo PASS, assembly/renders regen, BOM 59 rows 839.06, artifact PASS, REPORT_UPGRADE.md written.

@@ -1,0 +1,53 @@
+# rebuild/cyclo6 final checks (UPGRADE stage A) — 2026-12-01
+## python cyc.py
+RATIO 40.0
+N = 40
+NP = 41
+R = 24.5
+RP = 1.5
+E = 0.49
+K1 e*NP/R < 0.95: 0.820 OK
+E <= 0.5*RP (e_lim): 0.490 OK
+pin gap >= 0.3: 0.751 OK
+rho_min > RP + CLR_TOOTH (no undercut): 1.693 OK
+disc r_min - hole outer >= 1.6: 3.485 OK
+disc1 mesh clearance min >= 0.25*CLR (no interference): 0.015 OK
+disc1 mesh clearance worst-step <= 4*CLR: 0.016 OK
+disc2 mesh clearance min >= 0.25*CLR (no interference): 0.015 OK
+disc2 mesh clearance worst-step <= 4*CLR: 0.016 OK
+disc r_min 22.510 r_max 23.410  out-pin hole d 4.05  pin pitch 3.751
+CYC PASS
+## .venv act_checks.py
+housing: watertight=True rmax=28.50
+mag_puck: watertight=True rmax=6.00
+hub: watertight=True rmax=22.00
+disc1: watertight=True rmax=23.87
+disc2: watertight=True rmax=23.87
+carrier: watertight=True rmax=21.50
+out_flange: watertight=True rmax=22.00
+pin_ring: watertight=True rmax=25.95
+front_ring: watertight=True rmax=26.00
+LENGTH 55.00 OK
+OD 57.00 OK
+ACT PASS
+## .venv interf.py out
+carrier          x vendor_outpins       6.30 mm3  PRESS (designed)
+watertight: True  undeclared interferences: 0
+INTERF PASS
+## module_mass.py
+cyclo5: printed 97.4 g (housing 54.9, mag_puck 0.6, hub 5.7, disc1 7.1, disc2 7.1, carrier 14.8, out_flange 4.9, pin_ring 1.0, front_ring 1.2)  bought 170.8 g (ring pins 41x d3.0x12 27.3, output pins 6x d3.0x14 4.7)  TOTAL 268.2 g
+cyclo6: printed 97.5 g (housing 53.0, mag_puck 0.6, hub 5.9, disc1 9.0, disc2 9.0, carrier 12.9, out_flange 4.9, pin_ring 1.0, front_ring 1.2)  bought 171.5 g (ring pins 41x d3.0x12 27.3, output pins 6x d3.0x16 5.3)  TOTAL 269.0 g
+## arm_interf.txt
+rebuild/cyclo5/out: 38 module parts x 36 arm parts, 37 AABB-overlapping pairs
+   interference volume > 0.5 mm3: 0 pairs
+rebuild/cyclo6/out: 38 module parts x 36 arm parts, 41 AABB-overlapping pairs
+   interference volume > 0.5 mm3: 0 pairs
+ARM INTERF PASS (cyclo6: zero interference with the arm)
+## check_equiv.txt (load_model vectorised vs cyclo5)
+EQUIV PASS worst 2.68e-11
+## disc outline fidelity
+disc1 STL outline vertices (9350, on the B-spline) vs exact outline: max |dev| 0.00219 mm, mean 0.000538 mm
+## mainfea (loads.json) cyclo6 carrier cl2.0 / cl1.4, housing cl2.0
+  BINDING: comp (SF 39.26)
+  BINDING: comp (SF 34.39)
+  BINDING: norm (SF 456.58)

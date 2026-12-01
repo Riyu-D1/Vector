@@ -1,0 +1,8 @@
+cyclo5 clr 0.01  SF @4.71 N.m 1.06 (legacy max-F pin 2.93)
+cyclo5 clr 0.03  SF @4.71 N.m 0.86 (legacy max-F pin 1.85)
+cyclo5 clr 0.05  SF @4.71 N.m 0.78 (legacy max-F pin 1.59)
+cyclo5 clr 0.08  SF @4.71 N.m 0.73 (legacy max-F pin 1.51)
+cyclo6 clr 0.01  SF @4.71 N.m 1.95 (legacy max-F pin 2.15)
+cyclo6 clr 0.03  SF @4.71 N.m 1.87 (legacy max-F pin 2.11)
+cyclo6 clr 0.05  SF @4.71 N.m 1.69 (legacy max-F pin 2.02)
+cyclo6 clr 0.08  SF @4.71 N.m 1.19 (legacy max-F pin 1.66)

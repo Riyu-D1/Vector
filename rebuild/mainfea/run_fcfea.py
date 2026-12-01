@@ -18,6 +18,8 @@ CCX = shutil.which("ccx") or \
 DIRS = [os.path.join(ROOT, "cad", "arm2b", "out"),
         os.path.join(ROOT, "cad3", "out"),
         os.path.join(ROOT, "rebuild", "cyclo5", "out")]   # REBUILD modules
+if os.environ.get("RB_PARTDIR"):                      # [UPGRADE] e.g. rebuild/lighten/out first
+    DIRS.insert(0, os.environ["RB_PARTDIR"])
 # print-bed normal in the mesh frame (z=up flat, y=side plates)
 NORMAL = {"base_plate": "0,0,1", "base_link": "0,0,1", "j1_cradle": "0,0,1",
           "base_reinf": "0,0,1", "yaw_limit": "0,0,1", "link1": "0,1,0",
@@ -49,7 +51,7 @@ def solid_step(part, src):
     solid in compounds that gmsh imports shell-only (no 3D elements)."""
     if src.lower().endswith(".stl"):
         return src
-    out = os.path.join(HERE, "step_norm", part + ".step")
+    out = os.path.join(HERE, "step_norm", part + ("_pd" if os.environ.get("RB_PARTDIR") else "") + ".step")
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(src):
         return out
     os.makedirs(os.path.dirname(out), exist_ok=True)

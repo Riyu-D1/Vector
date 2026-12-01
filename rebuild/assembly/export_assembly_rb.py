@@ -34,7 +34,12 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "cad", "arm2"))
 import ap2 as P
 
-A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "rebuild/cyclo5/out"))
+# [UPGRADE] actuator module dir (default rebuild/cyclo6/out; RB_CYC=rebuild/cyclo5/out for the baseline)
+# and the Stage C lightened links (rebuild/lighten/out overrides cad/arm2b/out by name; RB_LIGHT=0 disables)
+A2B, C3 = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out"))
+CYC = os.path.join(ROOT, os.environ.get("RB_CYC", "rebuild/cyclo6/out"))
+LIGHT = os.path.join(ROOT, "rebuild", "lighten", "out")
+USE_LIGHT = os.environ.get("RB_LIGHT", "1") != "0"
 WR = os.path.join(ROOT, "refine", "out")
 WRB = os.path.join(ROOT, "rebuild", "wrist", "out")
 WR_RB = {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin"}
@@ -101,19 +106,27 @@ REPOSE = {"back_spacer_j2": M_J2, "back_spacer_j3": M_J2,
           "vendor_spring_j2": M_J2, "vendor_spring_j3": M_J2,
           "flange_j3": FO, "vendor_sts3250_j4": FO}
 
-parts = []   # (name, group, mesh)
-for d, drop in ((A2B, DROP), (C3, set())):
+def src_of(d, f):
+    """[UPGRADE] lightened link replaces the arm2b part of the same name."""
+    if USE_LIGHT and d == A2B and os.path.exists(os.path.join(LIGHT, f)):
+        return os.path.join(LIGHT, f)
+    return os.path.join(d, f)
+
+
+def build_parts():
+  parts = []   # (name, group, mesh)
+  for d, drop in ((A2B, DROP), (C3, set())):
     for f in sorted(os.listdir(d)):
         if f.endswith(".stl") and f[:-4] not in drop:
-            m = trimesh.load_mesh(os.path.join(d, f), force="mesh")
+            m = trimesh.load_mesh(src_of(d, f), force="mesh")
             if f[:-4] in REPOSE:
                 m.apply_transform(REPOSE[f[:-4]])
             parts.append((f[:-4], g_arm(f[:-4]), m))
-for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):   # R9 wrist parts, posed home ([FIX1] plate/cage exist only in rebuild/wrist/out)
+  for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):   # R9 wrist parts, posed home ([FIX1] plate/cage exist only in rebuild/wrist/out)
     if f.endswith(".stl") and f[:-4] in WR_PARTS:
         src = os.path.join(WRB if f[:-4] in WR_RB else WR, f)
         parts.append((f[:-4], g_arm(f[:-4]), trimesh.load_mesh(src, force="mesh")))
-for f in sorted(os.listdir(CYC)):
+  for f in sorted(os.listdir(CYC)):
     if not f.endswith(".stl"):
         continue
     n = f[:-4]
@@ -121,59 +134,68 @@ for f in sorted(os.listdir(CYC)):
     up = n in CYC_UP
     a = m.copy(); a.apply_transform(M2_UP if up else M2_OUT); parts.append(("cy2_" + n, g_cyc(n), a))
     b = m.copy(); b.apply_transform(M3_UP if up else M3_OUT); parts.append(("cy3_" + n, g_cyc(n), b))
+  return parts
 
-print("parts %d  tris %d" % (len(parts), sum(len(m.faces) for _, _, m in parts)))
 
-# ---- render groups ----
-groups = {}
-for n, g, m in parts:
-    groups.setdefault(g, []).append(m)
-with open(os.path.join(TMP, "list.txt"), "w") as fh:
-    for g, ms in groups.items():
-        c = trimesh.util.concatenate(ms)
-        p = os.path.join(TMP, g + ".stl"); c.export(p)
-        fh.write("%s %s\n" % (p, COL[g]))
+def main():
+    parts = build_parts()
 
-# ---- assembly.stl ----
-asm = trimesh.util.concatenate([m for _, _, m in parts])
-asm.merge_vertices()
-asm.export(os.path.join(OUT, "assembly.stl"))
-b = asm.bounds
-print("assembly.stl %.1f MB  bbox %.0f x %.0f x %.0f mm  watertight %s"
-      % (os.path.getsize(os.path.join(OUT, "assembly.stl")) / 1e6,
-         *(b[1] - b[0]), asm.is_watertight))
+    print("parts %d  tris %d" % (len(parts), sum(len(m.faces) for _, _, m in parts)))
 
-# ---- assembly.step (fresh import per module instance: shared TShapes fail the writer) ----
-from build123d import import_step, Compound, Pos, Rot, Axis, export_step
+    # ---- render groups ----
+    groups = {}
+    for n, g, m in parts:
+        groups.setdefault(g, []).append(m)
+    with open(os.path.join(TMP, "list.txt"), "w") as fh:
+        for g, ms in groups.items():
+            c = trimesh.util.concatenate(ms)
+            p = os.path.join(TMP, g + ".stl"); c.export(p)
+            fh.write("%s %s\n" % (p, COL[g]))
 
-def pose_step(s, jn, up):
-    jxz = J2 if jn == 2 else J3
-    s = (Pos(jxz[0], P.ACT_BACK_Y, jxz[1]) * Rot(90, 0, 0)) * s
-    if jn == 3 and not up:
-        s = s.rotate(Axis((J3[0], 0, J3[1]), (0, 1, 0)), P.POSE_J3)
-    if up or jn == 3:
-        s = s.rotate(Axis((J2[0], 0, J2[1]), (0, 1, 0)), P.POSE_J2)
-    return s
+    # ---- assembly.stl ----
+    asm = trimesh.util.concatenate([m for _, _, m in parts])
+    asm.merge_vertices()
+    asm.export(os.path.join(OUT, "assembly.stl"))
+    b = asm.bounds
+    print("assembly.stl %.1f MB  bbox %.0f x %.0f x %.0f mm  watertight %s"
+          % (os.path.getsize(os.path.join(OUT, "assembly.stl")) / 1e6,
+             *(b[1] - b[0]), asm.is_watertight))
 
-solids = []
-for d, drop in ((A2B, DROP), (C3, set())):
-    for f in sorted(os.listdir(d)):
-        if f.endswith(".step") and f[:-5] not in drop:
-            for s in import_step(os.path.join(d, f)).solids():
-                if f[:-5] in REPOSE:
-                    if REPOSE[f[:-5]] is FO:
-                        s = s.rotate(Axis((J3[0], 0, J3[1]), (0, 1, 0)), P.POSE_J3)
-                    s = s.rotate(Axis((J2[0], 0, J2[1]), (0, 1, 0)), P.POSE_J2)
-                solids.append(s)
-for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):
-    if f.endswith(".step") and f[:-5] in WR_PARTS:
-        solids.extend(import_step(os.path.join(WRB if f[:-5] in WR_RB else WR, f)).solids())
-cyc_names = [f[:-5] for f in sorted(os.listdir(CYC)) if f.endswith(".step")]
-for jn in (2, 3):
-    for n in cyc_names:
-        for s in import_step(os.path.join(CYC, n + ".step")).solids():
-            solids.append(pose_step(s, jn, n in CYC_UP))
-export_step(Compound(children=solids), os.path.join(OUT, "assembly.step"))
-print("assembly.step %.1f MB  %d solids"
-      % (os.path.getsize(os.path.join(OUT, "assembly.step")) / 1e6, len(solids)))
-print("DONE")
+    # ---- assembly.step (fresh import per module instance: shared TShapes fail the writer) ----
+    from build123d import import_step, Compound, Pos, Rot, Axis, export_step
+
+    def pose_step(s, jn, up):
+        jxz = J2 if jn == 2 else J3
+        s = (Pos(jxz[0], P.ACT_BACK_Y, jxz[1]) * Rot(90, 0, 0)) * s
+        if jn == 3 and not up:
+            s = s.rotate(Axis((J3[0], 0, J3[1]), (0, 1, 0)), P.POSE_J3)
+        if up or jn == 3:
+            s = s.rotate(Axis((J2[0], 0, J2[1]), (0, 1, 0)), P.POSE_J2)
+        return s
+
+    solids = []
+    for d, drop in ((A2B, DROP), (C3, set())):
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".step") and f[:-5] not in drop:
+                for s in import_step(src_of(d, f)).solids():
+                    if f[:-5] in REPOSE:
+                        if REPOSE[f[:-5]] is FO:
+                            s = s.rotate(Axis((J3[0], 0, J3[1]), (0, 1, 0)), P.POSE_J3)
+                        s = s.rotate(Axis((J2[0], 0, J2[1]), (0, 1, 0)), P.POSE_J2)
+                    solids.append(s)
+    for f in sorted(set(os.listdir(WR)) | set(os.listdir(WRB))):
+        if f.endswith(".step") and f[:-5] in WR_PARTS:
+            solids.extend(import_step(os.path.join(WRB if f[:-5] in WR_RB else WR, f)).solids())
+    cyc_names = [f[:-5] for f in sorted(os.listdir(CYC)) if f.endswith(".step")]
+    for jn in (2, 3):
+        for n in cyc_names:
+            for s in import_step(os.path.join(CYC, n + ".step")).solids():
+                solids.append(pose_step(s, jn, n in CYC_UP))
+    export_step(Compound(children=solids), os.path.join(OUT, "assembly.step"))
+    print("assembly.step %.1f MB  %d solids"
+          % (os.path.getsize(os.path.join(OUT, "assembly.step")) / 1e6, len(solids)))
+    print("DONE")
+
+
+if __name__ == "__main__":
+    main()

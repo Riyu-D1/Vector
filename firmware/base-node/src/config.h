@@ -55,7 +55,7 @@ static const float Q_MIN[ARM_N_CHAN] = {
 static const float Q_MAX[ARM_N_CHAN] = {
      2.6180f,  1.2217f,  0.5236f,  1.2217f,  1.2217f,  3.1416f, 1.4f };
 
-/* Driver phase-current caps (A) for J2/J3 — REBUILD cyclo5 envelope
+/* Driver phase-current caps (A) for J2/J3 — REBUILD envelope, UPGRADE cyclo6 modules
  * (REPORT_REBUILD.md sec. 4/6):
  *   T_out = I_phase x KT_MOTOR_NM_A x GEAR_RATIO x GEAR_EFF <= cap
  *   J2 3.3 N·m -> 3.3/(0.0289*40*0.7) = 4.08 A  (real worst static 3.05:
@@ -64,14 +64,15 @@ static const float Q_MAX[ARM_N_CHAN] = {
  *                 0.5 kg close-in, +13 %)
  * Sized at the [U] efficiency 0.7 so the arm can LIFT those loads; the
  * motor-driven upper bound (eta -> 1, stall into an obstacle) is
- * I x Kt x 40 = 4.71 / 3.14 N·m - inside the disc contact model's
- * verified range (lobe SF >= ~2 at <= 0.03 mm effective clearance).
+ * I x Kt x 40 = 4.71 / 3.14 N·m - a fault case for the disc contact model:
+ * cyclo6 lobe SF 1.69-1.95 there at <= 0.05 mm effective clearance
+ * (rebuild/cyclo6/motor_bound.txt); SF >= 2.05 up to the 3.3 cap.
  * Pushed to each ESC via SDO_CURRENT_LIMIT_A at boot; the ESC clamps
  * to the same ceiling itself. Kt / efficiency are [U] — bench-verify. */
 #define KT_MOTOR_NM_A     0.0289f   /* Tarot 4008 330KV estimate [U]   */
 #define GEAR_RATIO        40.0f     /* printed cycloidal 40:1          */
 #define GEAR_EFF          0.7f      /* cycloidal efficiency [U]        */
-#define J2_TORQUE_CAP_NM  3.3f      /* REBUILD cyclo5 output caps      */
+#define J2_TORQUE_CAP_NM  3.3f      /* REBUILD output caps (cyclo6)    */
 #define J3_TORQUE_CAP_NM  2.2f
 #define J2_PHASE_LIMIT_A  (J2_TORQUE_CAP_NM / \
                            (KT_MOTOR_NM_A * GEAR_RATIO * GEAR_EFF))

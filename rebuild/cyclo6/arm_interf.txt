@@ -1,0 +1,5 @@
+rebuild/cyclo5/out: 38 module parts x 36 arm parts, 37 AABB-overlapping pairs
+   interference volume > 0.5 mm3: 0 pairs
+rebuild/cyclo6/out: 38 module parts x 36 arm parts, 41 AABB-overlapping pairs
+   interference volume > 0.5 mm3: 0 pairs
+ARM INTERF PASS (cyclo6: zero interference with the arm)

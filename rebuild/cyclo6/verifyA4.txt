@@ -1,0 +1,40 @@
+c1 {'N': 40, 'R': 24.5, 'RP': 1.5, 'E': 0.49, 't': 5.6, 'relief': (0.08, 0.2, 2.5), 'clr_out': 0.07, 'pcd': 33.0}
+   clr 0.01 minSF 2.256 @T 3.30 disc1  a_rel 0.15
+   clr 0.02 minSF 2.168 @T 3.30 disc2  a_rel 0.14
+   clr 0.03 minSF 2.135 @T 3.30 disc1  a_rel 0.10
+   clr 0.04 minSF 2.118 @T 3.30 disc1  a_rel 0.09
+   clr 0.05 minSF 2.047 @T 3.30 disc1  a_rel 0.08
+   clr 0.08 minSF 1.566 @T 3.30 disc2  a_rel 0.06
+   clr 0.10 minSF 1.353 @T 3.30 disc1  a_rel 0.06
+   backlash @0.03: flank 0.260 + out-pin 0.486 = 0.747 deg
+   backlash @0.08: flank 0.630 + out-pin 0.486 = 1.116 deg
+c2 {'N': 40, 'R': 24.5, 'RP': 1.5, 'E': 0.49, 't': 5.6, 'relief': (0.08, 0.225, 2.5), 'clr_out': 0.07, 'pcd': 33.0}
+   clr 0.01 minSF 2.219 @T 3.30 disc2  a_rel 0.16
+   clr 0.02 minSF 2.143 @T 3.30 disc2  a_rel 0.15
+   clr 0.03 minSF 2.081 @T 3.30 disc2  a_rel 0.10
+   clr 0.04 minSF 2.061 @T 3.30 disc2  a_rel 0.09
+   clr 0.05 minSF 2.019 @T 3.30 disc1  a_rel 0.08
+   clr 0.08 minSF 1.689 @T 3.30 disc1  a_rel 0.06
+   clr 0.10 minSF 1.446 @T 3.30 disc1  a_rel 0.06
+   backlash @0.03: flank 0.253 + out-pin 0.486 = 0.739 deg
+   backlash @0.08: flank 0.623 + out-pin 0.486 = 1.110 deg
+c3 {'N': 40, 'R': 24.5, 'RP': 1.5, 'E': 0.49, 't': 5.6, 'relief': (0.07, 0.25, 2.5), 'clr_out': 0.07, 'pcd': 33.0}
+   clr 0.01 minSF 2.244 @T 3.30 disc2  a_rel 0.16
+   clr 0.02 minSF 2.178 @T 3.30 disc1  a_rel 0.14
+   clr 0.03 minSF 2.128 @T 3.30 disc1  a_rel 0.09
+   clr 0.04 minSF 2.094 @T 3.30 disc1  a_rel 0.08
+   clr 0.05 minSF 1.973 @T 3.30 disc1  a_rel 0.08
+   clr 0.08 minSF 1.494 @T 3.30 disc1  a_rel 0.06
+   clr 0.10 minSF 1.291 @T 3.30 disc2  a_rel 0.06
+   backlash @0.03: flank 0.245 + out-pin 0.486 = 0.731 deg
+   backlash @0.08: flank 0.600 + out-pin 0.486 = 1.087 deg
+t5 {'N': 40, 'R': 24.5, 'RP': 1.5, 'E': 0.49, 't': 5.0, 'relief': (0.08, 0.2, 2.5), 'clr_out': 0.07, 'pcd': 33.0}
+   clr 0.01 minSF 2.146 @T 3.30 disc1  a_rel 0.15
+   clr 0.02 minSF 2.083 @T 3.30 disc2  a_rel 0.14
+   clr 0.03 minSF 2.047 @T 3.30 disc1  a_rel 0.10
+   clr 0.04 minSF 2.031 @T 3.30 disc1  a_rel 0.09
+   clr 0.05 minSF 1.936 @T 3.30 disc1  a_rel 0.08
+   clr 0.08 minSF 1.428 @T 3.30 disc2  a_rel 0.07
+   clr 0.10 minSF 1.245 @T 3.30 disc1  a_rel 0.06
+   backlash @0.03: flank 0.260 + out-pin 0.486 = 0.747 deg
+   backlash @0.08: flank 0.630 + out-pin 0.486 = 1.116 deg

@@ -6,7 +6,8 @@ ONE FEA (ccx) job at a time, delete *.msh/*.frd/*.inp/*.dat after reading each r
 Commit+push after every finished stage. Every number from a script run on this branch.
 
 ## Stage status
-- [ ] A cyclo6 (rebuild/cyclo6, copy of cyclo5 — cyclo5 untouched)
+- [x] A cyclo6 — DONE, committed. c* = 0.05 mm (SF>=2.05 0..3.3 at .01-.05), 0.08 NOT reached (1.55).
+      verify_act6.txt table; backlash 0.87 deg @0.08 (gate 0.90); mass 269.0 g; arm_interf PASS; gate 0.65/0.87.
 - [x] B bring-up tools — DONE, committed (108/108 robot-os tests; no firmware change needed: every frame the
       tools use already exists in base-node/joint-driver: SET_TORQUE, SET_CURRENT_LIM, READ_PARAM SDO IQ_MEAS_A, servo regs)
 - [ ] C link mass reduction
@@ -35,3 +36,15 @@ Commit+push after every finished stage. Every number from a script run on this b
 - step 6: sweepA3 DONE (t5.6): c* (SF>=2 at every clr <= c*) max = 0.03 (24 designs), best SF.08 = 1.73,
   nothing >= 2 at 0.05 for all of .01-.05 (best 1.96/2.06/2.05). cyclo6/ap.py Z-stack restacked for t 5.6
   (plate 1.5, out pins 3x16 32.4-48.4, 685 43.9-48.9). sweepA4 running (R24.5 local refine, t 5.0 & 5.6).
+- step 7: verifyA4 (n_theta 37, both discs): chosen c1 = R24.5 E0.49 t5.6 relief(0.08,0.20,2.5):
+  minSF .01 2.256 .02 2.168 .03 2.135 .04 2.118 .05 2.047 .08 1.566 .10 1.353 -> c* = 0.05. t5.0 variant c* 0.04.
+  ap.py set (R/E/relief, CLR_OUT .035, OUT_PIN_PCD 34, BORE_PIN 49.4, DISC_M 3600 equal-arc resample in p_act —
+  uniform-param outline cut 0.88 mm3 into pins at K1 .82). built out/: CYC PASS (edge 3.485), ACT PASS, INTERF PASS.
+  Stage C early FEA (loads.json = cyclo5-mass loads): upper_out pockets FAIL (rails 8/14/16.5mm: SF .95/1.72/1.97,
+  orig cl1.4 3.25) -> upper plates NOT lightened. dogleg_l v2 (edge10 boss7 bore8, -2.24cc) cl1.4 2.81 / cl1.0 2.85.
+  fore_r2 (-10.95cc) cl1.4 3.30. Results res_up_*.txt in rebuild/mainfea.
+- step 8: verify_act6 (n_theta 49, both discs) cyclo5 corrected minSF(0..3.3) .01 1.59 .03 1.23 .05 1.13 .08 0.95
+  .10 0.87 (legacy 2.93/2.06/1.78/1.66/1.54); cyclo6 2.26/2.14/2.05/1.55/1.35. backlash cyclo6 @.08 0.87 (cons 1.20).
+  6702 chrome SF 3.56 @J2. motor bound 4.71: cyclo6 SF 1.69-1.95 (<=.05). carrier (1.5 plate) SF 39.3/34.4 (cl2/1.4),
+  housing 456.6. ACT_KG 0.2690 (gen_mass_rb.py -> cyclo6). torque_env J2 3.062 (cap 3.3). print list + config gate
+  0.65/0.87 + config.h/config.py comments updated. 108 tests pass.

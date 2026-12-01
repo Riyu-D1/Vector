@@ -91,23 +91,23 @@ PAYLOAD_LIMIT_KG = 0.5
 # Locked-motor actuator backlash acceptance gate (bring-up, bringup/backlash.py):
 # must equal rebuild/PRINT_LIST_REBUILD.md "Actuator build actions" step 3
 # (tests/test_bringup.py checks the print list text).
-BACKLASH_ACCEPT_DEG = 0.70
-BACKLASH_REJECT_DEG = 0.90
+BACKLASH_ACCEPT_DEG = 0.65      # cyclo6: flank 0.42 @0.05 mm + out-pin 0.24 (rebuild/cyclo6/verify_act6.txt)
+BACKLASH_REJECT_DEG = 0.87      # cyclo6: flank 0.63 @0.08 mm + out-pin 0.24
 BACKLASH_GATE_SOURCE = "rebuild/PRINT_LIST_REBUILD.md"
 
 # ------------------------------------------------------------- CAN (J2-J3)
 CAN_NODE_IDS = {1: 2, 2: 3}           # joint index -> CAN node id
 CAN_BITRATE = 1_000_000
 
-# REBUILD cyclo5 torque caps (rebuild/cyclo5, REPORT_REBUILD.md sec. 4/6):
+# REBUILD torque caps (REPORT_REBUILD.md sec. 4/6), UPGRADE cyclo6 modules (rebuild/cyclo6):
 # joint index -> output torque the planner may command.  J2 3.3 N·m = the
 # real worst static torque 3.05 N·m (0.38 kg at full horizontal reach, real
 # mass model) + 8 % for the dynamic share seen in the MuJoCo routines; J3
 # 2.2 = 1.95 N·m (0.5 kg close-in) + 13 %.  The ESC phase-current clamp
 # below is sized at the [U] efficiency 0.7 so the arm can LIFT these loads;
 # the motor-driven upper bound (eta -> 1, stall into an obstacle) is
-# I_cap*Kt*40 = 4.71 / 3.14 N·m, inside the disc contact model's verified
-# range (REPORT_REBUILD.md sec. 4).
+# I_cap*Kt*40 = 4.71 / 3.14 N·m, a fault case: cyclo6 lobe SF 1.69-1.95 at
+# <= 0.05 mm clearance (rebuild/cyclo6/motor_bound.txt).
 TORQUE_CAP_NM = {1: 3.3, 2: 2.2}      # J2, J3 (0-based joint index)
 GEAR_RATIO = 40.0                     # cycloidal 40:1
 GEAR_EFF = 0.7                        # UNVERIFIED

@@ -26,7 +26,8 @@ sys.path.insert(0, os.path.join(ROOT, "software", "robot-os"))
 import ap2 as P
 from soma_arm import config as C
 
-A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "cyclo4/out" if BEFORE else "rebuild/cyclo5/out"))
+A2B, C3, CYC = (os.path.join(ROOT, d) for d in ("cad/arm2b/out", "cad3/out", "cyclo4/out" if BEFORE else "rebuild/cyclo6/out"))   # [UPGRADE] cyclo6
+LIGHT = None if BEFORE else os.path.join(ROOT, "rebuild", "lighten", "out")   # [UPGRADE] Stage C lightened links
 WR, WRB = os.path.join(ROOT, "refine", "out"), os.path.join(ROOT, "rebuild", "wrist", "out")
 WR_RB = set() if BEFORE else {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin"}
 WR_PARTS = {"w_j4_cradle", "w_link4", "w_link5_plate", "w_link5_cage", "w_grip_frame", "wrist_pin"} | {"vendor_sts3215_j5", "vendor_sts3215_j6", "vendor_sts3215_g", "vendor_rack_u",
@@ -52,7 +53,10 @@ MESH = {}
 for d, drop in ((A2B, DROP), (C3, set())):
     for f in sorted(os.listdir(d)):
         if f.endswith(".stl") and f[:-4] not in drop:
-            m = trimesh.load_mesh(os.path.join(d, f), force="mesh")
+            src = os.path.join(d, f)
+            if LIGHT and d == A2B and os.path.exists(os.path.join(LIGHT, f)):
+                src = os.path.join(LIGHT, f)
+            m = trimesh.load_mesh(src, force="mesh")
             if f[:-4] in REPOSE:
                 m.apply_transform(REPOSE[f[:-4]])
             MESH[f[:-4]] = m

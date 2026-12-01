@@ -20,12 +20,19 @@ from soma_arm.kinematics import ArmKinematics
 sys.path.insert(0, os.path.join(ROOT, "fullcheck", "fea"))
 
 before = "--before" in sys.argv
+up = "--up" in sys.argv            # [UPGRADE] cyclo6 module mass (mass_rb.ACT_KG) + Stage C lightened links
+alt = "--alt" in sys.argv          # [UPGRADE] FULLCHECK pose direction per part, envelope payload at that pose
 if before:
     loc, G1 = TE.load_model(False, None)
 else:
     sys.path.insert(0, os.path.join(HERE, "..", "wrist"))
     import mass_rb
-    loc, G1 = TE.load_model(True, mass_rb.ACT_KG, wrist=mass_rb.PLASTIC)
+    rep = None
+    if up:
+        sys.path.insert(0, os.path.join(HERE, "..", "lighten"))
+        import mass_lt
+        rep = mass_lt.REPLACE
+    loc, G1 = TE.load_model(True, mass_rb.ACT_KG, wrist=mass_rb.PLASTIC, replace=rep)
 import fc_loads as FL                      # reuse frames/to_stl/wrench/SPEC
 FL.PART = loc
 q = TE.pose_set(4.0, n_mc=20000)
@@ -44,7 +51,7 @@ for kk, p in FL.POSES.items():
 out = {}
 for name, (body, jj, _pk) in FL.SPEC.items():
     best = None
-    for tag, qd, pl in cands:
+    for tag, qd, pl in (cands if not alt else [c for c in cands if c[0] == "fc_" + _pk]):
         qq = [math.radians(a) for a in qd]
         F, M, B, g, tau_w = FL.wrench(qq, body, jj, pl)
         if best is None or np.linalg.norm(M) > best[1]:
@@ -53,4 +60,8 @@ for name, (body, jj, _pk) in FL.SPEC.items():
     out[name] = best[2]
     print("%-16s J%d %-8s pl %.2f |F|=%6.2f N |M|=%7.0f N.mm" % (name, jj, best[0], best[2]["payload"],
           np.linalg.norm(best[2]["F"]), best[1]))
-json.dump(out, open(os.path.join(HERE, "loads_before.json" if before else "loads.json"), "w"), indent=1)
+fn = "loads_before.json" if before else ("loads%s%s.json" % ("_up" if up else "", "_alt" if alt else ""))
+if not up and not before and "--write-base" not in sys.argv:
+    fn = "loads_check%s.json" % ("_alt" if alt else "")   # never overwrite the committed REBUILD loads by accident
+json.dump(out, open(os.path.join(HERE, fn), "w"), indent=1)
+print("->", fn)

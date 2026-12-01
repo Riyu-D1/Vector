@@ -22,6 +22,7 @@ import p_arm2b as PB, ap2b as B, p_wrist_rb as PW, ap_rb as N
 P2 = B.P2; PA = PB.PA
 OUT = os.path.join(HERE, "_chk")   # rebuild/wrist/out over refine/out (vendor proxies)
 OUT2 = os.path.join(HERE, "..", "..", "cad", "arm2b", "out")
+OUTL = os.path.join(HERE, "..", "lighten", "out")
 ok = True
 def res(tag, good, msg):
     global ok
@@ -341,7 +342,7 @@ res("YOKE", (v_l4pin.volume if v_l4pin else 0.0) < 0.2 and
 # journal pair is a designed 0.2 mm-radial-clearance fit -> excluded from
 # the 0.5 gate and reported separately.
 def stl(name):
-    for base in (OUT, OUT2, OUT3):
+    for base in (OUT, OUTL, OUT2, OUT3):     # [UPGRADE] Stage C lightened links (rebuild/lighten/out) before arm2b
         p = os.path.join(base, name + ".stl")
         if os.path.exists(p):
             return trimesh.load_mesh(p, force="mesh")

@@ -10,7 +10,8 @@ Commit+push after every finished stage. Every number from a script run on this b
       verify_act6.txt table; backlash 0.87 deg @0.08 (gate 0.90); mass 269.0 g; arm_interf PASS; gate 0.65/0.87.
 - [x] B bring-up tools — DONE, committed (108/108 robot-os tests; no firmware change needed: every frame the
       tools use already exists in base-node/joint-driver: SET_TORQUE, SET_CURRENT_LIM, READ_PARAM SDO IQ_MEAS_A, servo regs)
-- [ ] C link mass reduction
+- [x] C link mass reduction — DONE, committed. dogleg_l -1.52cc (gov SF 2.46), fore_r2 -10.95cc (gov 3.33/3.74);
+      upper plates rejected (SF <= 1.97). headroom far 0.442->0.447 kg, close-in J3 0.592->0.595 (torque gate).
 - [ ] FINAL
 
 ## Log
@@ -48,3 +49,33 @@ Commit+push after every finished stage. Every number from a script run on this b
   6702 chrome SF 3.56 @J2. motor bound 4.71: cyclo6 SF 1.69-1.95 (<=.05). carrier (1.5 plate) SF 39.3/34.4 (cl2/1.4),
   housing 456.6. ACT_KG 0.2690 (gen_mass_rb.py -> cyclo6). torque_env J2 3.062 (cap 3.3). print list + config gate
   0.65/0.87 + config.h/config.py comments updated. 108 tests pass.
+- step 9 (Stage C): lighten/gen_mass_lt.py -> mass_lt.py (dogleg_l -1.70 g, fore_r2 -8.27 g rows); torque_env
+  load_model(replace=) + --light; rb_loads.py --up/--alt (loads_up.json, loads_up_alt.json; base files guarded).
+  loads change <= 0.1 % vs loads.json. Final FEA batch run_up_batch.sh running in bg (log up_batch.log):
+  dogleg_l orig c14, lt c14/c10/alt c14; fore_r2 orig c14, lt c14/alt c14/c10 (ITERATIVE CHOLESKY).
+  dropped exploratory res_up_dogleg_l_lt_c14 (edge5 variant SF 1.46, superseded). upper plates rejected.
+- step 10: sim/build_mjcf_rb.py -> cyclo6 + lighten overrides; model/export_gravity_parts.py + make_static_ref.py
+  -> replace=mass_lt.REPLACE; wrist_checks_rb.py stl() searches rebuild/lighten/out first (OUTL).
+  up batch so far: dogleg_l orig c14 SF 4.35, lt c14 2.81 (loads_up).
+  TODO after batch: torque_env --real --act-kg 0.2690 --light > model/torque_env_upgrade.txt; export_gravity_parts;
+  make_static_ref; build_mjcf_rb (anaconda) + run_sim_rb.py (Vector-sim venv); wrist_checks_rb (.venv);
+  commit Stage C; FINAL (pytest, fw build, assembly, renders, BOM, print list, artifact check, REPORT_UPGRADE.md).
+- step 11: up batch: dogleg_l lt c10 2.85 (conv), lt ALT (loads_up_alt) c14 SF 2.18 < 2.3 (peak (10.8,-36.6,233.0)
+  at the J4-end screw bore). run_up_batch2.sh queued (waits for batch1): dogleg_l orig alt c14, lt alt c10.
+  If orig alt also ~2.2 -> peak is the BC bore, not the pocket; else pick a smaller pocket (v3) or drop dogleg_l.
+- step 12: fore_r2 orig (5 mm) c14 SF 9.34 (loads_up).
+- step 13: fore_r2 lt c14 3.33, lt ALT c14 4.65; fore_r2 lt c10 (ITERATIVE CHOLESKY) running; then batch2.
+- step 14: REPORT_UPGRADE.md drafted (A, B done; placeholders @@VERDICT@@ @@STAGEC@@ @@FINAL@@ to fill).
+- step 15: fore_r2 lt c10 SF 3.74 (c14 3.33). batch1 DONE; batch2 (dogleg_l orig alt, lt alt c10) running.
+- step 16: dogleg_l orig ALT c14 3.03; lt(v2) ALT c10 2.29 < 2.3 -> v2 REJECTED. trying v3 (edge10 boss10 bore10).
+- step 17: dogleg_l v3 (-1.52cc) ALT c14 2.46 / c10 2.48 (peak 6.096->6.050). env runs done (see res_up_dogleg_l_lt3_up_c1*).
+- step 18: dogleg_l v3 env c14 3.16 / c10 3.14; ADOPTED (governing ALT 2.46/2.48). mass_lt regenerated
+  (dogleg_l -1.15 g row, fore_r2 -8.27 g). lighten.py VARIANTS = dogleg_l v3 + fore_r2 only; checks PASS.
+  torque_env_upgrade.txt: J2 3.041, J3 1.950, J4 .850, J5 .576. payload_headroom.py running (bg).
+- step 19: wrist_checks_rb.py CHECKS PASS 58/58 with lightened fore_r2 (wrist_checks_rb.txt).
+- step 20: sim rebuilt (build_mjcf_upgrade.txt, run_sim_upgrade.txt): static sim/model .957-.994, routines no sat, J2 eff .94, J3 .89, gates as before. gravity.py regenerated (1.1184 kg), static_ref.json regen.
+- step 21: print list rows fore_r2 [LT] / dogleg_l [LT] added. Stage C FEA summary: dogleg_l orig env4.35/alt3.03 ->
+  v3 env 3.16/3.14, alt 2.46/2.48 (gov 2.46); fore_r2 orig 9.34 -> env 3.33/3.74, alt 4.65 (gov 3.33).
+  waiting payload_headroom.txt, then commit Stage C.
+- step 22: payload_headroom.py fixed (load_model mutates gravity_up1.PARTS -> one case per subprocess); rerunning bg. first (valid) 'before' row: far J2-cap 0.442 kg, close-in J3 0.592/J4 0.798/J5 0.712.
+- step 23: payload_headroom.txt (fixed): before far 0.442 / J3 0.592; after far 0.447 / J3 0.595 kg. PAYLOAD_LIMIT_KG stays 0.5.

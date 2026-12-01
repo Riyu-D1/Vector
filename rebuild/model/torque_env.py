@@ -46,7 +46,7 @@ HW_ALLOW = [
 ]
 
 
-def load_model(real=False, act_kg=None, extra=None, wrist=None, j4_kg=None):
+def load_model(real=False, act_kg=None, extra=None, wrist=None, j4_kg=None, replace=None):
     import gravity_up1 as G1
     import mass_r9
     mass_r9.apply(G1)
@@ -60,6 +60,12 @@ def load_model(real=False, act_kg=None, extra=None, wrist=None, j4_kg=None):
         parts = [(b, (act_kg if (b == "upper" and abs(m - 0.3) < 1e-9) else m), c) for b, m, c in parts]
     if j4_kg is not None:
         parts = [(b, (j4_kg if (b == "fore" and abs(m - 0.0745) < 1e-9) else m), c) for b, m, c in parts]
+    if replace:                                 # [UPGRADE] lightened links: (body, old kg, new kg, new AB centroid, old AB centroid)
+        for b, m0, m1, c1, c0 in replace:
+            hit = [i for i, (bb, m, c) in enumerate(parts) if bb == b and abs(m - m0) < 1e-7
+                   and max(abs(x - y) for x, y in zip(c, c0)) < 1e-3]
+            assert len(hit) == 1, ("replace row not unique", b, m0, hit)
+            parts[hit[0]] = (b, m1, c1)
     if real:
         parts += HW_ALLOW
     if extra:
@@ -187,9 +193,15 @@ def main():
     ap.add_argument("--spring", type=float, default=0.0)
     ap.add_argument("--step", type=float, default=4.0)
     ap.add_argument("--json")
+    ap.add_argument("--light", action="store_true", help="[UPGRADE] Stage C lightened links (rebuild/lighten/mass_lt.py)")
     a = ap.parse_args()
     print("FK check vs robot-os ArmKinematics: max TCP err %.2e m" % check_fk())
-    loc, G1 = load_model(a.real, a.act_kg)
+    rep = None
+    if a.light:
+        sys.path.insert(0, os.path.join(HERE, "..", "lighten"))
+        import mass_lt
+        rep = mass_lt.REPLACE
+    loc, G1 = load_model(a.real, a.act_kg, replace=rep)
     mt = {b: float(loc[b][0].sum()) for b in BODIES}
     print("body masses kg:", {b: round(v, 4) for b, v in mt.items()}, "total %.3f" % sum(mt.values()))
     q = pose_set(a.step)

@@ -1,0 +1,15 @@
+== dogleg_l  vol 19.41 -> 17.90 cc (-1.52 cc = -1.2 g at 0.762 g/cc), 1 pockets
+   single solid                                 PASS  (1)
+   watertight                                   PASS  (True)
+   bbox unchanged, <= 256                       PASS  (dmax 0.000, max extent 99.0)
+   fastener bosses / seats untouched (12)       PASS  (max |dV| 0.0000 mm3)
+   no new overhang, up=(0, 1, 0)                PASS  (3622.7 -> 3333.4 mm2)
+   no new overhang, up=(0, -1, 0)               PASS  (4007.5 -> 3706.9 mm2)
+== fore_r2  vol 29.67 -> 18.72 cc (-10.95 cc = -8.3 g at 0.762 g/cc), 3 pockets
+   single solid                                 PASS  (1)
+   watertight                                   PASS  (True)
+   bbox unchanged, <= 256                       PASS  (dmax 0.000, max extent 171.6)
+   fastener bosses / seats untouched (28)       PASS  (max |dV| 0.0000 mm3)
+   no new overhang, up=(0, 1, 0)                PASS  (5987.3 -> 3800.7 mm2)
+   no new overhang, up=(0, -1, 0)               PASS  (5987.3 -> 3800.7 mm2)
+LIGHTEN CHECKS PASS

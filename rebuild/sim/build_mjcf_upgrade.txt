@@ -1,0 +1,9 @@
+base        0.6718 kg  (5 parts)
+upper_base  0.0766 kg  (9 parts)
+upper       0.5281 kg  (34 parts)
+fore        0.1892 kg  (14 parts)
+wrist4      0.0695 kg  (2 parts)
+wrist5      0.0658 kg  (3 parts)
+grip        0.1059 kg  (7 parts)
+moving mass (excl. base) 1.035 kg
+WROTE arm_rb.xml scene_rb.xml, TCP (0.2338, 0, 0.1992)

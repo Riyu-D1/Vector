@@ -1,0 +1,2 @@
+before (cyclo5, REBUILD links): envelope J2 3.061 J3 1.958 J4 0.850 J5 0.576 N.m | far-anywhere J2-cap bound 0.442 kg | close-in J3 0.592 kg, J4 0.798 kg, J5 0.712 kg
+after (cyclo6, Stage C links): envelope J2 3.041 J3 1.950 J4 0.850 J5 0.576 N.m | far-anywhere J2-cap bound 0.447 kg | close-in J3 0.595 kg, J4 0.798 kg, J5 0.712 kg

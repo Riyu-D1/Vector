@@ -3,7 +3,9 @@
 Printer **Bambu A1 (256³), PETG-CF only, hardened 0.4 nozzle**, filament dried.
 This list supersedes `final/PRINT_LIST.md` wherever they conflict — in
 particular the final list's cyclo4 actuator table and monolithic R9 `w_link5`
-row are historical; use the **cyclo6** rows [CYC6] (REPORT_UPGRADE stage A —
+row are historical; use the **cyclo6** rows [CYC6] and the Stage C lightened
+links [LT] (`rebuild/lighten/out`, REPORT_UPGRADE stage C; same holes, bosses
+and print orientation, `lighten_checks.txt`) (REPORT_UPGRADE stage A —
 they replace the cyclo5 rows) and the split `w_link5` pair below.
 Every part not listed here prints exactly as in `final/PRINT_LIST.md`
 (arm2b/cad3 structure otherwise unchanged). Largest printed part dimension in
@@ -19,7 +21,9 @@ watertight (trimesh) and ≤ 82 mm.
 | hub ×2 [CYC6] | rebuild/cyclo6/out | 4.5 | 5.9 | 20×44×19.5 | rotor flange down | No | 100 % |
 | carrier ×2 [CYC6] | rebuild/cyclo6/out | 9.9 | 12.9 | 43×43×8.5 | plate down (1.5 mm plate now) | No | 100 % |
 | out_flange, pin_ring, front_ring, mag_puck ×2 | rebuild/cyclo6/out | 3.8 / 0.7 / 0.9 / 0.5 | — | — | flat | No | 100 % |
-| fore_l2 / fore_r2 | cad/arm2b/out | 29.83 / 29.64 | 39.1 / 38.8 | 171.6×5.0×57.0 | flat plate down (up = y) | No | 6 / 40 % |
+| fore_l2 | cad/arm2b/out | 29.83 | 39.1 | 171.6×5.0×57.0 | flat plate down (up = y) | No | 6 / 40 % |
+| fore_r2 [LT] | rebuild/lighten/out | 18.72 | 24.5 | 171.6×5.0×57.0 | flat plate down (up = y) | No — through-pockets, vertical walls | 6 / 40 % |
+| dogleg_l [LT] | rebuild/lighten/out | 17.90 | 23.4 | 76.1×5.0×99.0 | flat cheek down (up = y) | No — one through-pocket | 6 / 40 % |
 | w_link4 | rebuild/wrist/out | 18.41 | 24.1 | 81.7×51.3×53.2 | horn plate down (up = b) | as R9 | 6 / 40 % |
 | w_grip_frame | rebuild/wrist/out | 21.48 | 28.1 | 62.4×64.0×59.8 | keel bottom on bed (up = h) | as R9 | 6 / 40 % |
 | w_link5_plate [FIX1] | rebuild/wrist/out | 1.73 | 2.3 | 25.9×32.8×4.0 + rib slivers | plate top on bed (up = h) | No | 6 / 40 % |

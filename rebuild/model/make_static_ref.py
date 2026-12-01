@@ -2,9 +2,9 @@
 REBUILD real mass model -> rebuild/sim/static_ref.json (sim cross-check)."""
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, H); sys.path.insert(0, os.path.join(H, "..", "wrist"))
-import torque_env as TE, mass_rb
-loc, _ = TE.load_model(True, mass_rb.ACT_KG, wrist=mass_rb.PLASTIC)
+sys.path.insert(0, H); sys.path.insert(0, os.path.join(H, "..", "wrist")); sys.path.insert(0, os.path.join(H, "..", "lighten"))
+import torque_env as TE, mass_rb, mass_lt
+loc, _ = TE.load_model(True, mass_rb.ACT_KG, wrist=mass_rb.PLASTIC, replace=mass_lt.REPLACE)   # [UPGRADE] cyclo6 + lightened links
 env, *_ = TE.envelope(loc, TE.pose_set(4.0))
 ref = [dict(name="env_J%d" % (j + 1), joint=j, q_deg=env["envelope"][j]["q"], payload=env["envelope"][j]["pl"],
             tau=env["envelope"][j]["tau"]) for j in (1, 2, 3, 4)]
